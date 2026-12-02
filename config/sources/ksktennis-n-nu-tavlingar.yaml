@@ -1,0 +1,25 @@
+# Auto-discovered from federation
+# Navigation menu shows 'Tävlingar' (Competitions/Events) link at /tavlingar which likely lists upcoming tennis competitions and events. No iCal or API endpoints visible. Static HTML site, no JavaScript rendering needed.
+# Original URL: https://ksktennis.n.nu
+# Event page: https://ksktennis.n.nu/tavlingar
+# Confidence: 85%
+
+id: ksktennis-n-nu-tavlingar
+name: KSK-Tennis
+url: https://ksktennis.n.nu/tavlingar
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Navigation menu shows 'Tävlingar' (Competitions/Events)
+    link at /tavlingar which likely lists upcoming tennis competitions and events.
+    No iCal or API endpoints visible. Static HTML site, no JavaScript rendering needed.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

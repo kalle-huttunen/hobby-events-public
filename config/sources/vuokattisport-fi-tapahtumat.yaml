@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has clear 'Tapahtumat' (Events) section with dedicated URL. Multiple event-related pages found including courses, camps, and sports events. No iCal or API endpoints visible. Standard WordPress-style sports resort website with event listing capabilities.
+# Original URL: http://www.vuokattisport.fi/
+# Event page: http://www.vuokattisport.fi/tapahtumat
+# Confidence: 95%
+
+id: vuokattisport-fi-tapahtumat
+name: Vuokatin urheiluopiston kuntosali
+url: http://www.vuokattisport.fi/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has clear 'Tapahtumat' (Events) section
+    with dedicated URL. Multiple event-related pages found including courses, camps,
+    and sports events. No iCal or API endpoints visible. Standard WordPress-style
+    sports resort website with event listing capabilities.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

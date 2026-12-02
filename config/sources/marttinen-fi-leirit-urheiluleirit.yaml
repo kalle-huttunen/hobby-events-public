@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has multiple event/activity sections including sports camps (urheiluleirit), youth camps (leirit), confirmation camps (rippileirit), and programs. The sports camps page appears to be the best fit for the expected sports category. No iCal or API endpoints visible. Content appears to be server-rendered WordPress/similar CMS.
+# Original URL: https://www.marttinen.fi
+# Event page: https://www.marttinen.fi/leirit/urheiluleirit/
+# Confidence: 75%
+
+id: marttinen-fi-leirit-urheiluleirit
+name: Nuorisokeskus Marttisen monitoimisali
+url: https://www.marttinen.fi/leirit/urheiluleirit/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has multiple event/activity sections including
+    sports camps (urheiluleirit), youth camps (leirit), confirmation camps (rippileirit),
+    and programs. The sports camps page appears to be the best fit for the expected
+    sports category. No iCal or API endpoints visible. Content appears to be server-rendered
+    WordPress/similar CMS.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

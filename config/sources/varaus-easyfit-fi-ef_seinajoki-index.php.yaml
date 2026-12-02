@@ -1,0 +1,29 @@
+# Auto-discovered from lipas
+# EasyFit Seinäjoki is a fitness center with group classes and training. Pattern from other locations shows 'Aikataulu' (schedule) links point to a reservation calendar system at varaus.easyfit.fi. For Seinäjoki, the URL would follow the pattern https://varaus.easyfit.fi/ef_seinajoki/index.php?func=la based on other location URLs found. The reservation system likely requires JavaScript rendering.
+# Original URL: http://www.easyfit.fi/seinajoki/
+# Event page: https://varaus.easyfit.fi/ef_seinajoki/index.php?func=la
+# Confidence: 75%
+
+id: varaus-easyfit-fi-ef_seinajoki-index.php
+name: EasyFit Seinäjoki
+url: https://varaus.easyfit.fi/ef_seinajoki/index.php?func=la
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. EasyFit Seinäjoki is a fitness center with
+    group classes and training. Pattern from other locations shows 'Aikataulu' (schedule)
+    links point to a reservation calendar system at varaus.easyfit.fi. For Seinäjoki,
+    the URL would follow the pattern https://varaus.easyfit.fi/ef_seinajoki/index.php?func=la
+    based on other location URLs found. The reservation system likely requires JavaScript
+    rendering.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

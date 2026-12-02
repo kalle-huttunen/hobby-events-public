@@ -1,0 +1,17 @@
+# merikarvia — municipal event calendar (iCal feed)
+
+id: kunta-merikarvia
+name: Merikarvia tapahtumat
+url: https://merikarvia.fi/tapahtumat/?ical=1
+fetch:
+  method: ical
+extract:
+  method: ical
+location:
+  default_city: Merikarvia
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- culture
+- municipality

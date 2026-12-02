@@ -1,0 +1,23 @@
+# Auto-discovered from business_register (platform: wordpress)
+# Original URL: https://www.raerattaklubi.ee
+# Probe: http_with_dates
+
+id: raerattaklubi-ee
+name: Rae Rattaklubi
+url: https://www.raerattaklubi.ee
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: This is a sports organization.
+location:
+  default_city: Jüri
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_business_register
+- estonia

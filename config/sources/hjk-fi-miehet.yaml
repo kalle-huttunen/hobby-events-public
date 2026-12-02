@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# This is a stadium/venue page for Bolt Arena (HJK's home stadium). The page itself doesn't list events, but the 'Miehet' (Men's team) link likely leads to match schedules. No direct iCal or API visible on this page. Events would need to be extracted from the team pages.
+# Original URL: https://www.hjk.fi/info/bolt-arena/
+# Event page: https://www.hjk.fi/miehet/
+# Confidence: 65%
+
+id: hjk-fi-miehet
+name: Bolt Arena (Töölön jalkapallostadion) / Kuntosali
+url: https://www.hjk.fi/miehet/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. This is a stadium/venue page for Bolt Arena
+    (HJK's home stadium). The page itself doesn't list events, but the 'Miehet' (Men's
+    team) link likely leads to match schedules. No direct iCal or API visible on this
+    page. Events would need to be extracted from the team pages.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

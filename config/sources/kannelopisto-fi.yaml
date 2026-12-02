@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Kanneljärven Opisto is an adult education institute offering courses and programs. The '/kurssit' page appears to list courses/activities. However, this is primarily an educational institution rather than a sports facility, so it doesn't fully match the expected 'sports' category. The site structure suggests courses are available but no dedicated event calendar, iCal feed, or API endpoints are visible.
+# Original URL: https://www.kannelopisto.fi
+# Confidence: 70%
+
+id: kannelopisto-fi
+name: Kanneljärven kansanopiston liikuntasali
+url: https://www.kannelopisto.fi
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Kanneljärven Opisto is an adult education institute
+    offering courses and programs. The '/kurssit' page appears to list courses/activities.
+    However, this is primarily an educational institution rather than a sports facility,
+    so it doesn't fully match the expected 'sports' category. The site structure suggests
+    courses are available but no dedicated event calendar, iCal feed, or API endpoints
+    are visible.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

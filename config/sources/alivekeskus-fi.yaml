@@ -1,0 +1,22 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: http://www.alivekeskus.fi/
+# Confidence: 95%
+
+id: alivekeskus-fi
+name: Kuntokeskus Alive
+url: http://www.alivekeskus.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

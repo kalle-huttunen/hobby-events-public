@@ -1,0 +1,34 @@
+# Gladiator Factory training calendar — JS-rendered timetable.
+# Requires Playwright to render the calendar widget before extraction.
+
+id: gladiator-factory-calendar
+name: "Gladiator Factory Calendar"
+url: "https://gladiatorfactory.com/treenit/treenikalenteri/"
+
+fetch:
+  method: playwright
+  wait_selector: ".calendar, .fc-view, table, [class*='calendar']"
+  max_pages: 1
+
+extract:
+  method: llm
+  hint: >
+    This is a training/class calendar. Extract recurring weekly classes
+    as individual events for the current and next week.
+    Include: class name, day of week, time, instructor if shown.
+    The gym is in Kuopio.
+  css_selector: ""
+
+location:
+  default_city: "Kuopio"
+  default_lat: 62.8924
+  default_lng: 27.6782
+  geocode: false  # All at the same location
+
+schedule: "0 7 * * 1"  # Weekly on Monday
+enabled: true
+tags:
+  - martial_arts
+  - bjj
+  - mma
+  - recurring

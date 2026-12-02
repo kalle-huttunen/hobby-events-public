@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Dance school with 'Ajankohtaista' (News/Current) page likely containing events and course information. Also has 'Lukujärjestys' (schedule) page. No iCal or API endpoints visible. Content appears to be server-rendered HTML.
+# Original URL: http://www.tanssistudiopoint.fi/
+# Event page: http://www.tanssistudiopoint.fi/ajankohtaista
+# Confidence: 70%
+
+id: tanssistudiopoint-fi-ajankohtaista
+name: Tanssistudio Point
+url: http://www.tanssistudiopoint.fi/ajankohtaista
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a dance organization. Dance school with 'Ajankohtaista' (News/Current)
+    page likely containing events and course information. Also has 'Lukujärjestys'
+    (schedule) page. No iCal or API endpoints visible. Content appears to be server-rendered
+    HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_lipas

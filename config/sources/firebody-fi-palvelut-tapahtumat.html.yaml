@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has explicit 'Tapahtumat' (Events) page in navigation and also 'Viikkoaikataulu' (Weekly Schedule) and 'Kurssit' (Courses) pages. No iCal feed or API endpoint detected. Content appears to be server-rendered HTML.
+# Original URL: https://www.firebody.fi
+# Event page: https://www.firebody.fi/palvelut/tapahtumat.html
+# Confidence: 85%
+
+id: firebody-fi-palvelut-tapahtumat.html
+name: Firebody / Kuntosali
+url: https://www.firebody.fi/palvelut/tapahtumat.html
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has explicit 'Tapahtumat' (Events) page
+    in navigation and also 'Viikkoaikataulu' (Weekly Schedule) and 'Kurssit' (Courses)
+    pages. No iCal feed or API endpoint detected. Content appears to be server-rendered
+    HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has multiple event/course pages. Main event calendar appears to be 'Ryhmäliikuntakalenteri' (group exercise calendar) and 'Vesiliikuntakalenteri' (water exercise calendar). The latter links to an Enkora reservation system which may have calendar functionality.
+# Original URL: http://rajamaen-uh.fi/kuntosali.html
+# Event page: https://www.rajamaen-uh.fi/ryhmaliikuntakalenteri/
+# Confidence: 85%
+
+id: rajamaen-uh-fi-ryhmaliikuntakalenteri
+name: Rajamäen uimahallin kuntosali
+url: https://www.rajamaen-uh.fi/ryhmaliikuntakalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has multiple event/course pages. Main
+    event calendar appears to be 'Ryhmäliikuntakalenteri' (group exercise calendar)
+    and 'Vesiliikuntakalenteri' (water exercise calendar). The latter links to an
+    Enkora reservation system which may have calendar functionality.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Linnasmäen Opisto is a folk high school (kansanopisto) with multiple courses and activities listed. The site has a courses/kurssit section with individual course pages. However, this is not a sports website but rather an educational institution offering various courses including music, theology, and professional training. No dedicated calendar or iCal feed found.
+# Original URL: https://linnas.fi/
+# Confidence: 85%
+
+id: linnas-fi
+name: Linnasmäen opiston liikuntasali
+url: https://linnas.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Linnasmäen Opisto is a folk high school (kansanopisto)
+    with multiple courses and activities listed. The site has a courses/kurssit section
+    with individual course pages. However, this is not a sports website but rather
+    an educational institution offering various courses including music, theology,
+    and professional training. No dedicated calendar or iCal feed found.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

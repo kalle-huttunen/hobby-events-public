@@ -1,0 +1,17 @@
+# sysmä — municipal event calendar (iCal feed)
+
+id: kunta-sysma
+name: Sysmä tapahtumat
+url: https://sysma.fi/tapahtumat/?ical=1
+fetch:
+  method: ical
+extract:
+  method: ical
+location:
+  default_city: Sysmä
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- culture
+- municipality

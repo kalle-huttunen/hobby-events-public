@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Sports center website with clear event-related links pointing to a dedicated events/services page. Multiple navigation links reference 'Tapahtumien järjestäminen' (event organization) and 'Ajankohtaista' (current/upcoming). The main page mentions '2025 ohjelmassa' (2025 program) suggesting upcoming events are listed. No iCal or API endpoints visible in the page structure.
+# Original URL: https://www.eurasportcenter.fi
+# Event page: https://www.eurasportcenter.fi/palvelumme/tapahtumat.html
+# Confidence: 75%
+
+id: eurasportcenter-fi-palvelumme-tapahtumat.html
+name: Eura Sportcenter Oy / Mailapelihalli
+url: https://www.eurasportcenter.fi/palvelumme/tapahtumat.html
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Sports center website with clear event-related
+    links pointing to a dedicated events/services page. Multiple navigation links
+    reference 'Tapahtumien järjestäminen' (event organization) and 'Ajankohtaista'
+    (current/upcoming). The main page mentions '2025 ohjelmassa' (2025 program) suggesting
+    upcoming events are listed. No iCal or API endpoints visible in the page structure.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

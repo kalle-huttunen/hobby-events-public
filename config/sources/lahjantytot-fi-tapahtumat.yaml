@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site clearly has a dedicated events page (/tapahtumat/) accessible from main navigation. Multiple upcoming events are listed including winter activities, dance performances, and sports camps. No iCal or API endpoint detected. Content appears to be static HTML.
+# Original URL: https://www.lahjantytot.fi/
+# Event page: https://www.lahjantytot.fi/tapahtumat/
+# Confidence: 95%
+
+id: lahjantytot-fi-tapahtumat
+name: Lahjan tytöt, Yliopistonkadun sali
+url: https://www.lahjantytot.fi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site clearly has a dedicated events page (/tapahtumat/)
+    accessible from main navigation. Multiple upcoming events are listed including
+    winter activities, dance performances, and sports camps. No iCal or API endpoint
+    detected. Content appears to be static HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

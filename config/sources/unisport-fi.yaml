@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# UniSport appears to offer courses (kurssit) and group activities (ryhmäliikunta). Main event page likely at /fi/muut-palvelut/kurssit. A reservation calendar system (Enkora) is integrated but appears to be for facility bookings rather than event listings. No direct iCal or API endpoints visible in navigation.
+# Original URL: https://www.unisport.fi
+# Confidence: 75%
+
+id: unisport-fi
+name: UniSport Töölö / Kuntosali
+url: https://www.unisport.fi
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. UniSport appears to offer courses (kurssit)
+    and group activities (ryhmäliikunta). Main event page likely at /fi/muut-palvelut/kurssit.
+    A reservation calendar system (Enkora) is integrated but appears to be for facility
+    bookings rather than event listings. No direct iCal or API endpoints visible in
+    navigation.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

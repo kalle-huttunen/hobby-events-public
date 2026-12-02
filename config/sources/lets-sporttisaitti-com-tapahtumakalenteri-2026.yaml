@@ -1,0 +1,25 @@
+# Auto-discovered from federation
+# Tennis club website with dedicated event calendar pages for 2025 and 2026. Multiple event-related pages found including courses and competitions. No iCal or API endpoints visible in navigation.
+# Original URL: http://lets.sporttisaitti.com
+# Event page: http://lets.sporttisaitti.com/tapahtumakalenteri-2026/
+# Confidence: 95%
+
+id: lets-sporttisaitti-com-tapahtumakalenteri-2026
+name: Lempäälän Tennisseura ry
+url: http://lets.sporttisaitti.com/tapahtumakalenteri-2026/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Tennis club website with dedicated event calendar
+    pages for 2025 and 2026. Multiple event-related pages found including courses
+    and competitions. No iCal or API endpoints visible in navigation.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_federation

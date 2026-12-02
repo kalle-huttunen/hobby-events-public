@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Municipality website with events page linked in navigation under 'Vapaa-aika' (Leisure). Events likely listed on the dedicated events page. Also references visitkarsamaki.fi for events. No direct iCal or API endpoints visible.
+# Original URL: http://www.karsamaki.fi/
+# Event page: https://karsamaki.fi/vapaa-aika/tapahtumat-ja-matkailu/
+# Confidence: 70%
+
+id: karsamaki-fi-vapaa-aika-tapahtumat-ja-matka
+name: Frosteruksen koulun liikuntasali
+url: https://karsamaki.fi/vapaa-aika/tapahtumat-ja-matkailu/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipality website with events page linked
+    in navigation under 'Vapaa-aika' (Leisure). Events likely listed on the dedicated
+    events page. Also references visitkarsamaki.fi for events. No direct iCal or API
+    endpoints visible.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

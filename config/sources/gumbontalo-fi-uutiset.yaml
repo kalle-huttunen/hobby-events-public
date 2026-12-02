@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has a /uutiset/ (news/events) page that displays upcoming events and activities. The homepage mentions 'Uusimmat uutiset ja tulevat tapahtumat' (Latest news and upcoming events) with a link to the news page. No dedicated calendar, iCal feed, or API endpoint is visible. Events appear to be listed in a blog-style format.
+# Original URL: http://www.gumbontalo.fi/
+# Event page: http://www.gumbontalo.fi/uutiset/
+# Confidence: 75%
+
+id: gumbontalo-fi-uutiset
+name: Gumbontalon kuntosali
+url: http://www.gumbontalo.fi/uutiset/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a /uutiset/ (news/events) page that
+    displays upcoming events and activities. The homepage mentions 'Uusimmat uutiset
+    ja tulevat tapahtumat' (Latest news and upcoming events) with a link to the news
+    page. No dedicated calendar, iCal feed, or API endpoint is visible. Events appear
+    to be listed in a blog-style format.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

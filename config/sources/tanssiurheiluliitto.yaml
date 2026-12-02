@@ -1,0 +1,24 @@
+# Suomen Tanssiurheiluliitto — Finnish Dance Sport Federation
+# Competition calendar at https://tanssiurheilu.fi/kalenteri/
+
+id: tanssiurheiluliitto
+name: "Suomen Tanssiurheiluliitto"
+url: "https://tanssiurheilu.fi/kalenteri/"
+
+fetch:
+  method: http
+
+extract:
+  method: llm
+  hint: "Dancesport competitions and events. Look for kilpailut, seurakilpailu, SM-kilpailut, Dance Cup, gaalat."
+  css_selector: "article, .event-item, .entry-content, .views-row, table"
+
+location:
+  default_city: "Helsinki"
+  geocode: true
+
+schedule: "0 8 * * 1"  # Weekly on Monday
+enabled: false  # Redundant — SuomiSport covers dance sport federation events for free
+tags:
+  - dance
+  - nationwide

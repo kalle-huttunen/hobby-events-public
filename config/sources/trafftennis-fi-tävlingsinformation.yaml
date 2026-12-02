@@ -1,0 +1,26 @@
+# Auto-discovered from federation
+# Tennis club site with navigation to 'Tävlingsinformation' (Competition/Tournament Information) page which likely lists upcoming events. Also has 'Tennistider' (Tennis Times) section suggesting booking/schedule information. No explicit iCal or API endpoints visible in navigation.
+# Original URL: http://www.trafftennis.fi
+# Event page: http://www.trafftennis.fi/tävlingsinformation
+# Confidence: 70%
+
+id: trafftennis-fi-tävlingsinformation
+name: Tennisföreningen Träff r.f.
+url: http://www.trafftennis.fi/tävlingsinformation
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Tennis club site with navigation to 'Tävlingsinformation'
+    (Competition/Tournament Information) page which likely lists upcoming events.
+    Also has 'Tennistider' (Tennis Times) section suggesting booking/schedule information.
+    No explicit iCal or API endpoints visible in navigation.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

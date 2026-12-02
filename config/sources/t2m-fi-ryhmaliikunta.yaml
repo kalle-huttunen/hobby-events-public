@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site appears to be a fitness center (kuntosali) with group classes and training programs. The /ryhmaliikunta/ (group fitness) page likely lists upcoming classes/sessions. No iCal or API endpoints visible on homepage. Content appears to be static HTML.
+# Original URL: http://t2m.fi/
+# Event page: http://t2m.fi/ryhmaliikunta/
+# Confidence: 70%
+
+id: t2m-fi-ryhmaliikunta
+name: T2M Seinäjoki
+url: http://t2m.fi/ryhmaliikunta/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site appears to be a fitness center (kuntosali)
+    with group classes and training programs. The /ryhmaliikunta/ (group fitness)
+    page likely lists upcoming classes/sessions. No iCal or API endpoints visible
+    on homepage. Content appears to be static HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

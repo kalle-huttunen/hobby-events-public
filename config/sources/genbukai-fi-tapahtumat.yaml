@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has dedicated events/camps page (/tapahtumat/) with upcoming events listed including Easter camp, Iaido+MGH camp, and Kobudo camp with specific dates in April 2026. Navigation clearly indicates events section. No iCal feed or API detected.
+# Original URL: https://www.genbukai.fi
+# Event page: https://www.genbukai.fi/tapahtumat/
+# Confidence: 95%
+
+id: genbukai-fi-tapahtumat
+name: Budoseura Genbu-kai ry / Budosali
+url: https://www.genbukai.fi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Site has dedicated events/camps page
+    (/tapahtumat/) with upcoming events listed including Easter camp, Iaido+MGH camp,
+    and Kobudo camp with specific dates in April 2026. Navigation clearly indicates
+    events section. No iCal feed or API detected.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

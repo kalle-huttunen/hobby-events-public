@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Nivala city website has a 'Tapahtumat' (Events) section under 'vapaa-aika' (leisure). Two event URLs found: main site and JICT subdomain. No iCal or API endpoints visible. Content appears to be server-rendered HTML.
+# Original URL: http://www.nivala.fi/
+# Event page: http://www.nivala.fi/vapaa-aika/tapahtumat/
+# Confidence: 75%
+
+id: nivala-fi-vapaa-aika-tapahtumat
+name: Nivalan ammattiopiston kuntosali
+url: http://www.nivala.fi/vapaa-aika/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: 'This is a sports organization. Nivala city website has a ''Tapahtumat'' (Events)
+    section under ''vapaa-aika'' (leisure). Two event URLs found: main site and JICT
+    subdomain. No iCal or API endpoints visible. Content appears to be server-rendered
+    HTML.'
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,28 @@
+# Auto-discovered from federation
+# Site has clear event pages: 'Tapahtumakalenteri' (event calendar) appears to be the main events page. Also has 'Kausikalenteri' (season calendar) and 'Aikataulut ja ilmoittautuminen' (schedules and registration). No iCal feed or API visible in navigation. Content likely rendered by JavaScript (modern web design).
+# Original URL: http://www.kiipeilyurheilijat.fi/
+# Event page: https://www.kiipeilyurheilijat.fi/tapahtumakalenteri
+# Confidence: 85%
+
+id: kiipeilyurheilijat-fi-tapahtumakalenteri
+name: Kiipeilyurheilijat ry
+url: https://www.kiipeilyurheilijat.fi/tapahtumakalenteri
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: 'This is a sports organization. Site has clear event pages: ''Tapahtumakalenteri''
+    (event calendar) appears to be the main events page. Also has ''Kausikalenteri''
+    (season calendar) and ''Aikataulut ja ilmoittautuminen'' (schedules and registration).
+    No iCal feed or API visible in navigation. Content likely rendered by JavaScript
+    (modern web design).'
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_federation

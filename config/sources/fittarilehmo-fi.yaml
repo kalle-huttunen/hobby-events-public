@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Site mentions 'Ajankohtaista' (Current events/news) section and group fitness classes on homepage, but no dedicated events calendar page found. Content appears static with limited event listing visibility. May require JavaScript rendering or navigation to find full event schedule.
+# Original URL: https://fittarilehmo.fi/
+# Confidence: 45%
+
+id: fittarilehmo-fi
+name: Fittari Lehmo
+url: https://fittarilehmo.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site mentions 'Ajankohtaista' (Current events/news)
+    section and group fitness classes on homepage, but no dedicated events calendar
+    page found. Content appears static with limited event listing visibility. May
+    require JavaScript rendering or navigation to find full event schedule.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

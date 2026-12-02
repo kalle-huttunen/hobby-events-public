@@ -1,0 +1,23 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: http://www.solbacka.fi/
+# Event page: https://www.solbacka.fi/blog-feed.xml
+# Confidence: 95%
+
+id: solbacka-fi-blog-feed.xml
+name: Solbackan kuntosali
+url: https://www.solbacka.fi/blog-feed.xml
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

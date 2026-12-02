@@ -1,0 +1,26 @@
+# Auto-discovered from federation
+# Golf course courses/events platform. Homepage shows course listings (Varaaalkeiskurssi, Green card courses) organized by region. Likely uses JavaScript to load dynamic content. Navigation suggests courses are listed, but main event listing page URL not explicitly visible in provided links.
+# Original URL: https://kurssit.golf.fi/
+# Confidence: 70%
+
+id: kurssit-golf-fi
+name: Golfkurssit
+url: https://kurssit.golf.fi/
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Golf course courses/events platform. Homepage
+    shows course listings (Varaaalkeiskurssi, Green card courses) organized by region.
+    Likely uses JavaScript to load dynamic content. Navigation suggests courses are
+    listed, but main event listing page URL not explicitly visible in provided links.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

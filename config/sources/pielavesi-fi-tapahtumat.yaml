@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Municipal website with multiple event-related pages. Main events page at /tapahtumat/ and sports/hobby calendar at /vapaa-aika-ja-matkailu/liikunta-ja-ulkoilu/harrastuskalenteri/. No iCal feed or API visible in navigation. Events appear to be listed as blog posts/articles on the site.
+# Original URL: http://www.pielavesi.fi
+# Event page: http://www.pielavesi.fi/tapahtumat/
+# Confidence: 85%
+
+id: pielavesi-fi-tapahtumat
+name: Pielaveden liikuntahallin kuntosali
+url: http://www.pielavesi.fi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipal website with multiple event-related
+    pages. Main events page at /tapahtumat/ and sports/hobby calendar at /vapaa-aika-ja-matkailu/liikunta-ja-ulkoilu/harrastuskalenteri/.
+    No iCal feed or API visible in navigation. Events appear to be listed as blog
+    posts/articles on the site.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

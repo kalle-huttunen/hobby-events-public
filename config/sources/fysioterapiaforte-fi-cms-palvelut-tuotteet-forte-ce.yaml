@@ -1,0 +1,22 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: http://www.fysioterapiaforte.fi/cms/palvelut-tuotteet/forte-center/
+# Confidence: 95%
+
+id: fysioterapiaforte-fi-cms-palvelut-tuotteet-forte-ce
+name: Forte Center Teuva
+url: http://www.fysioterapiaforte.fi/cms/palvelut-tuotteet/forte-center/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

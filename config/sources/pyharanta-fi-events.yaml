@@ -1,0 +1,23 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: http://www.pyharanta.fi/
+# Event page: https://www.pyharanta.fi/events/?ical=1
+# Confidence: 95%
+
+id: pyharanta-fi-events
+name: Pyhärannan kuntosali
+url: https://www.pyharanta.fi/events/?ical=1
+fetch:
+  method: ical
+  max_pages: 3
+extract:
+  method: ical
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

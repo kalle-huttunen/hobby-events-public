@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Homepage shows 'Tapahtumat' (Events) section heading, suggesting events are listed somewhere. Best match is 'Kulttuuri, liikunta ja nuoriso' (Culture, sports and youth) section which should contain sports activities and events. No direct iCal or API visible on homepage.
+# Original URL: http://www.tohmajarvi.fi/
+# Event page: https://www.tohmajarvi.fi/kulttuuri-liikunta-ja-nuoriso
+# Confidence: 60%
+
+id: tohmajarvi-fi-kulttuuri-liikunta-ja-nuoriso
+name: Liikuntahallin uusi kuntosali ja ryhmäliikuntatila
+url: https://www.tohmajarvi.fi/kulttuuri-liikunta-ja-nuoriso
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Homepage shows 'Tapahtumat' (Events) section
+    heading, suggesting events are listed somewhere. Best match is 'Kulttuuri, liikunta
+    ja nuoriso' (Culture, sports and youth) section which should contain sports activities
+    and events. No direct iCal or API visible on homepage.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

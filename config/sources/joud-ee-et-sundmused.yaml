@@ -1,0 +1,23 @@
+# Auto-discovered from manual
+# Original URL: https://joud.ee/
+# Probe: http_with_dates
+
+id: joud-ee-et-sundmused
+name: https://joud.ee/
+url: https://joud.ee/et/sundmused
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: ''
+  css_selector: article
+location:
+  default_city: ''
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- seed_manual
+- estonia

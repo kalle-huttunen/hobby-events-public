@@ -1,0 +1,30 @@
+# Auto-discovered from lipas
+# Evijärvi municipality uses embedded Google Calendar for their event calendar (Tapahtumakalenteri). The calendar ID is evijarvitapahtumat@gmail.com. Standard Google Calendar iCal feed URL can be derived from the embedded calendar URL.
+# Original URL: http://www.evijarvi.fi/
+# Event page: https://calendar.google.com/calendar/embed?src=evijarvitapahtumat%40gmail.com&ctz=Europe%2FHelsinki
+# Confidence: 90%
+# 2026-12-01: url is a Google Calendar public iCal address, fetched without the robots.txt check. Its owner published the calendar as a feed for other applications; calendar.google.com's robots.txt addresses crawlers of Google's web pages.
+
+id: calendar-google-com-calendar-embed
+name: Kirkonkylän koulun liikuntasali
+url: https://calendar.google.com/calendar/ical/evijarvitapahtumat%40gmail.com/public/basic.ics
+fetch:
+  method: ical
+  max_pages: 3
+extract:
+  method: ical
+  hint: This is a sports organization. Evijärvi municipality uses embedded Google
+    Calendar for their event calendar (Tapahtumakalenteri). The calendar ID is evijarvitapahtumat@gmail.com.
+    Standard Google Calendar iCal feed URL can be derived from the embedded calendar
+    URL.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+# 2026-12-01, live check: Google answers HTTP 404 for the feed, so the
+# calendar is no longer public or no longer exists. Another event source
+# would need a new look at the municipality's site (http://www.evijarvi.fi/).
+enabled: false
+tags:
+- sports
+- seed_lipas

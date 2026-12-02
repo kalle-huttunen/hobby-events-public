@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Sports center website with dedicated event calendar page (Tapahtumakalenteri). Multiple event links visible in navigation including upcoming activities. No iCal feed or API endpoint detected. Calendar page likely contains event listings that require LLM extraction.
+# Original URL: http://www.hukka.net/
+# Event page: https://www.hukka.net/ajankohtaista/tapahtumakalenteri/
+# Confidence: 85%
+
+id: hukka-net-ajankohtaista-tapahtumakalente
+name: Liikuntakeskus Hukka / KuntoHukka
+url: https://www.hukka.net/ajankohtaista/tapahtumakalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Sports center website with dedicated event
+    calendar page (Tapahtumakalenteri). Multiple event links visible in navigation
+    including upcoming activities. No iCal feed or API endpoint detected. Calendar
+    page likely contains event listings that require LLM extraction.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

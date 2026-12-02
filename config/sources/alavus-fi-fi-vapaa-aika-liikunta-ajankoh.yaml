@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# City of Alavus website has sports/leisure section with 'Ajankohtaista' (Current/News) page under liikunta (sports). Also found 'Tila ja kenttävarauskalenteri' (Hall and field reservation calendar) which may list events. No explicit iCal or API endpoints visible. Content appears to be server-rendered.
+# Original URL: https://www.alavus.fi
+# Event page: https://www.alavus.fi/fi/vapaa-aika/liikunta/ajankohtaista.html
+# Confidence: 65%
+
+id: alavus-fi-fi-vapaa-aika-liikunta-ajankoh
+name: Iivarin kuntosali
+url: https://www.alavus.fi/fi/vapaa-aika/liikunta/ajankohtaista.html
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. City of Alavus website has sports/leisure section
+    with 'Ajankohtaista' (Current/News) page under liikunta (sports). Also found 'Tila
+    ja kenttävarauskalenteri' (Hall and field reservation calendar) which may list
+    events. No explicit iCal or API endpoints visible. Content appears to be server-rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

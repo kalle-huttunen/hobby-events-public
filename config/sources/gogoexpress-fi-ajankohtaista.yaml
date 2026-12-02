@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Navigation menu shows 'Tapahtumat' (Events) and 'Ajankohtaista' (Current/News) links. The main events page appears to be at /ajankohtaista. However, the current page is a gym location page, not an events listing page. Need to visit the actual events page to confirm if upcoming events are listed there.
+# Original URL: https://gogoexpress.fi/kuntosali-tampere/lielahti/
+# Event page: https://gogoexpress.fi/ajankohtaista
+# Confidence: 60%
+
+id: gogoexpress-fi-ajankohtaista
+name: GoGo Express Lielahti
+url: https://gogoexpress.fi/ajankohtaista
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Navigation menu shows 'Tapahtumat' (Events)
+    and 'Ajankohtaista' (Current/News) links. The main events page appears to be at
+    /ajankohtaista. However, the current page is a gym location page, not an events
+    listing page. Need to visit the actual events page to confirm if upcoming events
+    are listed there.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

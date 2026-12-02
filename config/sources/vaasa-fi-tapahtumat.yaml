@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# The page has multiple event-related links. The main event calendar appears to be at /tapahtumat. There are also specific sports/activity pages (swimming courses, sports camps) that list events. No iCal or API endpoints visible in the provided content.
+# Original URL: https://www.vaasa.fi/liikunta
+# Event page: https://www.vaasa.fi/tapahtumat
+# Confidence: 85%
+
+id: vaasa-fi-tapahtumat
+name: Vaasan uimahallin kuntosali
+url: https://www.vaasa.fi/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. The page has multiple event-related links.
+    The main event calendar appears to be at /tapahtumat. There are also specific
+    sports/activity pages (swimming courses, sports camps) that list events. No iCal
+    or API endpoints visible in the provided content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

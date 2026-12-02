@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has 'Ajankohtaista' (News/Current) section and 'Kurssit ja luennot' (Courses and lectures) page which likely list upcoming events. No direct iCal or API feed visible. Content appears to be server-rendered HTML.
+# Original URL: https://easymove.fi/
+# Event page: https://easymove.fi/fi-fi/ajankohtaista/
+# Confidence: 75%
+
+id: easymove-fi-fi-fi-ajankohtaista
+name: Easymove Linnanmaa
+url: https://easymove.fi/fi-fi/ajankohtaista/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has 'Ajankohtaista' (News/Current) section
+    and 'Kurssit ja luennot' (Courses and lectures) page which likely list upcoming
+    events. No direct iCal or API feed visible. Content appears to be server-rendered
+    HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

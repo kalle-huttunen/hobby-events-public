@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Finnish municipality website with dedicated events page (Tapahtumat). Clear navigation structure shows events section under 'Ajankohtaista' (Current affairs). No visible iCal feed or API endpoint in the provided markup. Standard HTML list-based events page expected.
+# Original URL: http://www.pello.fi/
+# Event page: https://www.pello.fi/ajankohtaista/tapahtumat.html
+# Confidence: 85%
+
+id: pello-fi-ajankohtaista-tapahtumat.html
+name: Koulukeskuksen kuntosali
+url: https://www.pello.fi/ajankohtaista/tapahtumat.html
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Finnish municipality website with dedicated
+    events page (Tapahtumat). Clear navigation structure shows events section under
+    'Ajankohtaista' (Current affairs). No visible iCal feed or API endpoint in the
+    provided markup. Standard HTML list-based events page expected.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

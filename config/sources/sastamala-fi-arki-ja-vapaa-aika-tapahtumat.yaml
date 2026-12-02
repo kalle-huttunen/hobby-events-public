@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Sastamala city website has a dedicated events page ('Tapahtumat') under leisure/free time section. The main site shows upcoming local events and announcements. No iCal feed or API visible from navigation. Page appears to be server-rendered. Content extraction would require parsing the events list page.
+# Original URL: http://www.sastamala.fi
+# Event page: https://sastamala.fi/arki-ja-vapaa-aika/tapahtumat/
+# Confidence: 85%
+
+id: sastamala-fi-arki-ja-vapaa-aika-tapahtumat
+name: Mouhijärven kuntosali
+url: https://sastamala.fi/arki-ja-vapaa-aika/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Sastamala city website has a dedicated events
+    page ('Tapahtumat') under leisure/free time section. The main site shows upcoming
+    local events and announcements. No iCal feed or API visible from navigation. Page
+    appears to be server-rendered. Content extraction would require parsing the events
+    list page.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

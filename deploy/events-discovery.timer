@@ -1,0 +1,10 @@
+[Unit]
+Description=Run source discovery weekly (Monday 3 AM)
+
+[Timer]
+OnCalendar=Mon *-*-* 03:00:00
+RandomizedDelaySec=600
+Persistent=true
+
+[Install]
+WantedBy=timers.target

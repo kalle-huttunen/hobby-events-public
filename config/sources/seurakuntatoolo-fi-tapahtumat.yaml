@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has multiple event pages including general tapahtumat (events) and tapahtumathaku (event search). The main events page appears to be at /tapahtumat. No iCal feed or API endpoint visible in the provided content. This is a church/parish website listing various activities including sports-related ones. Likely uses standard HTML rendering.
+# Original URL: https://www.seurakuntatoolo.fi/kirkot-ja-tilat/meilahden-kirkko1/meilahden-kirkon-liikuntasali
+# Event page: https://www.seurakuntatoolo.fi/tapahtumat
+# Confidence: 75%
+
+id: seurakuntatoolo-fi-tapahtumat
+name: Meilahden kirkko / Liikuntasali
+url: https://www.seurakuntatoolo.fi/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has multiple event pages including general
+    tapahtumat (events) and tapahtumathaku (event search). The main events page appears
+    to be at /tapahtumat. No iCal feed or API endpoint visible in the provided content.
+    This is a church/parish website listing various activities including sports-related
+    ones. Likely uses standard HTML rendering.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

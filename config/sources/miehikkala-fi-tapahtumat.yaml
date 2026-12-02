@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Municipal website has a dedicated events page (Tapahtumat) listing upcoming events and activities. No iCal feed or API endpoint visible. Events appear to be managed as regular web content.
+# Original URL: http://www.miehikkala.fi/
+# Event page: https://www.miehikkala.fi/tapahtumat/
+# Confidence: 85%
+
+id: miehikkala-fi-tapahtumat
+name: Miehikkälän koulukeskuksen liikuntasali
+url: https://www.miehikkala.fi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipal website has a dedicated events page
+    (Tapahtumat) listing upcoming events and activities. No iCal feed or API endpoint
+    visible. Events appear to be managed as regular web content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

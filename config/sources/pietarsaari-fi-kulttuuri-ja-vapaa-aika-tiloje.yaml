@@ -1,0 +1,29 @@
+# Auto-discovered from lipas
+# Site has event-related pages including 'Tilavaraukset ja tapahtumat' (room reservations and events), 'Yhdistyskalenteri' (associations calendar), and course listings. However, this is primarily a municipal website, not a sports-specific site. The event pages appear to be for general municipal events and room bookings rather than sports activities specifically. No direct iCal feed or API visible. May need to check the associations calendar (yhdistykset.pietarsaari.fi) for sports events.
+# Original URL: http://www.pietarsaari.fi/
+# Event page: https://pietarsaari.fi/kulttuuri-ja-vapaa-aika/tilojen-varaus
+# Confidence: 60%
+
+id: pietarsaari-fi-kulttuuri-ja-vapaa-aika-tiloje
+name: Rådmanin koulun liikuntasali
+url: https://pietarsaari.fi/kulttuuri-ja-vapaa-aika/tilojen-varaus
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has event-related pages including 'Tilavaraukset
+    ja tapahtumat' (room reservations and events), 'Yhdistyskalenteri' (associations
+    calendar), and course listings. However, this is primarily a municipal website,
+    not a sports-specific site. The event pages appear to be for general municipal
+    events and room bookings rather than sports activities specifically. No direct
+    iCal feed or API visible. May need to check the associations calendar (yhdistykset.pietarsaari.fi)
+    for sports events.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

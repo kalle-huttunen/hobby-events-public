@@ -1,0 +1,22 @@
+# Auto-discovered from manual (platform: wordpress)
+# Original URL: https://www.ekjl.ee/competitions/
+# Probe: http_with_dates
+
+id: ekjl-ee-kalender
+name: https://www.ekjl.ee/competitions/
+url: https://www.ekjl.ee/kalender/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: ''
+location:
+  default_city: ''
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- seed_manual
+- estonia

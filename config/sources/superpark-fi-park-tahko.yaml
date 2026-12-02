@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site mentions 'Tahkon SuperParkissa tapahtuu' (Things happening at Tahko SuperPark) with specific events like Sparkle-illat and Muksu-aamut. Courses/Kurssit link is available. Multiple event references suggest events are organized, but main events page not directly confirmed on this location page.
+# Original URL: https://superpark.fi/park/tahko/
+# Confidence: 75%
+
+id: superpark-fi-park-tahko
+name: SuperCorner Tahko
+url: https://superpark.fi/park/tahko/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site mentions 'Tahkon SuperParkissa tapahtuu'
+    (Things happening at Tahko SuperPark) with specific events like Sparkle-illat
+    and Muksu-aamut. Courses/Kurssit link is available. Multiple event references
+    suggest events are organized, but main events page not directly confirmed on this
+    location page.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

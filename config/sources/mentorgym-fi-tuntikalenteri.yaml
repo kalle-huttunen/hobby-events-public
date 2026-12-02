@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Site has a 'Tuntikalenteri' (class calendar) page linked from navigation. GoActiveBooking integration suggests class scheduling system. Main page is gym facility info, not events listing.
+# Original URL: https://www.mentorgym.fi/kuntosali-impivaara
+# Event page: https://www.mentorgym.fi/tuntikalenteri
+# Confidence: 85%
+
+id: mentorgym-fi-tuntikalenteri
+name: Mentor Gym Impivaara
+url: https://www.mentorgym.fi/tuntikalenteri
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a 'Tuntikalenteri' (class calendar)
+    page linked from navigation. GoActiveBooking integration suggests class scheduling
+    system. Main page is gym facility info, not events listing.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

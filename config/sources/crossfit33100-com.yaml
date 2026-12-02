@@ -1,0 +1,22 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: http://crossfit33100.com/
+# Confidence: 95%
+
+id: crossfit33100-com
+name: CrossFit 33100
+url: http://crossfit33100.com/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

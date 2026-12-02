@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Municipality website with event calendar (tapahtumakalenteri) under leisure/culture section. Multiple references to events and calendar found. No visible iCal feed or API endpoint detected. Content appears static HTML.
+# Original URL: http://www.pelkosenniemi.fi/
+# Event page: https://pelkosenniemi.fi/vapaa-aika-ja-kulttuuri/tapahtumakalenteri/
+# Confidence: 85%
+
+id: pelkosenniemi-fi-vapaa-aika-ja-kulttuuri-tapaht
+name: Pelkosenniemen nuorisotilojen kuntosali
+url: https://pelkosenniemi.fi/vapaa-aika-ja-kulttuuri/tapahtumakalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipality website with event calendar (tapahtumakalenteri)
+    under leisure/culture section. Multiple references to events and calendar found.
+    No visible iCal feed or API endpoint detected. Content appears static HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

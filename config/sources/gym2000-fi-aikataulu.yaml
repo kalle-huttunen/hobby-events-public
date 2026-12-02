@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Fitness center with group classes. 'Aikataulu' (Schedule) page at /aikataulu likely contains class schedule/timetable. 'Ajanvaraus' (Booking) page suggests event reservations available. No iCal or API visible in navigation.
+# Original URL: http://www.gym2000.fi/
+# Event page: http://www.gym2000.fi/aikataulu
+# Confidence: 85%
+
+id: gym2000-fi-aikataulu
+name: Gym 2000
+url: http://www.gym2000.fi/aikataulu
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Fitness center with group classes. 'Aikataulu'
+    (Schedule) page at /aikataulu likely contains class schedule/timetable. 'Ajanvaraus'
+    (Booking) page suggests event reservations available. No iCal or API visible in
+    navigation.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

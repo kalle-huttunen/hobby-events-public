@@ -1,0 +1,19 @@
+# liperi — municipal event calendar (iCal feed)
+
+id: kunta-liperi
+name: Liperi tapahtumat
+url: https://www.liperi.fi/events/?ical=1
+fetch:
+  method: ical
+extract:
+  method: ical
+location:
+  default_city: Liperi
+  geocode: true
+schedule: 0 8 * * 1
+# 2026-11-30, live check through the request gate: ?ical=1 answers the HTML
+# page; the site uses Sugar Calendar Lite, which publishes no iCal feed.
+enabled: false
+tags:
+- culture
+- municipality

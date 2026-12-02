@@ -1,0 +1,26 @@
+# Auto-discovered from federation
+# Tennis club site with events linked via Tennisclub partner platform. Multiple event-related pages found: Tapahtumakauppa (event shop), Klinikat ja kurssit (clinics/courses), and Kilpailukalenterit (competition calendars). Main events page is on external tennisclub.fi platform.
+# Original URL: https://pvs.fi
+# Event page: https://www.tennisclub.fi/pelaaja/pvs/tapahtumat
+# Confidence: 85%
+
+id: tennisclub-fi-pelaaja-pvs-tapahtumat
+name: Porin Verkkopalloseura r.y.
+url: https://www.tennisclub.fi/pelaaja/pvs/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: 'This is a sports organization. Tennis club site with events linked via Tennisclub
+    partner platform. Multiple event-related pages found: Tapahtumakauppa (event shop),
+    Klinikat ja kurssit (clinics/courses), and Kilpailukalenterit (competition calendars).
+    Main events page is on external tennisclub.fi platform.'
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

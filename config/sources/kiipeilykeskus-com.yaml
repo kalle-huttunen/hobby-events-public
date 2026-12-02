@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Climbing center with extensive course/activity offerings. Navigation shows multiple course pages (Yläköysikurssi, Liidikurssi, Boulderoinnin starttikurssi, etc.) and a 'Kurssit ja palvelut' (Courses and Services) main page. No iCal feed or API visible. Content appears to be static HTML.
+# Original URL: https://www.kiipeilykeskus.com
+# Confidence: 85%
+
+id: kiipeilykeskus-com
+name: Tapanilan Urheilukeskus / Helsingin Kiipeilykeskus
+url: https://www.kiipeilykeskus.com
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Climbing center with extensive course/activity
+    offerings. Navigation shows multiple course pages (Yläköysikurssi, Liidikurssi,
+    Boulderoinnin starttikurssi, etc.) and a 'Kurssit ja palvelut' (Courses and Services)
+    main page. No iCal feed or API visible. Content appears to be static HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

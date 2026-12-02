@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has a 'Ryhmäliikuntakalenteri' (group exercise calendar) link in navigation indicating group classes/events. Content appears to be dynamically rendered. No visible iCal or API endpoints found on this page, but the calendar page likely contains event details.
+# Original URL: https://kokkola.ole.fit/
+# Event page: https://www.kokkola.ole.fit/palvelut/ryhmaliikuntakalenteri
+# Confidence: 85%
+
+id: kokkola-ole-fit-palvelut-ryhmaliikuntakalenter
+name: Fit Kokkola
+url: https://www.kokkola.ole.fit/palvelut/ryhmaliikuntakalenteri
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a 'Ryhmäliikuntakalenteri' (group
+    exercise calendar) link in navigation indicating group classes/events. Content
+    appears to be dynamically rendered. No visible iCal or API endpoints found on
+    this page, but the calendar page likely contains event details.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Gym website with a reservation calendar (varauskalenteri) link found. The calendar likely displays class schedules and booking availability. JavaScript rendering needed to access the calendar interface.
+# Original URL: https://www.monogym.fi/
+# Event page: https://www.monogym.fi/varauskalenteri
+# Confidence: 75%
+
+id: monogym-fi-varauskalenteri
+name: Kuntoklubi Mono
+url: https://www.monogym.fi/varauskalenteri
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Gym website with a reservation calendar (varauskalenteri)
+    link found. The calendar likely displays class schedules and booking availability.
+    JavaScript rendering needed to access the calendar interface.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has a 'Treeniajat & harjoitusryhmät' (Training times & practice groups) page at /treeniajat/ which appears to be the main events/schedule page. Also has 'Ajankohtaista' (News/Current) section. No iCal feed or API visible in navigation. Content appears to be server-rendered.
+# Original URL: http://www.ttbc.fi/
+# Event page: http://www.ttbc.fi/treeniajat/
+# Confidence: 85%
+
+id: ttbc-fi-treeniajat
+name: Turku Thaiboxing Club
+url: http://www.ttbc.fi/treeniajat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Site has a 'Treeniajat & harjoitusryhmät'
+    (Training times & practice groups) page at /treeniajat/ which appears to be the
+    main events/schedule page. Also has 'Ajankohtaista' (News/Current) section. No
+    iCal feed or API visible in navigation. Content appears to be server-rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

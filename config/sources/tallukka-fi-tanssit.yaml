@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Tallukka is a spa hotel with events/dances section. Navigation shows 'Tanssit & Tapahtumat' (Dances & Events) with specific upcoming events listed (PDF Masters Darts, Olavi Virta show, Italo-Disco Weekend). The /tanssit page appears to be the main events listing. No iCal or API detected. Content appears to be server-rendered HTML.
+# Original URL: https://www.tallukka.fi
+# Event page: https://www.tallukka.fi/tanssit
+# Confidence: 85%
+
+id: tallukka-fi-tanssit
+name: Hotelli Tallukan kuntosali
+url: https://www.tallukka.fi/tanssit
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Tallukka is a spa hotel with events/dances
+    section. Navigation shows 'Tanssit & Tapahtumat' (Dances & Events) with specific
+    upcoming events listed (PDF Masters Darts, Olavi Virta show, Italo-Disco Weekend).
+    The /tanssit page appears to be the main events listing. No iCal or API detected.
+    Content appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

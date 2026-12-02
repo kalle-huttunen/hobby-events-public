@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Current URL is a 404 error page, but the site is Nummirock Metal Festival with navigation showing 'Ohjelma' (Program/Schedule) link which should contain event information. The festival is scheduled for June 17-20, 2026. No direct iCal or API endpoints visible in navigation.
+# Original URL: https://www.nummirock.fi/salakari
+# Event page: https://www.nummirock.fi/ohjelma
+# Confidence: 70%
+
+id: nummirock-fi-ohjelma
+name: Salakarin seurojentalo
+url: https://www.nummirock.fi/ohjelma
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Current URL is a 404 error page, but the site
+    is Nummirock Metal Festival with navigation showing 'Ohjelma' (Program/Schedule)
+    link which should contain event information. The festival is scheduled for June
+    17-20, 2026. No direct iCal or API endpoints visible in navigation.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

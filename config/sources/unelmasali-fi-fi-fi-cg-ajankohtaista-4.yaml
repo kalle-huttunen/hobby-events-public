@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Unelmasali (fitness center in Seinäjoki) has an 'Ajankohtaista' (News/Current) section that lists upcoming classes and events like 'Vahva keho' group training (13.4.2026) and 'Juoksu' training (27.4.2026). No dedicated calendar view or iCal feed visible, but events are listed in blog-style format.
+# Original URL: https://www.unelmasali.fi/
+# Event page: https://unelmasali.fi/fi-fi/cg/ajankohtaista/4/
+# Confidence: 75%
+
+id: unelmasali-fi-fi-fi-cg-ajankohtaista-4
+name: Unelmasali
+url: https://unelmasali.fi/fi-fi/cg/ajankohtaista/4/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Unelmasali (fitness center in Seinäjoki) has
+    an 'Ajankohtaista' (News/Current) section that lists upcoming classes and events
+    like 'Vahva keho' group training (13.4.2026) and 'Juoksu' training (27.4.2026).
+    No dedicated calendar view or iCal feed visible, but events are listed in blog-style
+    format.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

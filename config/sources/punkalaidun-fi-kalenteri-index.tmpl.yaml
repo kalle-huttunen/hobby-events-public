@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has a dedicated 'Tapahtumakalenteri' (event calendar) page with multiple references in navigation and content. Calendar appears to be server-rendered. No iCal feed or API endpoint visible in provided content. Page includes sports/hobby related content (liikuntaryhmät - sports groups) which aligns with expected category.
+# Original URL: https://www.punkalaidun.fi
+# Event page: https://www.punkalaidun.fi/kalenteri/index.tmpl?sivu_id=7469
+# Confidence: 85%
+
+id: punkalaidun-fi-kalenteri-index.tmpl
+name: Punkalaitumen Keskuskoulun liikuntasali
+url: https://www.punkalaidun.fi/kalenteri/index.tmpl?sivu_id=7469
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a dedicated 'Tapahtumakalenteri' (event
+    calendar) page with multiple references in navigation and content. Calendar appears
+    to be server-rendered. No iCal feed or API endpoint visible in provided content.
+    Page includes sports/hobby related content (liikuntaryhmät - sports groups) which
+    aligns with expected category.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

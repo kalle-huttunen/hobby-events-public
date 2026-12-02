@@ -1,0 +1,28 @@
+# Auto-discovered from lipas
+# Municipality website with event calendar (tapahtumakalenteri) found under wellness/leisure section. Multiple event-related pages identified including sports events (liikunta-ja-ulkoilu), library events, and general events. No visible iCal feed or API endpoint. Content likely rendered with JavaScript based on typical municipal website architecture.
+# Original URL: https://www.lempaala.fi
+# Event page: https://www.lempaala.fi/hyvinvointi-ja-vapaa-aika/tapahtumat/tapahtumakalenteri/
+# Confidence: 75%
+
+id: lempaala-fi-hyvinvointi-ja-vapaa-aika-tapa
+name: Hakkarin liikuntahallin kuntosali
+url: https://www.lempaala.fi/hyvinvointi-ja-vapaa-aika/tapahtumat/tapahtumakalenteri/
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Municipality website with event calendar (tapahtumakalenteri)
+    found under wellness/leisure section. Multiple event-related pages identified
+    including sports events (liikunta-ja-ulkoilu), library events, and general events.
+    No visible iCal feed or API endpoint. Content likely rendered with JavaScript
+    based on typical municipal website architecture.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

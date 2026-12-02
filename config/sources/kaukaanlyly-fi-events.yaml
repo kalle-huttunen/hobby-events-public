@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Navigation menu clearly shows EVENTS link pointing to /events/. Site appears to be a sports/gym facility (Kaukaan Lyly) with exercise and wellness focus. Events page likely contains classes, activities, or schedules. No iCal feed or API endpoints visible in provided content.
+# Original URL: https://www.kaukaanlyly.fi/
+# Event page: https://www.kaukaanlyly.fi/events/
+# Confidence: 85%
+
+id: kaukaanlyly-fi-events
+name: Kaukaan Lylyn kuntosali
+url: https://www.kaukaanlyly.fi/events/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Navigation menu clearly shows EVENTS link pointing
+    to /events/. Site appears to be a sports/gym facility (Kaukaan Lyly) with exercise
+    and wellness focus. Events page likely contains classes, activities, or schedules.
+    No iCal feed or API endpoints visible in provided content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

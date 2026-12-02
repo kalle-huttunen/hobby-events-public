@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Municipality website with events section found. Multiple event-related links present including 'Tapahtumat' (Events), 'Kesän leirit ja uimakoulut' (Summer camps and swimming lessons), and 'Kaikki tapahtumat' (All events). No iCal or API endpoints detected. Content appears to be statically rendered.
+# Original URL: http://uurainen.fi/
+# Event page: https://uurainen.fi/matkailu/tapahtumat/
+# Confidence: 85%
+
+id: uurainen-fi-matkailu-tapahtumat
+name: Uuraisten koulukeskuksen liikuntasali
+url: https://uurainen.fi/matkailu/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipality website with events section found.
+    Multiple event-related links present including 'Tapahtumat' (Events), 'Kesän leirit
+    ja uimakoulut' (Summer camps and swimming lessons), and 'Kaikki tapahtumat' (All
+    events). No iCal or API endpoints detected. Content appears to be statically rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

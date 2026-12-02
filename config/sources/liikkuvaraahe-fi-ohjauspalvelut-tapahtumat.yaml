@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has a dedicated 'Tapahtumat' (Events) page at /ohjauspalvelut/tapahtumat. Multiple event-related links found including 'Ajankohtaista' (Current/News) section with event announcements. No iCal or API endpoints detected. Content appears to be server-rendered HTML.
+# Original URL: https://www.liikkuvaraahe.fi
+# Event page: https://www.liikkuvaraahe.fi/ohjauspalvelut/tapahtumat
+# Confidence: 85%
+
+id: liikkuvaraahe-fi-ohjauspalvelut-tapahtumat
+name: Raahen uimahallin kuntosali
+url: https://www.liikkuvaraahe.fi/ohjauspalvelut/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a dedicated 'Tapahtumat' (Events)
+    page at /ohjauspalvelut/tapahtumat. Multiple event-related links found including
+    'Ajankohtaista' (Current/News) section with event announcements. No iCal or API
+    endpoints detected. Content appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

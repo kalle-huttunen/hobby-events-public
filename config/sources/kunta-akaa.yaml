@@ -1,0 +1,24 @@
+# Akaa — municipal event calendar
+# Auto-discovered: 46 date patterns found on page
+
+id: kunta-akaa
+name: "Akaa tapahtumat"
+url: "https://www.akaa.fi/tapahtumat"
+
+fetch:
+  method: http
+
+extract:
+  method: llm
+  hint: "Municipal event calendar. Extract all upcoming events with dates, venues, and descriptions."
+  css_selector: "article, .event-item, .entry-content, main, [class*='event']"
+
+location:
+  default_city: "Akaa"
+  geocode: true
+
+schedule: "0 8 * * 1"
+enabled: true
+tags:
+  - culture
+  - municipality

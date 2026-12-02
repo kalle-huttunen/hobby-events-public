@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# The site has an 'Ajankohtaista' (News/Current) section that appears to list activities and campaigns. The link structure suggests blog-style listing rather than a structured calendar. No iCal or API endpoints detected. Group fitness classes are mentioned but no dedicated schedule page URL found in navigation.
+# Original URL: https://pornainen.ole.fit/
+# Event page: https://www.pornainen.ole.fit/ajankohtaista
+# Confidence: 70%
+
+id: pornainen-ole-fit-ajankohtaista
+name: Fit Pornainen
+url: https://www.pornainen.ole.fit/ajankohtaista
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. The site has an 'Ajankohtaista' (News/Current)
+    section that appears to list activities and campaigns. The link structure suggests
+    blog-style listing rather than a structured calendar. No iCal or API endpoints
+    detected. Group fitness classes are mentioned but no dedicated schedule page URL
+    found in navigation.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

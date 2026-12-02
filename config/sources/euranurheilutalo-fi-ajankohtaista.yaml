@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has 'Ajankohtaista' (News/Current) section which typically contains events and announcements for Finnish sports facilities. Current page shows facility descriptions (gym halls, wrestling, bowling). No direct calendar, iCal, or API visible. Need to check /ajankohtaista page to confirm event listings.
+# Original URL: http://www.euranurheilutalo.fi/voimailusali/
+# Event page: http://www.euranurheilutalo.fi/ajankohtaista
+# Confidence: 60%
+
+id: euranurheilutalo-fi-ajankohtaista
+name: Euran Urheilutalo / Kuntosali
+url: http://www.euranurheilutalo.fi/ajankohtaista
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has 'Ajankohtaista' (News/Current) section
+    which typically contains events and announcements for Finnish sports facilities.
+    Current page shows facility descriptions (gym halls, wrestling, bowling). No direct
+    calendar, iCal, or API visible. Need to check /ajankohtaista page to confirm event
+    listings.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

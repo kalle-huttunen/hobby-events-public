@@ -1,0 +1,22 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: https://hontaijudoclub.com/fi/etusivu/
+# Confidence: 95%
+
+id: hontaijudoclub-com-fi-etusivu
+name: Hontai Judo Club / Dojo
+url: https://hontaijudoclub.com/fi/etusivu/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

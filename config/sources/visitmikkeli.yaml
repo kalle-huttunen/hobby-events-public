@@ -1,0 +1,25 @@
+# VisitMikkeli — regional/city visit portal
+# Covers Mikkeli region events
+
+id: visitmikkeli
+name: "VisitMikkeli"
+url: "https://visitmikkeli.fi/tapahtumat"
+
+fetch:
+  method: playwright
+  wait_selector: ".page-list, [class*='event'], main"
+
+extract:
+  method: llm
+  hint: "Regional tourism event portal. Extract all upcoming events with dates, venues, cities."
+  css_selector: "article, .event-item, .entry-content, main"
+
+location:
+  default_city: "Mikkeli"
+  geocode: true
+
+schedule: "0 8 * * 1"
+enabled: true
+tags:
+  - culture
+  - regional_portal

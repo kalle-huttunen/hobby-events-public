@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has 'Ajankohtaista' (Current/News) section which typically contains event information. Also has 'Varattavat vuorot' (Bookable times) section suggesting activity scheduling. No direct iCal or API endpoints detected. Need to fetch the ajankohtaista page to confirm event listings.
+# Original URL: https://www.arkadiahalli.fi/
+# Event page: https://arkadiahalli.fi/ajankohtaista/
+# Confidence: 60%
+
+id: arkadiahalli-fi-ajankohtaista
+name: Arkadia Areena
+url: https://arkadiahalli.fi/ajankohtaista/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has 'Ajankohtaista' (Current/News) section
+    which typically contains event information. Also has 'Varattavat vuorot' (Bookable
+    times) section suggesting activity scheduling. No direct iCal or API endpoints
+    detected. Need to fetch the ajankohtaista page to confirm event listings.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

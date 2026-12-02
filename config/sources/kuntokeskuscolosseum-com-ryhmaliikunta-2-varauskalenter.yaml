@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Fitness center with group exercise classes (ryhmäliikunta). Has a booking calendar (varauskalenteri) for viewing scheduled group fitness sessions and spring 2026 classes. Likely uses JavaScript-rendered calendar interface.
+# Original URL: http://www.kuntokeskuscolosseum.com/
+# Event page: https://www.kuntokeskuscolosseum.com/ryhmaliikunta-2/varauskalenteri/
+# Confidence: 85%
+
+id: kuntokeskuscolosseum-com-ryhmaliikunta-2-varauskalenter
+name: Kuntokeskus Colosseum
+url: https://www.kuntokeskuscolosseum.com/ryhmaliikunta-2/varauskalenteri/
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Fitness center with group exercise classes
+    (ryhmäliikunta). Has a booking calendar (varauskalenteri) for viewing scheduled
+    group fitness sessions and spring 2026 classes. Likely uses JavaScript-rendered
+    calendar interface.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

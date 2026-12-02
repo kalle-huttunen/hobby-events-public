@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has an 'Ajankohtaista' (News/Current) section that lists events and announcements including training events and open days. However, this appears to be a blog-style news feed rather than a dedicated calendar or events listing. No iCal feed or API endpoints are visible. Content appears to be server-rendered HTML.
+# Original URL: https://aanekoski.ole.fit/
+# Event page: https://www.aanekoski.ole.fit/ajankohtaista
+# Confidence: 60%
+
+id: aanekoski-ole-fit-ajankohtaista
+name: Fit Äänekoski
+url: https://www.aanekoski.ole.fit/ajankohtaista
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has an 'Ajankohtaista' (News/Current)
+    section that lists events and announcements including training events and open
+    days. However, this appears to be a blog-style news feed rather than a dedicated
+    calendar or events listing. No iCal feed or API endpoints are visible. Content
+    appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

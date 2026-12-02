@@ -1,0 +1,22 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: https://www.hjy.fi
+# Confidence: 95%
+
+id: hjy-fi
+name: Joogahuone (HJY)
+url: https://www.hjy.fi
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a dance organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_lipas

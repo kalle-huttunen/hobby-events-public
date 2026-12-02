@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Gym Söderkulla has group fitness classes (ryhmäliikunta) with a dedicated page listing classes. Navigation shows 'Tutustu ryhmäliikuntatarjontaan' (Browse group fitness offerings). No dedicated calendar or iCal feed visible, but group fitness schedule likely available on the ryhmäliikunta subpage.
+# Original URL: https://gymsoderkulla.fi/
+# Event page: https://gymsoderkulla.fi/ryhmaliikunta/tutustu-ryhmaliikuntatarjontaan/
+# Confidence: 60%
+
+id: gymsoderkulla-fi-ryhmaliikunta-tutustu-ryhmalii
+name: Gym Söderkulla
+url: https://gymsoderkulla.fi/ryhmaliikunta/tutustu-ryhmaliikuntatarjontaan/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Gym Söderkulla has group fitness classes (ryhmäliikunta)
+    with a dedicated page listing classes. Navigation shows 'Tutustu ryhmäliikuntatarjontaan'
+    (Browse group fitness offerings). No dedicated calendar or iCal feed visible,
+    but group fitness schedule likely available on the ryhmäliikunta subpage.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

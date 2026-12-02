@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: https://www.luksia.fi/
+# Event page: https://www.luksia.fi/events/?ical=1
+# Confidence: 95%
+
+id: luksia-fi-events
+name: Luksian Harjun koulun liikuntasali
+url: https://www.luksia.fi/events/?ical=1
+fetch:
+  method: ical
+  max_pages: 3
+extract:
+  method: ical
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+# 2026-11-30, live check through the request gate: /events/ answers 404;
+# events are posts under https://www.luksia.fi/ajankohtaista/ and the site
+# links no iCal feed.
+enabled: false
+tags:
+- sports
+- seed_lipas

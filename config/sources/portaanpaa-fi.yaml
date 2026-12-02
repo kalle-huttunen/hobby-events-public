@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Portaanpää is an educational institution offering courses and camps (kurssit ja leirit). The courses page appears to list upcoming art courses, summer courses, and activities. However, this is an educational/arts organization, not primarily a sports facility. No iCal or API endpoints visible in navigation.
+# Original URL: http://www.portaanpaa.fi/
+# Confidence: 75%
+
+id: portaanpaa-fi
+name: Portaanpään Opiston liikuntasali
+url: http://www.portaanpaa.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Portaanpää is an educational institution offering
+    courses and camps (kurssit ja leirit). The courses page appears to list upcoming
+    art courses, summer courses, and activities. However, this is an educational/arts
+    organization, not primarily a sports facility. No iCal or API endpoints visible
+    in navigation.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

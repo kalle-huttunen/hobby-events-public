@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Raisio city website has a dedicated 'Tapahtumat' (Events) page accessible from main navigation. Multiple links point to /fi/tapahtumat as the events listing page. No iCal feed or API endpoint visible in navigation. There is also a separate sports facility booking calendar (timmi.fi) for gym/sports venue reservations.
+# Original URL: http://www.raisio.fi/
+# Event page: http://www.raisio.fi/fi/tapahtumat
+# Confidence: 85%
+
+id: raisio-fi-fi-tapahtumat
+name: Uintikeskus Ulpukan kuntosali
+url: http://www.raisio.fi/fi/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Raisio city website has a dedicated 'Tapahtumat'
+    (Events) page accessible from main navigation. Multiple links point to /fi/tapahtumat
+    as the events listing page. No iCal feed or API endpoint visible in navigation.
+    There is also a separate sports facility booking calendar (timmi.fi) for gym/sports
+    venue reservations.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

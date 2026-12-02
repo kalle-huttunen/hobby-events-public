@@ -1,0 +1,26 @@
+# Auto-discovered from federation
+# Site has a dedicated 'Tapahtumat' (Events) page in navigation. Additional event-related content found under 'Kilpailukalenteri' (Competition Calendar) and training activities. No iCal feed or API visible in navigation or headers.
+# Original URL: https://lohja-tennis.sporttisaitti.com
+# Event page: https://lohja-tennis.sporttisaitti.com/tapahtumat/
+# Confidence: 85%
+
+id: lohja-tennis-sporttisaitti-com-tapahtumat
+name: Lohja-Tennis ry
+url: https://lohja-tennis.sporttisaitti.com/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a dedicated 'Tapahtumat' (Events)
+    page in navigation. Additional event-related content found under 'Kilpailukalenteri'
+    (Competition Calendar) and training activities. No iCal feed or API visible in
+    navigation or headers.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

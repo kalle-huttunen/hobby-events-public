@@ -1,0 +1,46 @@
+# SuomiSport — Finland's national sports event platform
+# Public REST API, no auth needed for reading. ~3,000+ events.
+# Used by virtually all Finnish sports federations for event registration.
+# Docs: https://tuki.suomisport.fi/wp-content/uploads/2022/05/suomisport_api_v3.2.1-2022-05-04.html
+
+id: suomisport
+name: "SuomiSport"
+url: "https://www.suomisport.fi/api/public/v3/"
+
+fetch:
+  method: api
+  max_pages: 70
+  pagination: page_param
+
+api:
+  base_url: "https://www.suomisport.fi/api/public/v3"
+  endpoint: "/event"
+  params:
+    size: "50"
+  response_path: "content"
+  field_map:
+    title: "name"
+    description: "description"
+    start_date: "startDateTime"
+    end_date: "endDateTime"
+    location_name: "locationDescription"
+    address: "locationAddress"
+    city: "municipalityNameFi"
+    price: "priceInCents"
+    image_url: "imageUrl"
+    organizer: "organizerName"
+    categories: "sports"
+
+extract:
+  method: json_map
+
+location:
+  default_city: ""
+  geocode: false  # API provides coordinates already
+
+schedule: "0 */6 * * *"  # Every 6 hours — high-volume source
+enabled: true
+tags:
+  - sports
+  - nationwide
+  - platform

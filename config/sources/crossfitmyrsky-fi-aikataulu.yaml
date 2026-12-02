@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# CrossFit gym website with clear 'Aikataulu' (Schedule) heading and multiple links to schedule/timetable page. No iCal or API endpoints visible. Content appears to be server-rendered HTML.
+# Original URL: http://crossfitmyrsky.fi/
+# Event page: https://crossfitmyrsky.fi/aikataulu/
+# Confidence: 85%
+
+id: crossfitmyrsky-fi-aikataulu
+name: CrossFit Myrsky
+url: https://crossfitmyrsky.fi/aikataulu/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. CrossFit gym website with clear 'Aikataulu'
+    (Schedule) heading and multiple links to schedule/timetable page. No iCal or API
+    endpoints visible. Content appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

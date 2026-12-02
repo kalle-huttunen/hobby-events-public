@@ -1,0 +1,24 @@
+# Varkaus — municipal event calendar
+# Auto-discovered: 135 date patterns found on page
+
+id: kunta-varkaus
+name: "Varkaus tapahtumat"
+url: "https://www.flowmedik.com/etuotteet/kalenteri/?client=f7177163c833dff4b38fc8d2872f1ec6&navref=header-list"
+
+fetch:
+  method: http
+
+extract:
+  method: llm
+  hint: "Municipal event calendar. Extract all upcoming events with dates, venues, and descriptions."
+  css_selector: "article, .event-item, .entry-content, main, [class*='event']"
+
+location:
+  default_city: "Varkaus"
+  geocode: true
+
+schedule: "0 8 * * 1"
+enabled: true
+tags:
+  - culture
+  - municipality

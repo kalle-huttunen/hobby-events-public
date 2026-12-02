@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# SixQ is a gym/fitness center. Main site has articles but references TFW Kajaani (Training For Warriors) schedule at tfwkajaani.com/aikataulu/ which appears to be the actual events/schedule page. No direct iCal or API visible on this page.
+# Original URL: https://sixq.fi/
+# Event page: https://tfwkajaani.com/aikataulu/
+# Confidence: 70%
+
+id: tfwkajaani-com-aikataulu
+name: Treenimaailma SixQ
+url: https://tfwkajaani.com/aikataulu/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. SixQ is a gym/fitness center. Main site has
+    articles but references TFW Kajaani (Training For Warriors) schedule at tfwkajaani.com/aikataulu/
+    which appears to be the actual events/schedule page. No direct iCal or API visible
+    on this page.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

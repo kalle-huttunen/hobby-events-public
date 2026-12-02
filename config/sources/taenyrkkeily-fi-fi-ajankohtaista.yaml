@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has an 'Ajankohtaista' (News/Current) section listing events like training schedules and courses. Events appear as blog posts rather than a dedicated calendar. No iCal or API endpoints visible. 'Tuntikartta' (schedule) page may also contain training times but appears to be a static schedule rather than event listings.
+# Original URL: http://www.taenyrkkeily.fi/fi
+# Event page: http://www.taenyrkkeily.fi/fi/ajankohtaista
+# Confidence: 65%
+
+id: taenyrkkeily-fi-fi-ajankohtaista
+name: Tapanilan Urheilukeskus / Nyrkkeilysali
+url: http://www.taenyrkkeily.fi/fi/ajankohtaista
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Site has an 'Ajankohtaista' (News/Current)
+    section listing events like training schedules and courses. Events appear as blog
+    posts rather than a dedicated calendar. No iCal or API endpoints visible. 'Tuntikartta'
+    (schedule) page may also contain training times but appears to be a static schedule
+    rather than event listings.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has a dedicated 'Tapahtumat' (Events) page in navigation. Reference to '2026 KANSALLINEN TAPAHTUMAKALENTERI' (2026 National Event Calendar) suggests events/competitions are listed. No iCal or API endpoints visible in page content.
+# Original URL: http://www.borealhanmoodo.com/
+# Event page: http://www.borealhanmoodo.com/tapahtumat/
+# Confidence: 85%
+
+id: borealhanmoodo-com-tapahtumat
+name: BOREAL HANMOODO ALAVUS
+url: http://www.borealhanmoodo.com/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Site has a dedicated 'Tapahtumat' (Events)
+    page in navigation. Reference to '2026 KANSALLINEN TAPAHTUMAKALENTERI' (2026 National
+    Event Calendar) suggests events/competitions are listed. No iCal or API endpoints
+    visible in page content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

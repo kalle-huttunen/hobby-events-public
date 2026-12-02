@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has multiple schedule/timetable pages for different activity types (voimistelukoulu, telinekoulu, freegym, tanssi & baletti). Also has registration and camps pages. No direct iCal or API endpoints visible in navigation. Schedule pages likely contain class/activity times and may require scraping.
+# Original URL: https://www.voli.fi/
+# Event page: https://www.voli.fi/lanu/aikataulut/
+# Confidence: 75%
+
+id: voli-fi-lanu-aikataulut
+name: Jumppala
+url: https://www.voli.fi/lanu/aikataulut/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has multiple schedule/timetable pages
+    for different activity types (voimistelukoulu, telinekoulu, freegym, tanssi &
+    baletti). Also has registration and camps pages. No direct iCal or API endpoints
+    visible in navigation. Schedule pages likely contain class/activity times and
+    may require scraping.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Savitaipale municipality website links to external event listing at tapahtumat.ekarjala.fi (E-Karjala region events platform). The events page is hosted externally rather than on the municipality site itself. No direct iCal or API endpoints visible on this page.
+# Original URL: http://www.savitaipale.fi/
+# Event page: https://tapahtumat.ekarjala.fi/fi-FI/topic/Savitaipale/5db067d83799da2f29ee4d1b
+# Confidence: 85%
+
+id: tapahtumat-ekarjala-fi-fi-FI-topic-Savitaipale-5db067
+name: Liikuntatalon kuntosali
+url: https://tapahtumat.ekarjala.fi/fi-FI/topic/Savitaipale/5db067d83799da2f29ee4d1b
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Savitaipale municipality website links to external
+    event listing at tapahtumat.ekarjala.fi (E-Karjala region events platform). The
+    events page is hosted externally rather than on the municipality site itself.
+    No direct iCal or API endpoints visible on this page.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

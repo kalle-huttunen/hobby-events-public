@@ -1,0 +1,24 @@
+# Kurikka — municipal event calendar
+# Auto-discovered: 84 date patterns found on page
+
+id: kunta-kurikka
+name: "Kurikka tapahtumat"
+url: "https://kurikka.fi/tapahtuma-arkisto/"
+
+fetch:
+  method: http
+
+extract:
+  method: llm
+  hint: "Municipal event calendar. Extract all upcoming events with dates, venues, and descriptions."
+  css_selector: "article, .event-item, .entry-content, main, [class*='event']"
+
+location:
+  default_city: "Kurikka"
+  geocode: true
+
+schedule: "0 8 * * 1"
+enabled: true
+tags:
+  - culture
+  - municipality

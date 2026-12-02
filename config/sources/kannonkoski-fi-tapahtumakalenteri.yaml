@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Municipal website with clear 'Tapahtumakalenteri' (Event Calendar) link at /tapahtumakalenteri. Site shows event listings with dates. However, this appears to be a general municipal events calendar, not specifically focused on sports/hobbies. No iCal or API endpoints visible.
+# Original URL: http://www.kannonkoski.fi/
+# Event page: http://www.kannonkoski.fi/tapahtumakalenteri
+# Confidence: 85%
+
+id: kannonkoski-fi-tapahtumakalenteri
+name: Kannonkosken koulun liikuntasali
+url: http://www.kannonkoski.fi/tapahtumakalenteri
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipal website with clear 'Tapahtumakalenteri'
+    (Event Calendar) link at /tapahtumakalenteri. Site shows event listings with dates.
+    However, this appears to be a general municipal events calendar, not specifically
+    focused on sports/hobbies. No iCal or API endpoints visible.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

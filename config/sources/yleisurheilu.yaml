@@ -1,0 +1,24 @@
+# Suomen Urheiluliitto — Finnish Athletics Federation
+# Competition calendars at https://www.yleisurheilu.fi/kilpailukalenterit/
+
+id: yleisurheilu
+name: "Suomen Urheiluliitto"
+url: "https://www.yleisurheilu.fi/kilpailukalenterit/"
+
+fetch:
+  method: http
+
+extract:
+  method: llm
+  hint: "Athletics competitions across Finland. Look for SM-kilpailut, Kalevan kisat, maastot, maantie, viestit, yhdistetyt."
+  css_selector: "article, .event-item, .entry-content, table"
+
+location:
+  default_city: "Helsinki"
+  geocode: true
+
+schedule: "0 8 * * 1"  # Weekly on Monday
+enabled: false  # Hub page linking to kilpailukalenteri.fi — need to integrate that site instead
+tags:
+  - sports
+  - nationwide

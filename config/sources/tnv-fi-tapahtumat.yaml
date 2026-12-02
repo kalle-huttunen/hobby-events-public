@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has a dedicated TAPAHTUMAT (events) page at /tapahtumat/ with multiple upcoming events listed (yoga retreat, meetings, spring showcase). Also has separate schedule pages for different age groups (/aikataulu-kevat/, /aikataulu/). No iCal feed or API endpoint visible. Content appears to be server-rendered HTML.
+# Original URL: http://www.tnv.fi/
+# Event page: http://www.tnv.fi/tapahtumat/
+# Confidence: 95%
+
+id: tnv-fi-tapahtumat
+name: Energym liikuntasali 1 (Energialähde)
+url: http://www.tnv.fi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a dedicated TAPAHTUMAT (events) page
+    at /tapahtumat/ with multiple upcoming events listed (yoga retreat, meetings,
+    spring showcase). Also has separate schedule pages for different age groups (/aikataulu-kevat/,
+    /aikataulu/). No iCal feed or API endpoint visible. Content appears to be server-rendered
+    HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has a dedicated 'Tapahtumat' (Events) page at /ajankohtaista/tapahtumat. Events are listed on main page and linked to sub-domain pages (maavoimat.fi, merivoimat.fi, etc.). No iCal or API feed visible. Content appears to be static HTML, no JavaScript rendering needed.
+# Original URL: https://www.puolustusvoimat.fi
+# Event page: https://puolustusvoimat.fi/ajankohtaista/tapahtumat
+# Confidence: 85%
+
+id: puolustusvoimat-fi-ajankohtaista-tapahtumat
+name: Maanpuolustuskorkeakoulu / Kuntosali
+url: https://puolustusvoimat.fi/ajankohtaista/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a dedicated 'Tapahtumat' (Events)
+    page at /ajankohtaista/tapahtumat. Events are listed on main page and linked to
+    sub-domain pages (maavoimat.fi, merivoimat.fi, etc.). No iCal or API feed visible.
+    Content appears to be static HTML, no JavaScript rendering needed.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

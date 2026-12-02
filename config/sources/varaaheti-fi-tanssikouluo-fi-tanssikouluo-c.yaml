@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Dance school site with booking calendar at varaaheti.fi. Main site shows news about summer classes 2026 and group activities. The external booking system (varaaheti.fi) appears to be the primary way to view and book dance classes/events. JavaScript rendering likely needed for the booking calendar.
+# Original URL: https://tanssikouluo.fi/
+# Event page: https://www.varaaheti.fi/tanssikouluo/fi/tanssikouluo/classes
+# Confidence: 75%
+
+id: varaaheti-fi-tanssikouluo-fi-tanssikouluo-c
+name: Tanssikoulu å
+url: https://www.varaaheti.fi/tanssikouluo/fi/tanssikouluo/classes
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a dance organization. Dance school site with booking calendar at varaaheti.fi.
+    Main site shows news about summer classes 2026 and group activities. The external
+    booking system (varaaheti.fi) appears to be the primary way to view and book dance
+    classes/events. JavaScript rendering likely needed for the booking calendar.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- dance
+- seed_lipas

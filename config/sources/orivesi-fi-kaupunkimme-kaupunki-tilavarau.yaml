@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Found link to 'Liikuntahallin varauskalenteri ja liikuntavuorojen varaus' (sports hall reservation calendar and sports slot reservations). This appears to be a booking/reservation calendar system for gym activities. The actual calendar interface likely requires loading the reservation system URL to access upcoming events and time slots.
+# Original URL: https://orivesi.fi/asukkaalle/liikunta/liikuntahalli/
+# Event page: https://orivesi.fi/kaupunkimme/kaupunki/tilavaraukset/liikuntavuorojen-varaus/
+# Confidence: 65%
+
+id: orivesi-fi-kaupunkimme-kaupunki-tilavarau
+name: Oriveden liikuntahallin harjoitustila
+url: https://orivesi.fi/kaupunkimme/kaupunki/tilavaraukset/liikuntavuorojen-varaus/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found link to 'Liikuntahallin varauskalenteri
+    ja liikuntavuorojen varaus' (sports hall reservation calendar and sports slot
+    reservations). This appears to be a booking/reservation calendar system for gym
+    activities. The actual calendar interface likely requires loading the reservation
+    system URL to access upcoming events and time slots.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

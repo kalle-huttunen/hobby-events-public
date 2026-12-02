@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Site has a 'Kurssit' (Courses) page and 'Ajankohtaista' (News/Events) section with upcoming activities listed. Individual event pages found (Starttipäivä, Spin classes). No iCal or API endpoints visible. Content appears to be server-rendered HTML.
+# Original URL: https://www.studiotempo.fi/
+# Confidence: 75%
+
+id: studiotempo-fi
+name: Liikunta- ja fysiostudio Tempo
+url: https://www.studiotempo.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a 'Kurssit' (Courses) page and 'Ajankohtaista'
+    (News/Events) section with upcoming activities listed. Individual event pages
+    found (Starttipäivä, Spin classes). No iCal or API endpoints visible. Content
+    appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

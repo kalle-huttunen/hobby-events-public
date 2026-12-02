@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has a 'Kalender' (Calendar) navigation link at /program/ with headings 'Våra kommande händelser' (Our upcoming events) and 'Händelsekalender' (Event calendar). This is a Swedish-language pensioner organization website. No iCal or API endpoints detected in navigation or visible page elements.
+# Original URL: https://oravais.spfpension.fi
+# Event page: https://oravais.spfpension.fi/program/
+# Confidence: 85%
+
+id: oravais-spfpension-fi-program
+name: Tallåsen gym
+url: https://oravais.spfpension.fi/program/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a 'Kalender' (Calendar) navigation
+    link at /program/ with headings 'Våra kommande händelser' (Our upcoming events)
+    and 'Händelsekalender' (Event calendar). This is a Swedish-language pensioner
+    organization website. No iCal or API endpoints detected in navigation or visible
+    page elements.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site offers group fitness classes (Ryhmäliikunta/Spinning) and personal coaching (Valmennus), suggesting scheduled activities. Navigation shows /ryhmaliikunta/ section likely contains class schedules. No visible iCal feed or API. Confidence moderate as actual event listing page structure unknown without visiting subpages.
+# Original URL: https://www.sporthousetrackman.fi/
+# Event page: https://www.sporthousetrackman.fi/ryhmaliikunta/rr-spinning-room
+# Confidence: 60%
+
+id: sporthousetrackman-fi-ryhmaliikunta-rr-spinning-room
+name: Sporthouse Trackman
+url: https://www.sporthousetrackman.fi/ryhmaliikunta/rr-spinning-room
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site offers group fitness classes (Ryhmäliikunta/Spinning)
+    and personal coaching (Valmennus), suggesting scheduled activities. Navigation
+    shows /ryhmaliikunta/ section likely contains class schedules. No visible iCal
+    feed or API. Confidence moderate as actual event listing page structure unknown
+    without visiting subpages.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

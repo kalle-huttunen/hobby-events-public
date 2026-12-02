@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Ii municipality has a dedicated events calendar at tapahtumat.ii.fi (IiKalenteri). Main site lists 'Iissä tapahtuu' section with event links and includes sports events like kunnanmestaruushiihdot (championship skiing). No iCal feed or API endpoint directly visible, but the calendar platform likely supports standard event extraction methods.
+# Original URL: https://www.ii.fi
+# Event page: https://tapahtumat.ii.fi/fi-FI
+# Confidence: 95%
+
+id: tapahtumat-ii-fi-fi-FI
+name: Haminan ala-asteen sali
+url: https://tapahtumat.ii.fi/fi-FI
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Ii municipality has a dedicated events calendar
+    at tapahtumat.ii.fi (IiKalenteri). Main site lists 'Iissä tapahtuu' section with
+    event links and includes sports events like kunnanmestaruushiihdot (championship
+    skiing). No iCal feed or API endpoint directly visible, but the calendar platform
+    likely supports standard event extraction methods.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has a dedicated schedule/timetable page at /aikataulut which lists classes and activities (WOD, On Ramp courses, Kids programs, etc.). Multiple navigation links point to this page. No iCal feed or API visible in the provided content. Content appears to be server-rendered HTML.
+# Original URL: https://www.crossfitkaarina.fi/
+# Event page: https://www.crossfitkaarina.fi/aikataulut
+# Confidence: 85%
+
+id: crossfitkaarina-fi-aikataulut
+name: CrossFit Kaarina
+url: https://www.crossfitkaarina.fi/aikataulut
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Site has a dedicated schedule/timetable
+    page at /aikataulut which lists classes and activities (WOD, On Ramp courses,
+    Kids programs, etc.). Multiple navigation links point to this page. No iCal feed
+    or API visible in the provided content. Content appears to be server-rendered
+    HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

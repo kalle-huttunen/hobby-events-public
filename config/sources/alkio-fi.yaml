@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Alkio-opisto is an educational institution offering courses and study programs. The site has a 'Lyhytkurssit' (short courses) section and 'Ajankohtaista' (news/current) pages that likely list upcoming activities. However, this is primarily an educational institution, not a sports/hobby organization, so it falls outside the expected category.
+# Original URL: http://www.alkio.fi
+# Confidence: 60%
+
+id: alkio-fi
+name: Alkio-opiston liikuntasali
+url: http://www.alkio.fi
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Alkio-opisto is an educational institution
+    offering courses and study programs. The site has a 'Lyhytkurssit' (short courses)
+    section and 'Ajankohtaista' (news/current) pages that likely list upcoming activities.
+    However, this is primarily an educational institution, not a sports/hobby organization,
+    so it falls outside the expected category.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

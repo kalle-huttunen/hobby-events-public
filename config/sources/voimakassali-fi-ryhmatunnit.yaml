@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Navigation includes 'Ryhmätunnit kevät 2026' (Group classes spring 2026) which indicates an events/classes listing page. Site appears to be a WordPress-based gym/fitness facility with courses and classes. No visible iCal feed or API endpoint detected.
+# Original URL: https://voimakassali.fi/
+# Event page: https://voimakassali.fi/ryhmatunnit/
+# Confidence: 85%
+
+id: voimakassali-fi-ryhmatunnit
+name: Voimakas Sali
+url: https://voimakassali.fi/ryhmatunnit/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Navigation includes 'Ryhmätunnit kevät 2026'
+    (Group classes spring 2026) which indicates an events/classes listing page. Site
+    appears to be a WordPress-based gym/fitness facility with courses and classes.
+    No visible iCal feed or API endpoint detected.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

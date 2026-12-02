@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has an 'Ajankohtaista' (News/Events) section accessible from homepage. Content appears to be blog/news posts about activities and announcements rather than a structured calendar. No iCal or API endpoints visible. The page likely contains event information but would need to be fetched to extract details.
+# Original URL: http://www.jpjliikuntakeskus.fi/
+# Event page: https://jpjliikuntakeskus.fi/fi-fi/article/etusivu/ajankohtaista/15/
+# Confidence: 65%
+
+id: jpjliikuntakeskus-fi-fi-fi-article-etusivu-ajankoht
+name: JPJ Liikuntakeskus Oy / kuntosali
+url: https://jpjliikuntakeskus.fi/fi-fi/article/etusivu/ajankohtaista/15/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has an 'Ajankohtaista' (News/Events) section
+    accessible from homepage. Content appears to be blog/news posts about activities
+    and announcements rather than a structured calendar. No iCal or API endpoints
+    visible. The page likely contains event information but would need to be fetched
+    to extract details.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

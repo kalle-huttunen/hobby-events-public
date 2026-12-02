@@ -1,0 +1,23 @@
+# Auto-discovered from business_register (platform: wordpress)
+# Original URL: https://www.lastejooga.ee
+# Probe: ical
+
+id: lastejooga-ee-sundmused
+name: Mittetulundusühing Laste Jooga
+url: https://lastejooga.ee/sundmused/?ical=1
+fetch:
+  method: ical
+  max_pages: 3
+extract:
+  method: ical
+  hint: ''
+location:
+  default_city: Väike-Maarja
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- wellness
+- seed_business_register
+- estonia

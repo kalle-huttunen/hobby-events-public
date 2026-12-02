@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Ryhmäliikunta (group fitness) page with AIKATAULU (schedule) link appears to be the events page for class schedules. Site structure suggests static HTML with likely JavaScript rendering for schedule details.
+# Original URL: http://www.move.fi/
+# Event page: https://www.move.fi/ryhmaeliikunta
+# Confidence: 75%
+
+id: move-fi-ryhmaeliikunta
+name: Move Wellness Center / Kuntosali
+url: https://www.move.fi/ryhmaeliikunta
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Ryhmäliikunta (group fitness) page with AIKATAULU
+    (schedule) link appears to be the events page for class schedules. Site structure
+    suggests static HTML with likely JavaScript rendering for schedule details.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

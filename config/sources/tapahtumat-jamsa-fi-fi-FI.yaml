@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Page about indoor sports facilities links to external event calendar at tapahtumat.jamsa.fi. The calendar URL is visible but actual events/iCal feed availability cannot be confirmed without visiting the calendar site. May require JavaScript rendering.
+# Original URL: https://www.jamsa.fi/vapaa-aika-ja-matkailu/liikunta-ja-ulkoilu/liikuntapaikat/sisaliikuntatilat/
+# Event page: https://tapahtumat.jamsa.fi/fi-FI
+# Confidence: 75%
+
+id: tapahtumat-jamsa-fi-fi-FI
+name: Liikuntahallin kuntosali
+url: https://tapahtumat.jamsa.fi/fi-FI
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Page about indoor sports facilities links to
+    external event calendar at tapahtumat.jamsa.fi. The calendar URL is visible but
+    actual events/iCal feed availability cannot be confirmed without visiting the
+    calendar site. May require JavaScript rendering.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

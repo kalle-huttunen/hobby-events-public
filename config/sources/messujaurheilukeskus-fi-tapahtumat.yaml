@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site is for Tampere Exhibition and Sports Center (event venue). Navigation shows 'Tervetuloa tapahtumiimme!' (Welcome to our events) heading, indicating events section exists. No direct events URL in navigation provided, but typical structure suggests /tapahtumat/ path. No iCal or API endpoints visible. Site appears to be a static HTML site, not JavaScript-rendered.
+# Original URL: http://www.tesc.fi/
+# Event page: https://messujaurheilukeskus.fi/tapahtumat/
+# Confidence: 65%
+
+id: messujaurheilukeskus-fi-tapahtumat
+name: Tampereen messukeskuksen B-halli
+url: https://messujaurheilukeskus.fi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site is for Tampere Exhibition and Sports Center
+    (event venue). Navigation shows 'Tervetuloa tapahtumiimme!' (Welcome to our events)
+    heading, indicating events section exists. No direct events URL in navigation
+    provided, but typical structure suggests /tapahtumat/ path. No iCal or API endpoints
+    visible. Site appears to be a static HTML site, not JavaScript-rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

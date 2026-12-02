@@ -1,0 +1,26 @@
+# Auto-discovered from federation
+# Navigation menu clearly shows 'Tapahtumat' (Events) link. Multiple event-related links found including registration page and specific event pages like lohkotennis. No iCal or API endpoints visible in the provided content.
+# Original URL: https://valkeakoskentennis.fi
+# Event page: https://valkeakoskentennis.fi/tapahtumat
+# Confidence: 95%
+
+id: valkeakoskentennis-fi-tapahtumat
+name: Valkeakosken Tennis ry
+url: https://valkeakoskentennis.fi/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Navigation menu clearly shows 'Tapahtumat'
+    (Events) link. Multiple event-related links found including registration page
+    and specific event pages like lohkotennis. No iCal or API endpoints visible in
+    the provided content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Found events page via 'Tapahtumat' link pointing to visit.multia.fi. Also found sports facility reservation calendar at juliusvaraus.fi. Main site is municipality information portal with event listings on separate visit/tourism domain.
+# Original URL: http://www.multia.fi
+# Event page: https://visit.multia.fi/fi/tapahtumat?view=list&layout=blog
+# Confidence: 85%
+
+id: visit-multia-fi-fi-tapahtumat
+name: Kuntotalon kuntosali
+url: https://visit.multia.fi/fi/tapahtumat?view=list&layout=blog
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found events page via 'Tapahtumat' link pointing
+    to visit.multia.fi. Also found sports facility reservation calendar at juliusvaraus.fi.
+    Main site is municipality information portal with event listings on separate visit/tourism
+    domain.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

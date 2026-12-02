@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has group exercise classes (ryhmäliikunta) with a calendar link to external CubeManager system. Main site shows news/events at /ajankohtaista but the actual schedule/calendar is managed through https://kuntomaailma.cubemanager.fi/calendar/client/ which requires JavaScript rendering. No direct iCal feed visible.
+# Original URL: http://www.kuntomaailma.fi
+# Event page: https://kuntomaailma.cubemanager.fi/calendar/client/
+# Confidence: 85%
+
+id: kuntomaailma-cubemanager-fi-calendar-client
+name: Naisten Kuntomaailma Torikeskus
+url: https://kuntomaailma.cubemanager.fi/calendar/client/
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Site has group exercise classes (ryhmäliikunta)
+    with a calendar link to external CubeManager system. Main site shows news/events
+    at /ajankohtaista but the actual schedule/calendar is managed through https://kuntomaailma.cubemanager.fi/calendar/client/
+    which requires JavaScript rendering. No direct iCal feed visible.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Liikkuva Kuopio is the sports/leisure portal for Kuopio city. Multiple event-related pages found including school holiday events, elderly exercise programs, and countryside sports events. No iCal feed or API detected. Content appears to be server-rendered HTML.
+# Original URL: https://www.liikkuvakuopio.fi
+# Event page: https://www.kuopio.fi/vapaa-aika-ja-hyvinvointi/liikkuva-kuopio/
+# Confidence: 75%
+
+id: kuopio-fi-vapaa-aika-ja-hyvinvointi-liik
+name: Vehmersalmen kuntosali
+url: https://www.kuopio.fi/vapaa-aika-ja-hyvinvointi/liikkuva-kuopio/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Liikkuva Kuopio is the sports/leisure portal
+    for Kuopio city. Multiple event-related pages found including school holiday events,
+    elderly exercise programs, and countryside sports events. No iCal feed or API
+    detected. Content appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

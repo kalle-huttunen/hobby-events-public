@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Fitness studio with group exercise classes. Navigation menu shows 'RYHMÄLIIKUNTA → aikataulu' (group exercise schedule) as the main events page. Also has external booking system at varaaheti.fi. No direct iCal or API endpoints visible on main page.
+# Original URL: http://www.fiilis.com/
+# Event page: https://www.fiilis.com/ryhmaliikunta-aikataulu
+# Confidence: 85%
+
+id: fiilis-com-ryhmaliikunta-aikataulu
+name: Kuntostudio Fiilis
+url: https://www.fiilis.com/ryhmaliikunta-aikataulu
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Fitness studio with group exercise classes.
+    Navigation menu shows 'RYHMÄLIIKUNTA → aikataulu' (group exercise schedule) as
+    the main events page. Also has external booking system at varaaheti.fi. No direct
+    iCal or API endpoints visible on main page.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

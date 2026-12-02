@@ -1,0 +1,17 @@
+# marttila — municipal event calendar (iCal feed)
+
+id: kunta-marttila
+name: Marttila tapahtumat
+url: https://marttila.fi/tapahtumat/?ical=1
+fetch:
+  method: ical
+extract:
+  method: ical
+location:
+  default_city: Marttila
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- culture
+- municipality

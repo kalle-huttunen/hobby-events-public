@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has an 'Ajankohtaista' (News/Current) section listing upcoming events and activities. Multiple event URLs found but no dedicated events calendar, iCal feed, or API visible. Content appears to be blog-style news posts about events and wellness activities.
+# Original URL: https://www.hutunki.fi
+# Event page: https://hutunki.fi/fi-fi/tietoa-meista/ajankohtaista/80/
+# Confidence: 65%
+
+id: hutunki-fi-fi-fi-tietoa-meista-ajankohtai
+name: Liikuntakeskus Hutungin peilisali
+url: https://hutunki.fi/fi-fi/tietoa-meista/ajankohtaista/80/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a dance organization. Site has an 'Ajankohtaista' (News/Current) section
+    listing upcoming events and activities. Multiple event URLs found but no dedicated
+    events calendar, iCal feed, or API visible. Content appears to be blog-style news
+    posts about events and wellness activities.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_lipas

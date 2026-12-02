@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has a clear events calendar page at /kalenteri.html with multiple recurring events including sports classes (kevytjumppa, kuntojumppa, perjantaijumppa). Navigation menu explicitly mentions 'Rautahovissa tapahtuu' (Events at Rautahovi). No iCal feed or API endpoint visible in page structure.
+# Original URL: https://www.rautahovi.fi/
+# Event page: https://www.rautahovi.fi/kalenteri.html
+# Confidence: 95%
+
+id: rautahovi-fi-kalenteri.html
+name: Rautahovin sali
+url: https://www.rautahovi.fi/kalenteri.html
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a clear events calendar page at /kalenteri.html
+    with multiple recurring events including sports classes (kevytjumppa, kuntojumppa,
+    perjantaijumppa). Navigation menu explicitly mentions 'Rautahovissa tapahtuu'
+    (Events at Rautahovi). No iCal feed or API endpoint visible in page structure.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

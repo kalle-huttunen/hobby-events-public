@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Vetosali is a CrossTraining gym in Helsinki with a dedicated 'Aikataulu' (Schedule) page for class/training times. The site lists various training types (CrossTraining, Personal training, Gymnastics, Yoga). No iCal feed or API endpoint visible on the main page. The schedule page likely contains event/class listings that would need to be extracted via LLM.
+# Original URL: https://www.vetosali.fi/
+# Event page: https://vetosali.fi/aikataulu/
+# Confidence: 85%
+
+id: vetosali-fi-aikataulu
+name: Vetosali
+url: https://vetosali.fi/aikataulu/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Vetosali is a CrossTraining gym in Helsinki
+    with a dedicated 'Aikataulu' (Schedule) page for class/training times. The site
+    lists various training types (CrossTraining, Personal training, Gymnastics, Yoga).
+    No iCal feed or API endpoint visible on the main page. The schedule page likely
+    contains event/class listings that would need to be extracted via LLM.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

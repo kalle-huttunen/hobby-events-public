@@ -1,0 +1,23 @@
+# Auto-discovered from business_register (platform: wordpress)
+# Original URL: https://www.kalamajasuveteater.ee
+# Probe: http_with_dates
+
+id: kalamajasuveteater-ee
+name: MTÜ KALAMAJA SUVETEATER
+url: https://www.kalamajasuveteater.ee
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: This is a art organization.
+location:
+  default_city: Kristiine
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- art
+- seed_business_register
+- estonia

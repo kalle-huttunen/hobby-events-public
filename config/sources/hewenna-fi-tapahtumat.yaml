@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site offers guided yoga classes and wellness services. Navigation includes 'Ajankohtaista' (Current/News) link pointing to /tapahtumat (events) page which likely lists upcoming classes and courses. Also has 'Ajanvaraus' (booking) page at /ryhmatunnit. No iCal or API visible, but content appears to be static HTML.
+# Original URL: https://www.hewenna.fi/
+# Event page: https://www.hewenna.fi/tapahtumat
+# Confidence: 75%
+
+id: hewenna-fi-tapahtumat
+name: HeWenna
+url: https://www.hewenna.fi/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site offers guided yoga classes and wellness
+    services. Navigation includes 'Ajankohtaista' (Current/News) link pointing to
+    /tapahtumat (events) page which likely lists upcoming classes and courses. Also
+    has 'Ajanvaraus' (booking) page at /ryhmatunnit. No iCal or API visible, but content
+    appears to be static HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

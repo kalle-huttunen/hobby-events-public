@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Current page is about gym facilities. Multiple event calendar links found: main event calendar (kalenteri.turku.fi) and hobby/sports activities calendar (harrastukset.turku.fi) appear to be the primary event listing systems for Turku. The hobby calendar (harrastukset.turku.fi) is most relevant for sports activities.
+# Original URL: http://www.turku.fi/vapaa-aika/liikunta/sisaliikunta/kuntosalit
+# Event page: https://harrastukset.turku.fi/fi-FI
+# Confidence: 85%
+
+id: harrastukset-turku-fi-fi-FI
+name: Pansion kuntosali
+url: https://harrastukset.turku.fi/fi-FI
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: 'This is a sports organization. Current page is about gym facilities. Multiple
+    event calendar links found: main event calendar (kalenteri.turku.fi) and hobby/sports
+    activities calendar (harrastukset.turku.fi) appear to be the primary event listing
+    systems for Turku. The hobby calendar (harrastukset.turku.fi) is most relevant
+    for sports activities.'
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Rovaniemi.fi has a dedicated event calendar at tapahtumat.rovaniemi.fi (linked as 'Tapahtumakalenteri' and 'Tapahtumat'). This appears to be a separate events portal. No iCal feed or API endpoint visible on the main page. The external event calendar likely requires JavaScript rendering.
+# Original URL: http://www.rovaniemi.fi/
+# Event page: https://tapahtumat.rovaniemi.fi/
+# Confidence: 85%
+
+id: tapahtumat-rovaniemi-fi
+name: Keltakankaan kuntosali
+url: https://tapahtumat.rovaniemi.fi/
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Rovaniemi.fi has a dedicated event calendar
+    at tapahtumat.rovaniemi.fi (linked as 'Tapahtumakalenteri' and 'Tapahtumat').
+    This appears to be a separate events portal. No iCal feed or API endpoint visible
+    on the main page. The external event calendar likely requires JavaScript rendering.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site is Diakonissalaitos (a Finnish diaconal organization), not a sports/hobby site. Has an events page at /ajankohtaista/tapahtumat/ but organization focuses on social services and advocacy, not sports/hobbies. Does not match expected category.
+# Original URL: https://www.hoiva.fi
+# Event page: https://www.diakonissalaitos.fi/ajankohtaista/tapahtumat/
+# Confidence: 70%
+
+id: diakonissalaitos-fi-ajankohtaista-tapahtumat
+name: Palvelukeskus Kotikallio / Liikuntasali
+url: https://www.diakonissalaitos.fi/ajankohtaista/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site is Diakonissalaitos (a Finnish diaconal
+    organization), not a sports/hobby site. Has an events page at /ajankohtaista/tapahtumat/
+    but organization focuses on social services and advocacy, not sports/hobbies.
+    Does not match expected category.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

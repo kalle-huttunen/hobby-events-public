@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Current page is about sports/liikunta with a spring/summer 2026 brochure. Event-related navigation links to https://nousiainen.fi/vapaa-aika-ja-hyvinvointi/tapahtumat/ (Events and tourism) which appears to be the main events page. No iCal feed or API endpoint visible on current page. Content appears to be statically rendered HTML.
+# Original URL: https://nousiainen.fi/liikunta-ja-nuorisotyo/liikunta/
+# Event page: https://nousiainen.fi/vapaa-aika-ja-hyvinvointi/tapahtumat/
+# Confidence: 75%
+
+id: nousiainen-fi-vapaa-aika-ja-hyvinvointi-tapa
+name: Nouste Areena
+url: https://nousiainen.fi/vapaa-aika-ja-hyvinvointi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Current page is about sports/liikunta with
+    a spring/summer 2026 brochure. Event-related navigation links to https://nousiainen.fi/vapaa-aika-ja-hyvinvointi/tapahtumat/
+    (Events and tourism) which appears to be the main events page. No iCal feed or
+    API endpoint visible on current page. Content appears to be statically rendered
+    HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

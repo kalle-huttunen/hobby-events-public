@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Fitness center with group exercise schedule (ryhmäliikunta-aikataulu) likely displaying classes/activities. The schedule page is probably JavaScript-rendered and requires headless browser to extract event details.
+# Original URL: https://www.x-lab.fi/
+# Event page: https://www.x-lab.fi/rl-aikataulu
+# Confidence: 85%
+
+id: x-lab-fi-rl-aikataulu
+name: Experience Lab Lauttasaari / Liikuntakeskus
+url: https://www.x-lab.fi/rl-aikataulu
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Fitness center with group exercise schedule
+    (ryhmäliikunta-aikataulu) likely displaying classes/activities. The schedule page
+    is probably JavaScript-rendered and requires headless browser to extract event
+    details.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

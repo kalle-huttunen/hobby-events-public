@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site offers Pilates courses and classes (kurssit). Main event page appears to be at /palvelut/fiilis/kurssit/. Multiple course references found including 'Pilateksen perusteet 18.8.-15.9.25'. No iCal or API endpoints visible. Site structure suggests courses/classes are listed but requires HTTP fetch to see actual event details.
+# Original URL: http://www.elementstudio.fi/
+# Confidence: 75%
+
+id: elementstudio-fi
+name: Element Studio
+url: http://www.elementstudio.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site offers Pilates courses and classes (kurssit).
+    Main event page appears to be at /palvelut/fiilis/kurssit/. Multiple course references
+    found including 'Pilateksen perusteet 18.8.-15.9.25'. No iCal or API endpoints
+    visible. Site structure suggests courses/classes are listed but requires HTTP
+    fetch to see actual event details.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

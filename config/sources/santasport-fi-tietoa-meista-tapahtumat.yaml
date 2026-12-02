@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Found dedicated events page at /tietoa-meista/tapahtumat/. Also has group fitness calendar at /vapaa-aika/ryhmaliikunta/#kalenteri and sports/camps at /urheilu/lajit/. No iCal feed or API visible in the page.
+# Original URL: https://www.cmssantasport.fi
+# Event page: https://santasport.fi/tietoa-meista/tapahtumat/
+# Confidence: 85%
+
+id: santasport-fi-tietoa-meista-tapahtumat
+name: Santasportin CMS-kuntosali
+url: https://santasport.fi/tietoa-meista/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found dedicated events page at /tietoa-meista/tapahtumat/.
+    Also has group fitness calendar at /vapaa-aika/ryhmaliikunta/#kalenteri and sports/camps
+    at /urheilu/lajit/. No iCal feed or API visible in the page.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

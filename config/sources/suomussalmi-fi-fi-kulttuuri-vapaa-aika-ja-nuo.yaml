@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Municipal website with multiple event-related pages. 'Liikuntatapahtumat' (sports events) and 'Leiritoiminta' (camp activities) are the most relevant for sports/hobby events. 'Kurssitarjonta' (course offerings) also lists activities. No iCal or API visible. Content likely static HTML.
+# Original URL: http://www.suomussalmi.fi/
+# Event page: http://www.suomussalmi.fi/fi/kulttuuri-vapaa-aika-ja-nuoret/liikuntapalvelut/liikuntatapahtumat
+# Confidence: 85%
+
+id: suomussalmi-fi-fi-kulttuuri-vapaa-aika-ja-nuo
+name: Siikarannan liikuntasali
+url: http://www.suomussalmi.fi/fi/kulttuuri-vapaa-aika-ja-nuoret/liikuntapalvelut/liikuntatapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipal website with multiple event-related
+    pages. 'Liikuntatapahtumat' (sports events) and 'Leiritoiminta' (camp activities)
+    are the most relevant for sports/hobby events. 'Kurssitarjonta' (course offerings)
+    also lists activities. No iCal or API visible. Content likely static HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

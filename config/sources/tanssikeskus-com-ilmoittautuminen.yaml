@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has heading 'Katso tulevat tunnit!' (See upcoming classes) and registration/enrollment link. Likely displays class schedule on the ilmoittautuminen (registration) page. No direct iCal feed or API visible in page structure.
+# Original URL: http://www.tanssikeskus.com/
+# Event page: http://www.tanssikeskus.com/ilmoittautuminen
+# Confidence: 70%
+
+id: tanssikeskus-com-ilmoittautuminen
+name: Uimahallin tanssitila
+url: http://www.tanssikeskus.com/ilmoittautuminen
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a dance organization. Site has heading 'Katso tulevat tunnit!' (See
+    upcoming classes) and registration/enrollment link. Likely displays class schedule
+    on the ilmoittautuminen (registration) page. No direct iCal feed or API visible
+    in page structure.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_lipas

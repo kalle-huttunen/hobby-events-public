@@ -1,0 +1,22 @@
+# Auto-discovered from manual (platform: drupal)
+# Original URL: https://www.elva.ee/events
+# Probe: http_with_dates
+
+id: elva-ee-events
+name: elva municipality
+url: https://www.elva.ee/events/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: ''
+location:
+  default_city: elva
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- seed_manual
+- estonia

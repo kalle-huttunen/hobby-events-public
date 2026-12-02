@@ -1,0 +1,24 @@
+# Lieto — municipal event calendar
+# Auto-discovered: 48 date patterns found on page
+
+id: kunta-lieto
+name: "Lieto tapahtumat"
+url: "https://lieto.fi/lieto/tapahtumat/"
+
+fetch:
+  method: http
+
+extract:
+  method: llm
+  hint: "Municipal event calendar. Extract all upcoming events with dates, venues, and descriptions."
+  css_selector: "article, .event-item, .entry-content, main, [class*='event']"
+
+location:
+  default_city: "Lieto"
+  geocode: true
+
+schedule: "0 8 * * 1"
+enabled: true
+tags:
+  - culture
+  - municipality

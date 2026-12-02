@@ -1,0 +1,27 @@
+# Auto-discovered from federation
+# This is a product/registration page for a specific event (wrestling camp April 19-23, 2026). The navigation shows 'Liikuntaleirit' (sports camps) and 'Sporttiviikonloput' (sports weekends) which likely list upcoming events. The main events listing page appears to be at /tuoteryhmat/liikuntaleirit. No iCal or API endpoints are visible on this page.
+# Original URL: https://shop.kuortane.com/tilaus/lisaa_tuote/960
+# Event page: https://shop.kuortane.com/tuoteryhmat/liikuntaleirit
+# Confidence: 85%
+
+id: shop-kuortane-com-tuoteryhmat-liikuntaleirit
+name: Lisätiedot ja ilmoittautuminen
+url: https://shop.kuortane.com/tuoteryhmat/liikuntaleirit
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. This is a product/registration page for
+    a specific event (wrestling camp April 19-23, 2026). The navigation shows 'Liikuntaleirit'
+    (sports camps) and 'Sporttiviikonloput' (sports weekends) which likely list upcoming
+    events. The main events listing page appears to be at /tuoteryhmat/liikuntaleirit.
+    No iCal or API endpoints are visible on this page.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_federation

@@ -1,0 +1,10 @@
+[Unit]
+Description=Run hobby events pipeline every 4 hours
+
+[Timer]
+OnCalendar=*-*-* 0/4:00:00
+RandomizedDelaySec=300
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# The site has a dedicated event calendar page (Tapahtumakalenteri) accessible via navigation. Multiple event-related links found including exhibition calendars and course listings. No visible iCal feed or API endpoint detected. Content appears to be server-rendered HTML.
+# Original URL: http://www.suonenjoki.fi/
+# Event page: https://suonenjoki.fi/tapahtumakalenteri/
+# Confidence: 85%
+
+id: suonenjoki-fi-tapahtumakalenteri
+name: Uimahallin kuntosali
+url: https://suonenjoki.fi/tapahtumakalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. The site has a dedicated event calendar page
+    (Tapahtumakalenteri) accessible via navigation. Multiple event-related links found
+    including exhibition calendars and course listings. No visible iCal feed or API
+    endpoint detected. Content appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

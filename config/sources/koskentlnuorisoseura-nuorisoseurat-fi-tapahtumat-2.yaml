@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Site has clear 'Tapahtumat' (Events) navigation link. Standard WordPress/website structure with events listing page. No iCal or API visible in navigation.
+# Original URL: https://koskentlnuorisoseura.nuorisoseurat.fi/
+# Event page: https://koskentlnuorisoseura.nuorisoseurat.fi/tapahtumat-2/
+# Confidence: 95%
+
+id: koskentlnuorisoseura-nuorisoseurat-fi-tapahtumat-2
+name: Nuortentuvan sali
+url: https://koskentlnuorisoseura.nuorisoseurat.fi/tapahtumat-2/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has clear 'Tapahtumat' (Events) navigation
+    link. Standard WordPress/website structure with events listing page. No iCal or
+    API visible in navigation.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

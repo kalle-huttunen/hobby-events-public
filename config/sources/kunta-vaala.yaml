@@ -1,0 +1,24 @@
+# Vaala — municipal event calendar
+# Auto-discovered: 32 date patterns found on page
+
+id: kunta-vaala
+name: "Vaala tapahtumat"
+url: "https://www.vaala.fi/tapahtumat/"
+
+fetch:
+  method: http
+
+extract:
+  method: llm
+  hint: "Municipal event calendar. Extract all upcoming events with dates, venues, and descriptions."
+  css_selector: "article, .event-item, .entry-content, main, [class*='event']"
+
+location:
+  default_city: "Vaala"
+  geocode: true
+
+schedule: "0 8 * * 1"
+enabled: true
+tags:
+  - culture
+  - municipality

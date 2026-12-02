@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Found 'Matkailu ja tapahtumat' (Tourism and Events) link which likely lists upcoming events. Also found 'Ajankohtaista' (Current/News) section. No direct iCal or API endpoints visible on homepage. Need to verify if events/activities are actually listed on the tourism page.
+# Original URL: https://www.asikkala.fi
+# Event page: https://www.asikkala.fi/matkailu-ja-tapahtumat/
+# Confidence: 65%
+
+id: asikkala-fi-matkailu-ja-tapahtumat
+name: Asikkalan liikuntahallin kuntosali
+url: https://www.asikkala.fi/matkailu-ja-tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found 'Matkailu ja tapahtumat' (Tourism and
+    Events) link which likely lists upcoming events. Also found 'Ajankohtaista' (Current/News)
+    section. No direct iCal or API endpoints visible on homepage. Need to verify if
+    events/activities are actually listed on the tourism page.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

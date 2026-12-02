@@ -1,0 +1,28 @@
+# Auto-discovered from federation
+# Site has GolfBox competition calendar integration for Finnish Senior Tour golf events. The main event calendar is accessed through GolfBox-kilpailukalenteri page which uses JavaScript hash routing (#/customer/524/schedule/2026). No direct iCal or API endpoints visible, but calendar is dynamically rendered via GolfBox system.
+# Original URL: https://www.suomengolfseniorit.fi/finnish-senior-tour-fst
+# Event page: https://www.suomengolfseniorit.fi/golfbox-kilpailukalenteri
+# Confidence: 85%
+
+id: suomengolfseniorit-fi-golfbox-kilpailukalenteri
+name: Finnish Senior Tour
+url: https://www.suomengolfseniorit.fi/golfbox-kilpailukalenteri
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Site has GolfBox competition calendar integration
+    for Finnish Senior Tour golf events. The main event calendar is accessed through
+    GolfBox-kilpailukalenteri page which uses JavaScript hash routing (#/customer/524/schedule/2026).
+    No direct iCal or API endpoints visible, but calendar is dynamically rendered
+    via GolfBox system.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_federation

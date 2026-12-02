@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Found dedicated event calendar at tapahtumat.rauma.fi. Main site is city government portal with events link in navigation. The tapahtumat.rauma.fi subdomain appears to be the primary events/calendar service. No visible iCal or API endpoints in provided content.
+# Original URL: http://www.rauma.fi/
+# Event page: https://tapahtumat.rauma.fi/fi-FI
+# Confidence: 95%
+
+id: tapahtumat-rauma-fi-fi-FI
+name: Kourujärven väestönsuojan kuntosali
+url: https://tapahtumat.rauma.fi/fi-FI
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found dedicated event calendar at tapahtumat.rauma.fi.
+    Main site is city government portal with events link in navigation. The tapahtumat.rauma.fi
+    subdomain appears to be the primary events/calendar service. No visible iCal or
+    API endpoints in provided content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

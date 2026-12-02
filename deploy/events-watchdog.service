@@ -1,0 +1,9 @@
+[Unit]
+Description=Hobby Events system watchdog
+
+[Service]
+Type=oneshot
+WorkingDirectory=INSTALL_DIR
+EnvironmentFile=INSTALL_DIR/.env
+ExecStart=/bin/bash INSTALL_DIR/deploy/watchdog.sh
+TimeoutStartSec=60

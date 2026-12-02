@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Municipality website with dedicated 'Tapahtumakalenteri' (Event Calendar) page under 'Vapaa-aika ja hyvinvointi' (Leisure and Wellness) section. Also has special '150-juhlavuoden tapahtumat' (150th anniversary events) page. No iCal or API endpoints visible from navigation.
+# Original URL: http://www.utsjoki.fi/
+# Event page: https://www.utsjoki.fi/vapaa-aika-ja-hyvinvointi/tapahtumakalenteri-2/
+# Confidence: 85%
+
+id: utsjoki-fi-vapaa-aika-ja-hyvinvointi-tapa
+name: Utsjoen kuntosali
+url: https://www.utsjoki.fi/vapaa-aika-ja-hyvinvointi/tapahtumakalenteri-2/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipality website with dedicated 'Tapahtumakalenteri'
+    (Event Calendar) page under 'Vapaa-aika ja hyvinvointi' (Leisure and Wellness)
+    section. Also has special '150-juhlavuoden tapahtumat' (150th anniversary events)
+    page. No iCal or API endpoints visible from navigation.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

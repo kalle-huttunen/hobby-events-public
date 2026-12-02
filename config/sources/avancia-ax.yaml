@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Homepage shows 'Gruppträningsschema' (group training schedule) and 'Aktuellt' (news/current) sections indicating upcoming activities. No dedicated events page URL found, but content suggests events/classes are listed on the main page or accessible through the training schedule section.
+# Original URL: http://www.avancia.ax
+# Confidence: 70%
+
+id: avancia-ax
+name: Avancian iso kuntosali
+url: http://www.avancia.ax
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Homepage shows 'Gruppträningsschema' (group
+    training schedule) and 'Aktuellt' (news/current) sections indicating upcoming
+    activities. No dedicated events page URL found, but content suggests events/classes
+    are listed on the main page or accessible through the training schedule section.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

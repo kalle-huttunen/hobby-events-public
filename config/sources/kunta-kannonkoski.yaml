@@ -1,0 +1,24 @@
+# Kannonkoski — municipal event calendar
+# Auto-discovered: 42 date patterns found on page
+
+id: kunta-kannonkoski
+name: "Kannonkoski tapahtumat"
+url: "https://www.kannonkoski.fi/tapahtumakalenteri"
+
+fetch:
+  method: http
+
+extract:
+  method: llm
+  hint: "Municipal event calendar. Extract all upcoming events with dates, venues, and descriptions."
+  css_selector: "article, .event-item, .entry-content, main, [class*='event']"
+
+location:
+  default_city: "Kannonkoski"
+  geocode: true
+
+schedule: "0 8 * * 1"
+enabled: true
+tags:
+  - culture
+  - municipality

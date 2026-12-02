@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has 'Ajankohtaista' (Current/News) section which typically contains event information on Finnish sports club sites, but this appears to be a news/blog page rather than a dedicated calendar. No calendar interface, iCal feed, or API visible. Sport-specific sections exist but appear to be informational rather than event listings.
+# Original URL: http://nivalanurheilijat.sporttisaitti.com/
+# Event page: http://nivalanurheilijat.sporttisaitti.com/uutiset/
+# Confidence: 55%
+
+id: nivalanurheilijat-sporttisaitti-com-uutiset
+name: Tuiskulan liikuntasali
+url: http://nivalanurheilijat.sporttisaitti.com/uutiset/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has 'Ajankohtaista' (Current/News) section
+    which typically contains event information on Finnish sports club sites, but this
+    appears to be a news/blog page rather than a dedicated calendar. No calendar interface,
+    iCal feed, or API visible. Sport-specific sections exist but appear to be informational
+    rather than event listings.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

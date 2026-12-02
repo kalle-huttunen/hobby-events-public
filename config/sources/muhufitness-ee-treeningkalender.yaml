@@ -1,0 +1,23 @@
+# Auto-discovered from business_register (platform: wordpress)
+# Original URL: https://www.muhufitness.ee
+# Probe: http_with_dates
+
+id: muhufitness-ee-treeningkalender
+name: Mittetulundusühing Muhufitness
+url: https://www.muhufitness.ee/treeningkalender
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: This is a sports organization.
+location:
+  default_city: Kuivastu
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_business_register
+- estonia

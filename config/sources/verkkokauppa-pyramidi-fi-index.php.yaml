@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Fitness center with class schedule (Tuntikalenteri) accessible via external webshop platform. Also has group exercise calendar (Ryhmäliikuntakalenteri) linked on main site. JavaScript likely needed for interactive calendar.
+# Original URL: https://www.pyramidi.fi/
+# Event page: https://verkkokauppa.pyramidi.fi/index.php?func=la
+# Confidence: 85%
+
+id: verkkokauppa-pyramidi-fi-index.php
+name: Kuntokeskus Pyramidi keskusta
+url: https://verkkokauppa.pyramidi.fi/index.php?func=la
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Fitness center with class schedule (Tuntikalenteri)
+    accessible via external webshop platform. Also has group exercise calendar (Ryhmäliikuntakalenteri)
+    linked on main site. JavaScript likely needed for interactive calendar.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

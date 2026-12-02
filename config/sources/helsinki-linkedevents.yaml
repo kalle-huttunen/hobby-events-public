@@ -1,0 +1,52 @@
+# Helsinki LinkedEvents API — the gold standard for Finnish event data.
+# Many cities (Espoo, Turku, Oulu) use the same API format.
+# Docs: https://api.hel.fi/linkedevents/v1/
+
+id: helsinki-linkedevents
+name: "Helsinki LinkedEvents"
+url: "https://api.hel.fi/linkedevents/v1/"
+
+fetch:
+  method: api
+  max_pages: 130  # ~12,500 events at 100/page
+  pagination: cursor
+
+api:
+  base_url: "https://api.hel.fi/linkedevents/v1"
+  endpoint: "/event/"
+  params:
+    # No keyword filter — get ALL events (12,500+ including libraries, churches, community)
+    start: "today"
+    sort: "start_time"
+    page_size: "100"
+    include: "location"
+    # super_event_type removed — was filtering 12,507 → 2,680
+  response_path: "data"
+  field_map:
+    title: "name.fi|name.en|name.sv"
+    description: "short_description.fi|short_description.en"
+    start_date: "start_time"
+    end_date: "end_time"
+    location_name: "location.name.fi|location.name.en"
+    address: "location.street_address.fi"
+    city: "location.address_locality.fi"
+    image_url: "images.0.url"
+    registration_url: "info_url.fi|info_url.en"
+    source_url: "@id"
+    price: "offers.0.price.fi|offers.0.price.en"
+    categories: "keywords"
+
+extract:
+  method: json_map
+
+location:
+  default_city: "Helsinki"
+  geocode: true
+
+schedule: "0 */4 * * *"  # Every 4 hours — high-volume source
+enabled: true
+tags:
+  - sports
+  - culture
+  - courses
+  - multi_city

@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has an 'Ajankohtaista' (News/Current) section that lists upcoming events and activities like HYROX training sessions and fitness course startups. Events appear to be presented as blog posts with individual event pages rather than a structured calendar or ICS feed. No iCal or API endpoints visible.
+# Original URL: https://hyvinkaanliikuntakeskus.fi/
+# Event page: https://hyvinkaanliikuntakeskus.fi/ajankohtaista
+# Confidence: 85%
+
+id: hyvinkaanliikuntakeskus-fi-ajankohtaista
+name: Hyvinkään Liikuntakaskus
+url: https://hyvinkaanliikuntakeskus.fi/ajankohtaista
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has an 'Ajankohtaista' (News/Current)
+    section that lists upcoming events and activities like HYROX training sessions
+    and fitness course startups. Events appear to be presented as blog posts with
+    individual event pages rather than a structured calendar or ICS feed. No iCal
+    or API endpoints visible.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,28 @@
+# Auto-discovered from lipas
+# GOGO Liikuntakeskus is a Finnish sports/fitness center with multiple event/schedule pages. Main schedule at /aikataulut shows group classes and activities. They use GoActiveBooking system for reservations with API access. Also has /tulevat-tapahtumat (upcoming events) page. PDF schedule available for spring 2026. No direct iCal feed visible but GoActiveBooking API likely provides structured data access.
+# Original URL: http://www.gogo.fi/
+# Event page: https://gogo.fi/aikataulut
+# Confidence: 85%
+
+id: gogo-fi-aikataulut
+name: GoGo City
+url: https://gogo.fi/aikataulut
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: json_map
+  hint: This is a sports organization. GOGO Liikuntakeskus is a Finnish sports/fitness
+    center with multiple event/schedule pages. Main schedule at /aikataulut shows
+    group classes and activities. They use GoActiveBooking system for reservations
+    with API access. Also has /tulevat-tapahtumat (upcoming events) page. PDF schedule
+    available for spring 2026. No direct iCal feed visible but GoActiveBooking API
+    likely provides structured data access.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

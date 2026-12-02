@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Site has a 'Tanssit' (dances/events) navigation link. Main page shows upcoming dance event on 5.4.2026. The /tanssit/ page likely lists events. No iCal or API endpoints visible. Content appears static HTML.
+# Original URL: http://www.alapitkanns.fi/
+# Event page: http://www.alapitkanns.fi/tanssit/
+# Confidence: 85%
+
+id: alapitkanns-fi-tanssit
+name: Alapitkän nuorisoseurantalon sali
+url: http://www.alapitkanns.fi/tanssit/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a 'Tanssit' (dances/events) navigation
+    link. Main page shows upcoming dance event on 5.4.2026. The /tanssit/ page likely
+    lists events. No iCal or API endpoints visible. Content appears static HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

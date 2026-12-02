@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has a 'TALKOOT 28-29.3' link and mentions upcoming courses like 'On-Ramp peruskurssi alkaa 24.11.2025' and 'Punttikoulu 11-14 vuotiaat'. The /pages/valmennukset URL appears to be the training/classes page. No iCal or API visible. Content appears to be server-rendered.
+# Original URL: http://www.kuntokeskustimmi.fi/
+# Event page: http://www.kuntokeskustimmi.fi/pages/valmennukset
+# Confidence: 85%
+
+id: kuntokeskustimmi-fi-pages-valmennukset
+name: Kuntokeskus Timmi
+url: http://www.kuntokeskustimmi.fi/pages/valmennukset
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a 'TALKOOT 28-29.3' link and mentions
+    upcoming courses like 'On-Ramp peruskurssi alkaa 24.11.2025' and 'Punttikoulu
+    11-14 vuotiaat'. The /pages/valmennukset URL appears to be the training/classes
+    page. No iCal or API visible. Content appears to be server-rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

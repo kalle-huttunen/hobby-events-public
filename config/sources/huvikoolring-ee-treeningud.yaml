@@ -1,0 +1,24 @@
+# Auto-discovered from business_register (platform: wordpress)
+# Original URL: https://www.huvikoolring.ee
+# Probe: http_with_dates
+
+id: huvikoolring-ee-treeningud
+name: Huvikool Ring
+url: https://www.huvikoolring.ee/treeningud
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: This is a kids organization.
+  css_selector: article
+location:
+  default_city: Kristiine
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- kids
+- seed_business_register
+- estonia

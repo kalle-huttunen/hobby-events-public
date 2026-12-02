@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has dedicated 'Tapahtumat' (Events) page in navigation. External calendar link found at seniortek.asio.fi suggests events management through third-party system. No direct iCal or API endpoints visible.
+# Original URL: https://ranuanpeura.sporttisaitti.com/
+# Event page: https://ranuanpeura.sporttisaitti.com/tapahtumat/
+# Confidence: 85%
+
+id: ranuanpeura-sporttisaitti-com-tapahtumat
+name: Ranuan Peuran voimailusali
+url: https://ranuanpeura.sporttisaitti.com/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Site has dedicated 'Tapahtumat' (Events)
+    page in navigation. External calendar link found at seniortek.asio.fi suggests
+    events management through third-party system. No direct iCal or API endpoints
+    visible.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

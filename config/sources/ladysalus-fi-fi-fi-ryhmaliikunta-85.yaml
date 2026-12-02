@@ -1,0 +1,28 @@
+# Auto-discovered from lipas
+# Lady Salus is a women's gym in Järvenpää with group exercise classes. Found 'Aikataulu ja varaus' (Schedule and booking) link under Ryhmäliikunta (Group exercise) section. The schedule appears to be on the same page with an anchor. Content likely uses JavaScript for interactive scheduling/booking functionality. No iCal or API feeds detected in page source.
+# Original URL: https://www.ladysalus.fi/
+# Event page: https://www.ladysalus.fi/fi-fi/ryhmaliikunta/85/#aikataulu
+# Confidence: 75%
+
+id: ladysalus-fi-fi-fi-ryhmaliikunta-85
+name: Lady Salus
+url: https://www.ladysalus.fi/fi-fi/ryhmaliikunta/85/#aikataulu
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Lady Salus is a women's gym in Järvenpää with
+    group exercise classes. Found 'Aikataulu ja varaus' (Schedule and booking) link
+    under Ryhmäliikunta (Group exercise) section. The schedule appears to be on the
+    same page with an anchor. Content likely uses JavaScript for interactive scheduling/booking
+    functionality. No iCal or API feeds detected in page source.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

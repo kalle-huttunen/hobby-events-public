@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Fitness center with group classes. Navigation includes 'Varaa ryhmäliikunta' (Book group exercise) linking to /kalenteri/ (calendar) page. Also references a PDF schedule for Spring 2026. The calendar page likely requires JavaScript rendering to display booking options and class schedules.
+# Original URL: https://kuntokeskussaterinportti.fi/
+# Event page: https://kuntokeskussaterinportti.fi/kalenteri/
+# Confidence: 85%
+
+id: kuntokeskussaterinportti-fi-kalenteri
+name: Kuntokeskus Säterinportti
+url: https://kuntokeskussaterinportti.fi/kalenteri/
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Fitness center with group classes. Navigation
+    includes 'Varaa ryhmäliikunta' (Book group exercise) linking to /kalenteri/ (calendar)
+    page. Also references a PDF schedule for Spring 2026. The calendar page likely
+    requires JavaScript rendering to display booking options and class schedules.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

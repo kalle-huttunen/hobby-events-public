@@ -1,0 +1,22 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: http://www.kokemaenfysioterapia.fi/
+# Confidence: 95%
+
+id: kokemaenfysioterapia-fi
+name: Kokemäen Fysioterapia ja Kuntosali
+url: http://www.kokemaenfysioterapia.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

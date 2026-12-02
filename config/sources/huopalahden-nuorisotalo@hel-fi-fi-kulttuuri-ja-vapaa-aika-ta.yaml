@@ -1,0 +1,28 @@
+# Auto-discovered from lipas
+# The page is a Helsinki city website with navigation links to events/activities section. The URL 'Tapahtumat ja harrastukset' (Events and hobbies) is listed multiple times, indicating an events page exists. However, the provided URL appears to be a youth center email format, not a standard webpage. The events page would likely be at the standard Helsinki events portal (tapahtumat.hel.fi) or the youth center's actual web domain.
+# Original URL: https://huopalahden.nuorisotalo@hel.fi
+# Event page: https://huopalahden.nuorisotalo@hel.fi/fi/kulttuuri-ja-vapaa-aika/tapahtumat
+# Confidence: 70%
+
+id: huopalahden-nuorisotalo@hel-fi-fi-kulttuuri-ja-vapaa-aika-ta
+name: Pikku Huopalahden Nuorisotalo / Kuntosali
+url: https://huopalahden.nuorisotalo@hel.fi/fi/kulttuuri-ja-vapaa-aika/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. The page is a Helsinki city website with navigation
+    links to events/activities section. The URL 'Tapahtumat ja harrastukset' (Events
+    and hobbies) is listed multiple times, indicating an events page exists. However,
+    the provided URL appears to be a youth center email format, not a standard webpage.
+    The events page would likely be at the standard Helsinki events portal (tapahtumat.hel.fi)
+    or the youth center's actual web domain.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# UniSport Kumpula location page with navigation to courses/classes. Found 'Kurssit' (Courses) link and 'Varauskalenteri' (Reservation calendar) link pointing to external booking system (enkora.fi). Main events page appears to be /fi/muut-palvelut/kurssit. No direct iCal or API visible on this location page, but reservation system suggests structured data exists.
+# Original URL: https://unisport.fi/paikat/unisport-kumpula
+# Confidence: 75%
+
+id: unisport-fi-paikat-unisport-kumpula
+name: UniSport Kumpula / Kuntokeskus
+url: https://unisport.fi/paikat/unisport-kumpula
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. UniSport Kumpula location page with navigation
+    to courses/classes. Found 'Kurssit' (Courses) link and 'Varauskalenteri' (Reservation
+    calendar) link pointing to external booking system (enkora.fi). Main events page
+    appears to be /fi/muut-palvelut/kurssit. No direct iCal or API visible on this
+    location page, but reservation system suggests structured data exists.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

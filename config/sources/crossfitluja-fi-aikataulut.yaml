@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Navigation menu clearly shows 'AIKATAULUT' (Schedule/Timetable) link pointing to events/class schedule page. This is a CrossFit gym with multiple class types (CF Kids, CF Teens, Seniors, etc.) that would have scheduled classes. No iCal or API endpoints visible on the landing page.
+# Original URL: https://www.crossfitluja.fi/
+# Event page: https://www.crossfitluja.fi/aikataulut
+# Confidence: 85%
+
+id: crossfitluja-fi-aikataulut
+name: CrossFit Luja
+url: https://www.crossfitluja.fi/aikataulut
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Navigation menu clearly shows 'AIKATAULUT'
+    (Schedule/Timetable) link pointing to events/class schedule page. This is a CrossFit
+    gym with multiple class types (CF Kids, CF Teens, Seniors, etc.) that would have
+    scheduled classes. No iCal or API endpoints visible on the landing page.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

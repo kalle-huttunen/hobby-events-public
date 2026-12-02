@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Fitness club with multiple guided training classes (Ohjatut tunnit) covering cycling, strength, endurance, mobility, and senior sports. Navigation shows classes/activities but the actual schedule/calendar details would need JavaScript rendering to extract. No visible iCal or API endpoints.
+# Original URL: http://www.hyvantuulenkuntoklubi.net/
+# Event page: https://www.hyvantuulenkuntoklubi.net/ohjatut-tunnit
+# Confidence: 65%
+
+id: hyvantuulenkuntoklubi-net-ohjatut-tunnit
+name: Hyväntuulen KuntoKlubi
+url: https://www.hyvantuulenkuntoklubi.net/ohjatut-tunnit
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Fitness club with multiple guided training
+    classes (Ohjatut tunnit) covering cycling, strength, endurance, mobility, and
+    senior sports. Navigation shows classes/activities but the actual schedule/calendar
+    details would need JavaScript rendering to extract. No visible iCal or API endpoints.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

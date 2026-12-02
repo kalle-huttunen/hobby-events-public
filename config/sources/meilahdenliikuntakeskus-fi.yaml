@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has a 'Vakiovuorot' (regular hours/classes) section listing recurring activities for winter season 2024-2025. This appears to be a single-page site with anchor navigation. No dedicated calendar page, iCal feed, or API found. Content appears to be statically rendered.
+# Original URL: http://www.meilahdenliikuntakeskus.fi/
+# Event page: http://www.meilahdenliikuntakeskus.fi/#vakiovuorot
+# Confidence: 70%
+
+id: meilahdenliikuntakeskus-fi
+name: Meilahden liikuntakeskus/ Sisäpalloiluhalli
+url: http://www.meilahdenliikuntakeskus.fi/#vakiovuorot
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a 'Vakiovuorot' (regular hours/classes)
+    section listing recurring activities for winter season 2024-2025. This appears
+    to be a single-page site with anchor navigation. No dedicated calendar page, iCal
+    feed, or API found. Content appears to be statically rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

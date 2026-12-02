@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Navigation menu shows 'Kurssit ja tapahtumat' (Courses and events) link. Additional event-related links found: 'Liikuntatapahtumat' (Sports events) and 'Kurssit' (Courses). Current page is a booking/reservation page for gym facilities. Main events page is likely at the kurssit-ja-tapahtumat URL.
+# Original URL: https://www.folkhalsan.fi/fi/osta-ja-vuokraa/kuntokeskustilat/kuntokeskustiloja-uudellamaalla/kuntosali/
+# Confidence: 85%
+
+id: folkhalsan-fi-fi-osta-ja-vuokraa-kuntokeskus
+name: Solvallan urheiluopisto / Kuntosali
+url: https://www.folkhalsan.fi/fi/osta-ja-vuokraa/kuntokeskustilat/kuntokeskustiloja-uudellamaalla/kuntosali/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: 'This is a sports organization. Navigation menu shows ''Kurssit ja tapahtumat''
+    (Courses and events) link. Additional event-related links found: ''Liikuntatapahtumat''
+    (Sports events) and ''Kurssit'' (Courses). Current page is a booking/reservation
+    page for gym facilities. Main events page is likely at the kurssit-ja-tapahtumat
+    URL.'
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

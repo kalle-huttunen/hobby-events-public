@@ -1,0 +1,25 @@
+# Auto-discovered from federation
+# Tennis club site with events section under 'Valmennus' (training/coaching). Found 'Tenniskurssit' (tennis courses) link which likely lists upcoming classes/courses. No iCal or API visible on homepage. Content appears to be server-rendered.
+# Original URL: https://mantsalantennis.fi
+# Confidence: 70%
+
+id: mantsalantennis-fi
+name: Mäntsälän Tennisseura r.y.
+url: https://mantsalantennis.fi
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Tennis club site with events section under
+    'Valmennus' (training/coaching). Found 'Tenniskurssit' (tennis courses) link which
+    likely lists upcoming classes/courses. No iCal or API visible on homepage. Content
+    appears to be server-rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

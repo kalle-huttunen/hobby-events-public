@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Sipoon Syke (fitness center) has an 'Ajankohtaista' (current/news) section listing events and activities. A 'Ryhmäliikuntakalenteri' (group fitness calendar) link suggests structured event listings. No iCal feed or API endpoint detected. Content appears to be server-rendered HTML.
+# Original URL: https://www.sipoonsyke.fi/
+# Event page: https://sipoonsyke.fi/fi-fi/cg/ajankohtaista/1/
+# Confidence: 75%
+
+id: sipoonsyke-fi-fi-fi-cg-ajankohtaista-1
+name: Liikuntakeskus Sipoon Syke
+url: https://sipoonsyke.fi/fi-fi/cg/ajankohtaista/1/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Sipoon Syke (fitness center) has an 'Ajankohtaista'
+    (current/news) section listing events and activities. A 'Ryhmäliikuntakalenteri'
+    (group fitness calendar) link suggests structured event listings. No iCal feed
+    or API endpoint detected. Content appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

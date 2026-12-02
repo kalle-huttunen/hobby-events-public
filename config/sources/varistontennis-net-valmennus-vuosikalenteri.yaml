@@ -1,0 +1,27 @@
+# Auto-discovered from federation
+# Tennis club website with multiple event-related pages. Vuosikalenteri (annual calendar) is likely the main events listing page. Additional event pages include Leirit (camps), Kurssit (courses), and registration pages for summer camps and courses. No visible iCal feed or API endpoint. WordPress-based site, content appears to be server-rendered.
+# Original URL: https://varistontennis.net
+# Event page: https://varistontennis.net/valmennus/vuosikalenteri/
+# Confidence: 85%
+
+id: varistontennis-net-valmennus-vuosikalenteri
+name: Variston Tennis VarTe ry
+url: https://varistontennis.net/valmennus/vuosikalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Tennis club website with multiple event-related
+    pages. Vuosikalenteri (annual calendar) is likely the main events listing page.
+    Additional event pages include Leirit (camps), Kurssit (courses), and registration
+    pages for summer camps and courses. No visible iCal feed or API endpoint. WordPress-based
+    site, content appears to be server-rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_federation

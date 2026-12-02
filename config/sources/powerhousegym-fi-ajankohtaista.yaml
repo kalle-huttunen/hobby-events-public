@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Site has an 'Ajankohtaista' (News/Current) page which likely contains upcoming events and announcements. No iCal feed or API visible. Page appears to be traditional HTML-based content.
+# Original URL: http://www.powerhousegym.fi/
+# Event page: http://www.powerhousegym.fi/ajankohtaista
+# Confidence: 70%
+
+id: powerhousegym-fi-ajankohtaista
+name: Powerhouse Gym
+url: http://www.powerhousegym.fi/ajankohtaista
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has an 'Ajankohtaista' (News/Current)
+    page which likely contains upcoming events and announcements. No iCal feed or
+    API visible. Page appears to be traditional HTML-based content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

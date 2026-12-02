@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has a training calendar (treenikalenteri) page that appears to list upcoming events and classes. Also has news/events section (ajankohtaista) mentioning upcoming competitions and camps in 2026. No visible iCal feed or API endpoint detected. Content appears to be server-rendered.
+# Original URL: https://gladiatorfactory.com/
+# Event page: https://gladiatorfactory.com/treenikalenteri/
+# Confidence: 85%
+
+id: gladiatorfactory-com-treenikalenteri
+name: Gladiator Factory
+url: https://gladiatorfactory.com/treenikalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Site has a training calendar (treenikalenteri)
+    page that appears to list upcoming events and classes. Also has news/events section
+    (ajankohtaista) mentioning upcoming competitions and camps in 2026. No visible
+    iCal feed or API endpoint detected. Content appears to be server-rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Homepage displays upcoming events (Tanhubingo, Karaoketanssit, live music performances) with dates and times in April 2026. Events are listed as h3 headings. Navigation shows 'TAPAHTUMAT' (Events) link pointing to homepage. No dedicated events page URL found, events appear to be listed on main page. No iCal feed or API visible.
+# Original URL: https://www.tanhuhovi.fi
+# Event page: https://www.tanhuhovi.fi/
+# Confidence: 95%
+
+id: tanhuhovi-fi
+name: Tanhuhovin tanssi- ja huvikeskus
+url: https://www.tanhuhovi.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a dance organization. Homepage displays upcoming events (Tanhubingo,
+    Karaoketanssit, live music performances) with dates and times in April 2026. Events
+    are listed as h3 headings. Navigation shows 'TAPAHTUMAT' (Events) link pointing
+    to homepage. No dedicated events page URL found, events appear to be listed on
+    main page. No iCal feed or API visible.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_lipas

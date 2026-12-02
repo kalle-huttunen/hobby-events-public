@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has an 'Ajankohtaista' (Current/News) section listing activities and classes like gym training, HYROX classes. No iCal or API endpoints visible. Content appears to be server-rendered HTML. The URL appears to be a content management system with article-based listings rather than a traditional calendar view.
+# Original URL: https://funoulutalvikangas.fi/
+# Event page: https://liikuntakeskusfun.fi/fi-fi/cg/ajankohtaista/1
+# Confidence: 70%
+
+id: liikuntakeskusfun-fi-fi-fi-cg-ajankohtaista-1
+name: Liikuntakeskus FUN Oulu Talvikangas
+url: https://liikuntakeskusfun.fi/fi-fi/cg/ajankohtaista/1
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has an 'Ajankohtaista' (Current/News)
+    section listing activities and classes like gym training, HYROX classes. No iCal
+    or API endpoints visible. Content appears to be server-rendered HTML. The URL
+    appears to be a content management system with article-based listings rather than
+    a traditional calendar view.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

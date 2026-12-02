@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# School calendar page found in navigation. This is an educational institution (lukio = upper secondary school) rather than a sports/hobby site, but has a calendar section for events. Page type likely calendar-based HTML. No iCal or API endpoints visible from homepage.
+# Original URL: https://www.sotkamonlukio.fi/
+# Event page: https://www.sotkamonlukio.fi/kalenteri/
+# Confidence: 85%
+
+id: sotkamonlukio-fi-kalenteri
+name: Sotkamon lukion liikuntasali
+url: https://www.sotkamonlukio.fi/kalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. School calendar page found in navigation. This
+    is an educational institution (lukio = upper secondary school) rather than a sports/hobby
+    site, but has a calendar section for events. Page type likely calendar-based HTML.
+    No iCal or API endpoints visible from homepage.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

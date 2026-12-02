@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Veteraanitalo is a residential facility for veterans with a 'Virikeohjelmisto' (activity program) section in navigation that likely lists events/activities. Not a sports venue but a care facility with recreational programming. Page appears to be static HTML.
+# Original URL: http://www.veteraanitalo.fi/
+# Event page: https://veteraanitalo.fi/toiminta/virikeohjelmisto/
+# Confidence: 60%
+
+id: veteraanitalo-fi-toiminta-virikeohjelmisto
+name: Veteraanitalon kuntosali
+url: https://veteraanitalo.fi/toiminta/virikeohjelmisto/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Veteraanitalo is a residential facility for
+    veterans with a 'Virikeohjelmisto' (activity program) section in navigation that
+    likely lists events/activities. Not a sports venue but a care facility with recreational
+    programming. Page appears to be static HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

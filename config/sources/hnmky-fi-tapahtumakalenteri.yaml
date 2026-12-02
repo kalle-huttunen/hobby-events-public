@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has multiple event calendars: main tapahtumakalenteri and sport-specific ones (koripallo/tapahtumakalenteri). Navigation clearly indicates 'Tulevat tapahtumat' (upcoming events) section. No iCal or API feeds visible in page content. Content appears static HTML, no JavaScript rendering required.
+# Original URL: https://www.hnmky.fi
+# Event page: https://www.hnmky.fi/tapahtumakalenteri
+# Confidence: 85%
+
+id: hnmky-fi-tapahtumakalenteri
+name: Helsingin NMKY / Liikuntasali
+url: https://www.hnmky.fi/tapahtumakalenteri
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: 'This is a sports organization. Site has multiple event calendars: main tapahtumakalenteri
+    and sport-specific ones (koripallo/tapahtumakalenteri). Navigation clearly indicates
+    ''Tulevat tapahtumat'' (upcoming events) section. No iCal or API feeds visible
+    in page content. Content appears static HTML, no JavaScript rendering required.'
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

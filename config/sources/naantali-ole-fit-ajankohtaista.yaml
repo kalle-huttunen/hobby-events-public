@@ -1,0 +1,28 @@
+# Auto-discovered from lipas
+# The site has an 'Ajankohtaista' (News/Current) section that lists events and activities like 'Candlelight Reformer Flow' and 'Valtakunnalliset avoimet ovet'. However, this appears to be a blog-style listing rather than a dedicated calendar or structured events feed. No iCal or API endpoints are visible. The page likely requires standard HTTP fetching and LLM extraction to get event details.
+# Original URL: https://naantali.ole.fit/
+# Event page: https://www.naantali.ole.fit/ajankohtaista
+# Confidence: 65%
+
+id: naantali-ole-fit-ajankohtaista
+name: Fit Naantali
+url: https://www.naantali.ole.fit/ajankohtaista
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. The site has an 'Ajankohtaista' (News/Current)
+    section that lists events and activities like 'Candlelight Reformer Flow' and
+    'Valtakunnalliset avoimet ovet'. However, this appears to be a blog-style listing
+    rather than a dedicated calendar or structured events feed. No iCal or API endpoints
+    are visible. The page likely requires standard HTTP fetching and LLM extraction
+    to get event details.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

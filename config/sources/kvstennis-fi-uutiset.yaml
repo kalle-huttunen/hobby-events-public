@@ -1,0 +1,26 @@
+# Auto-discovered from federation
+# Site has a news/uutiset section with event announcements (e.g., tennis courses). No dedicated calendar page or iCal feed found. Events appear to be posted as news articles. Would need to scrape uutiset page for current events.
+# Original URL: https://kvstennis.fi
+# Event page: https://kvstennis.fi/uutiset
+# Confidence: 65%
+
+id: kvstennis-fi-uutiset
+name: Karihaaran Verkkopalloseura r.y.
+url: https://kvstennis.fi/uutiset
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a news/uutiset section with event
+    announcements (e.g., tennis courses). No dedicated calendar page or iCal feed
+    found. Events appear to be posted as news articles. Would need to scrape uutiset
+    page for current events.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

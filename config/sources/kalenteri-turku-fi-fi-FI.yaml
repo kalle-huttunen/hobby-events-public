@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Kaarina city website links to Turku region event calendar (Turun seudun tapahtumakalenteriin) for events. The main site itself is an informational/news portal, not a dedicated events page. Users are directed to kalenteri.turku.fi for viewing and submitting events. No direct iCal or API endpoints visible on this page.
+# Original URL: https://motota@kaarina.fi
+# Event page: https://kalenteri.turku.fi/fi-FI
+# Confidence: 70%
+
+id: kalenteri-turku-fi-fi-FI
+name: Littoisten monitoimitalon juhlasali
+url: https://kalenteri.turku.fi/fi-FI
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a dance organization. Kaarina city website links to Turku region event
+    calendar (Turun seudun tapahtumakalenteriin) for events. The main site itself
+    is an informational/news portal, not a dedicated events page. Users are directed
+    to kalenteri.turku.fi for viewing and submitting events. No direct iCal or API
+    endpoints visible on this page.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- dance
+- seed_lipas

@@ -1,0 +1,23 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: https://www.hankasalmi.fi
+# Event page: https://hankasalmi.fi/tapahtumat/?ical=1
+# Confidence: 95%
+
+id: hankasalmi-fi-tapahtumat
+name: Monitoimitalon kuntosali
+url: https://hankasalmi.fi/tapahtumat/?ical=1
+fetch:
+  method: ical
+  max_pages: 3
+extract:
+  method: ical
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

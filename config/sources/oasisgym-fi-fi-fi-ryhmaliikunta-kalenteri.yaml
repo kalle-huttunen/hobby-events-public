@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Gym website with group fitness activities calendar (Ryhmäliikunta kalenteri). The calendar URL is directly linked from the navigation. Likely uses JavaScript rendering for calendar display, but the URL is accessible via HTTP.
+# Original URL: https://oasisgym.fi/
+# Event page: https://oasisgym.fi/fi-fi/ryhmaliikunta-kalenteri/22/
+# Confidence: 85%
+
+id: oasisgym-fi-fi-fi-ryhmaliikunta-kalenteri
+name: OASIS GYM & FITNESS
+url: https://oasisgym.fi/fi-fi/ryhmaliikunta-kalenteri/22/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Gym website with group fitness activities calendar
+    (Ryhmäliikunta kalenteri). The calendar URL is directly linked from the navigation.
+    Likely uses JavaScript rendering for calendar display, but the URL is accessible
+    via HTTP.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

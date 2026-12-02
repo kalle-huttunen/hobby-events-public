@@ -1,0 +1,22 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: http://www.sakyla.fi/fi/vapaa-aika/Liikuntapalvelut/liikunta-alueet/duplicate-of-koulukeskus
+# Confidence: 95%
+
+id: sakyla-fi-fi-vapaa-aika-Liikuntapalvelut
+name: Säkylän koulukeskuksen kuntosali
+url: http://www.sakyla.fi/fi/vapaa-aika/Liikuntapalvelut/liikunta-alueet/duplicate-of-koulukeskus
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

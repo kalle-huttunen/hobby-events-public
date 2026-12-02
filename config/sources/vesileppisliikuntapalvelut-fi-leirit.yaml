@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has 'Tapahtumat' (Events) and 'leirit' (camps) links. Additional 'Varauskalenterit' (booking calendars) available. Site appears to be a sports/activity center with multiple facilities. No explicit iCal or API endpoints visible in navigation.
+# Original URL: https://www.vesileppisliikuntapalvelut.fi/
+# Event page: https://www.vesileppisliikuntapalvelut.fi/leirit
+# Confidence: 85%
+
+id: vesileppisliikuntapalvelut-fi-leirit
+name: Kirkonkylän päiväkoti
+url: https://www.vesileppisliikuntapalvelut.fi/leirit
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has 'Tapahtumat' (Events) and 'leirit'
+    (camps) links. Additional 'Varauskalenterit' (booking calendars) available. Site
+    appears to be a sports/activity center with multiple facilities. No explicit iCal
+    or API endpoints visible in navigation.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

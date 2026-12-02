@@ -1,0 +1,23 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: https://www.rautalampi.fi/kulttuuri-ja-vapaa-aika/liikunta/
+# Event page: https://www.rautalampi.fi/tapahtumakalenteri/?ical=1
+# Confidence: 95%
+
+id: rautalampi-fi-tapahtumakalenteri
+name: Rautalammin uimahallin kuntosali
+url: https://www.rautalampi.fi/tapahtumakalenteri/?ical=1
+fetch:
+  method: ical
+  max_pages: 3
+extract:
+  method: ical
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

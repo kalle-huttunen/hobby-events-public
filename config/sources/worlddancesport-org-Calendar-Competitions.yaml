@@ -1,0 +1,26 @@
+# Auto-discovered from federation
+# World DanceSport Federation website has an 'Upcoming events' section on homepage with links to /Calendar/Competitions for events listing. Multiple individual event pages are accessible. No iCal feed or API endpoint visible. Content appears to be server-rendered HTML.
+# Original URL: https://www.worlddancesport.org/
+# Event page: https://www.worlddancesport.org/Calendar/Competitions
+# Confidence: 95%
+
+id: worlddancesport-org-Calendar-Competitions
+name: www.worlddancesport.org
+url: https://www.worlddancesport.org/Calendar/Competitions
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a dance organization. World DanceSport Federation website has an 'Upcoming
+    events' section on homepage with links to /Calendar/Competitions for events listing.
+    Multiple individual event pages are accessible. No iCal feed or API endpoint visible.
+    Content appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_federation

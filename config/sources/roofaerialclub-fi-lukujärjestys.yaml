@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has multiple event-related pages. 'LUKUJÄRJESTYS' (Schedule) is the main events/classes listing. Also 'KURSSIT-JA-WORKSHOPIT' (Courses and Workshops) and mentions of seasonal offerings. Events appear to be managed through 'Roof App' booking system. No direct iCal or API endpoints visible in navigation.
+# Original URL: https://www.roofaerialclub.fi/
+# Event page: https://www.roofaerialclub.fi/lukujärjestys
+# Confidence: 85%
+
+id: roofaerialclub-fi-lukujärjestys
+name: Roof Aerial Club / Ilma-akrobatia- ja tankotanssistudio
+url: https://www.roofaerialclub.fi/lukujärjestys
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a dance organization. Site has multiple event-related pages. 'LUKUJÄRJESTYS'
+    (Schedule) is the main events/classes listing. Also 'KURSSIT-JA-WORKSHOPIT' (Courses
+    and Workshops) and mentions of seasonal offerings. Events appear to be managed
+    through 'Roof App' booking system. No direct iCal or API endpoints visible in
+    navigation.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_lipas

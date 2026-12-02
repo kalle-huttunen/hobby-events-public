@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Sports organization site with 'Ajankohtaista' (News/Current) section listing upcoming events like classes, meetings, and activities. No dedicated calendar view or iCal feed found. Events are presented as blog-style posts with dates. Also has 'Aikuisten tunnit' (Adult classes) schedule page at /aikuisten-tunnit/aikataulut/.
+# Original URL: https://tovoli.sporttisaitti.com/
+# Event page: https://tovoli.sporttisaitti.com/ajankohtaista/
+# Confidence: 85%
+
+id: tovoli-sporttisaitti-com-ajankohtaista
+name: Venneri
+url: https://tovoli.sporttisaitti.com/ajankohtaista/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Sports organization site with 'Ajankohtaista'
+    (News/Current) section listing upcoming events like classes, meetings, and activities.
+    No dedicated calendar view or iCal feed found. Events are presented as blog-style
+    posts with dates. Also has 'Aikuisten tunnit' (Adult classes) schedule page at
+    /aikuisten-tunnit/aikataulut/.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

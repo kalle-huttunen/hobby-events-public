@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site mentions 'Perinteiset kinkkukisat' (Traditional ham competition) in h3 heading under 'Salipäivitykset' section, suggesting events exist, but no dedicated events page, calendar, or event listing URL found. Events appear to be mentioned in blog/news section only. No structured event data, iCal, or API endpoints visible.
+# Original URL: http://bodybuildingclub.fi
+# Confidence: 40%
+
+id: bodybuildingclub-fi
+name: Bodybuilding Club ry / Kuntosali
+url: http://bodybuildingclub.fi
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site mentions 'Perinteiset kinkkukisat' (Traditional
+    ham competition) in h3 heading under 'Salipäivitykset' section, suggesting events
+    exist, but no dedicated events page, calendar, or event listing URL found. Events
+    appear to be mentioned in blog/news section only. No structured event data, iCal,
+    or API endpoints visible.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

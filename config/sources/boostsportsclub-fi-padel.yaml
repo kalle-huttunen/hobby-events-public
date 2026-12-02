@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site lists courses (alkeiskurssit, jatkokurssit), training groups (nuorten valmennusryhmät), and leagues (Boost Padel League, kuukausikisat). Booking available via Matchi external service. No dedicated calendar page or iCal feed found. Content appears static HTML.
+# Original URL: https://www.boostsportsclub.fi/
+# Event page: https://www.boostsportsclub.fi/padel/
+# Confidence: 65%
+
+id: boostsportsclub-fi-padel
+name: Boost Sports Club Fitness
+url: https://www.boostsportsclub.fi/padel/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site lists courses (alkeiskurssit, jatkokurssit),
+    training groups (nuorten valmennusryhmät), and leagues (Boost Padel League, kuukausikisat).
+    Booking available via Matchi external service. No dedicated calendar page or iCal
+    feed found. Content appears static HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

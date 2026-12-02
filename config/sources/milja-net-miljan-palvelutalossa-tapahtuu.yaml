@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Navigation menu shows 'Miljan palvelutalossa tapahtuu' (Events at Milja service house) which suggests an events/activities page. However, this appears to be a service housing facility website, not primarily a sports/hobby site. The kuntosali (gym) mention indicates some sports amenities but this is not a sports club or hobby organization website.
+# Original URL: http://www.milja.net/
+# Event page: http://www.milja.net/miljan-palvelutalossa-tapahtuu
+# Confidence: 60%
+
+id: milja-net-miljan-palvelutalossa-tapahtuu
+name: Miljan palvelutalo / Kuntosali
+url: http://www.milja.net/miljan-palvelutalossa-tapahtuu
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Navigation menu shows 'Miljan palvelutalossa
+    tapahtuu' (Events at Milja service house) which suggests an events/activities
+    page. However, this appears to be a service housing facility website, not primarily
+    a sports/hobby site. The kuntosali (gym) mention indicates some sports amenities
+    but this is not a sports club or hobby organization website.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

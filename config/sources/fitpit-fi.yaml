@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# FitPit is a swimming school/course provider with multiple pages listing different types of courses (adult swimming, children's swimming schools, open water, summer courses). The main courses page appears to be /fi/uintikurssi which should list upcoming swimming courses and classes. No iCal or API endpoints detected. Content appears to be server-rendered HTML.
+# Original URL: https://www.fitpit.fi/
+# Confidence: 85%
+
+id: fitpit-fi
+name: Kilon uimahalli/FitPit Oy
+url: https://www.fitpit.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. FitPit is a swimming school/course provider
+    with multiple pages listing different types of courses (adult swimming, children's
+    swimming schools, open water, summer courses). The main courses page appears to
+    be /fi/uintikurssi which should list upcoming swimming courses and classes. No
+    iCal or API endpoints detected. Content appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

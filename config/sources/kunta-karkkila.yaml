@@ -1,0 +1,17 @@
+# karkkila — municipal event calendar (iCal feed)
+
+id: kunta-karkkila
+name: Karkkila tapahtumat
+url: https://karkkila.fi/tapahtumat/?ical=1
+fetch:
+  method: ical
+extract:
+  method: ical
+location:
+  default_city: Karkkila
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- culture
+- municipality

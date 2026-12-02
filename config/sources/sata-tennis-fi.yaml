@@ -1,0 +1,22 @@
+# Auto-discovered from federation
+# Found iCal feed link
+# Original URL: http://www.sata-tennis.fi
+# Confidence: 95%
+
+id: sata-tennis-fi
+name: SATA-Tennis r.y.
+url: http://www.sata-tennis.fi
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: jsonld  # 3 Schema.org Event objects found in JSON-LD — free extraction
+  hint: ""
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

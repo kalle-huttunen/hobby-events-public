@@ -1,0 +1,22 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: https://enonkoski.fi/asukkaille/liikuntapalvelut/sisaliikuntapaikat/
+# Confidence: 95%
+
+id: enonkoski-fi-asukkaille-liikuntapalvelut-si
+name: Enonkosken liikuntatalon liikuntasali
+url: https://enonkoski.fi/asukkaille/liikuntapalvelut/sisaliikuntapaikat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

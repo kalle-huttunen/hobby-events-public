@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# The page links to a separate event calendar system (kalenteri.jyvaskyla.fi) with multiple sports and activity events listed. The main page is a sports/outdoor activity information hub that references upcoming events through the calendar system.
+# Original URL: https://www.jyvaskyla.fi/liikunta
+# Event page: https://kalenteri.jyvaskyla.fi
+# Confidence: 85%
+
+id: kalenteri-jyvaskyla-fi
+name: Uimahalli Wellamon kuntosali
+url: https://kalenteri.jyvaskyla.fi
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. The page links to a separate event calendar
+    system (kalenteri.jyvaskyla.fi) with multiple sports and activity events listed.
+    The main page is a sports/outdoor activity information hub that references upcoming
+    events through the calendar system.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

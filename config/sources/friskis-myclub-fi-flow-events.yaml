@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has a class schedule/tuntikalenteri section. Main events page appears to be on external MyClub platform (friskis.myclub.fi/flow/events). Navigation shows 'Aikataulu' (Schedule) link. Content likely requires JavaScript rendering for full event data.
+# Original URL: https://friskissvettis.fi/helsinki
+# Event page: https://friskis.myclub.fi/flow/events
+# Confidence: 85%
+
+id: friskis-myclub-fi-flow-events
+name: Friskis&Svettis Helsinki
+url: https://friskis.myclub.fi/flow/events
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a class schedule/tuntikalenteri section.
+    Main events page appears to be on external MyClub platform (friskis.myclub.fi/flow/events).
+    Navigation shows 'Aikataulu' (Schedule) link. Content likely requires JavaScript
+    rendering for full event data.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,23 @@
+# Auto-discovered from business_register (platform: wordpress)
+# Original URL: https://www.saaremaamatkaklubi.ee
+# Probe: http_with_dates
+
+id: saaremaamatkaklubi-ee
+name: Saaremaa Matkaklubi
+url: https://www.saaremaamatkaklubi.ee
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: This is a outdoor organization.
+location:
+  default_city: Kuressaare
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- outdoor
+- seed_business_register
+- estonia

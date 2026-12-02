@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has a main event calendar (tapahtumakalenteri) page. Additional sports/leisure events may be found under Liikuntapalvelut ja nuorisotyö section. No iCal feed or API visible in navigation. Page likely requires JavaScript rendering to display dynamic event content.
+# Original URL: http://www.inari.fi/
+# Event page: https://www.inari.fi/fi/tapahtumakalenteri.html
+# Confidence: 75%
+
+id: inari-fi-fi-tapahtumakalenteri.html
+name: Sevettijärven kuntoiluhuone
+url: https://www.inari.fi/fi/tapahtumakalenteri.html
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a main event calendar (tapahtumakalenteri)
+    page. Additional sports/leisure events may be found under Liikuntapalvelut ja
+    nuorisotyö section. No iCal feed or API visible in navigation. Page likely requires
+    JavaScript rendering to display dynamic event content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

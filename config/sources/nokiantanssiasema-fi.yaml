@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has 'Aikataulu' (Schedule) navigation link pointing to #schedule section, indicating event/class schedule on main page. Content appears to be single-page with anchor links. JavaScript rendering likely needed to see dynamic schedule content. No iCal or API endpoints visible.
+# Original URL: http://www.nokiantanssiasema.fi/
+# Event page: http://www.nokiantanssiasema.fi/#schedule
+# Confidence: 75%
+
+id: nokiantanssiasema-fi
+name: Nokian tanssiasema
+url: http://www.nokiantanssiasema.fi/#schedule
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: 'This is a dance organization. Site has ''Aikataulu'' (Schedule) navigation
+    link pointing to #schedule section, indicating event/class schedule on main page.
+    Content appears to be single-page with anchor links. JavaScript rendering likely
+    needed to see dynamic schedule content. No iCal or API endpoints visible.'
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_lipas

@@ -1,0 +1,23 @@
+# Auto-discovered from lipas
+# Municipal website has a dedicated events calendar page ('Näytä kalenteri' link points to /tapahtumat/). The homepage shows 'Tulevat tapahtumat' (upcoming events) section with several events listed. No iCal or API endpoints detected in the visible content. The events page likely contains the full calendar view with more details.
+# Original URL: https://www.mynamaki.fi
+# Event page: https://www.mynamaki.fi/tapahtumat/
+# Confidence: 85%
+
+id: mynamaki-fi-tapahtumat
+name: Urheilukeskuksen kuntosali
+url: https://www.mynamaki.fi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: jsonld  # 10 Schema.org Event objects found in JSON-LD — free extraction
+  hint: ""
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

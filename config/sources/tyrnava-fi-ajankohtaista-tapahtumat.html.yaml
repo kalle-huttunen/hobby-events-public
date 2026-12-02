@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Municipal website with dedicated 'Tapahtumat' (Events) page found in navigation. Site structure suggests event listings but no calendar/iCal feed visible in navigation. Standard HTTP fetch should work.
+# Original URL: http://www.tyrnava.fi/
+# Event page: https://www.tyrnava.fi/ajankohtaista/tapahtumat.html
+# Confidence: 75%
+
+id: tyrnava-fi-ajankohtaista-tapahtumat.html
+name: Tyrnävän seurojentalon kuntosali
+url: https://www.tyrnava.fi/ajankohtaista/tapahtumat.html
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipal website with dedicated 'Tapahtumat'
+    (Events) page found in navigation. Site structure suggests event listings but
+    no calendar/iCal feed visible in navigation. Standard HTTP fetch should work.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

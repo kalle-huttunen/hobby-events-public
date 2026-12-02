@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Dance school website mentions multiple events (workshops, free trial week 12.1-16.1, competitions on 25.4.2026) in headings. Navigation shows 'Lajit' (dance types) and 'Hinnasto' (pricing). External link to dancesport.fi calendar found. No dedicated events page URL identified, but events are referenced throughout. Content appears static HTML, no JavaScript needed.
+# Original URL: https://www.dcdiamond.fi/
+# Event page: https://www.dcdiamond.fi/tanssilajit
+# Confidence: 65%
+
+id: dcdiamond-fi-tanssilajit
+name: DC Diamond
+url: https://www.dcdiamond.fi/tanssilajit
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a dance organization. Dance school website mentions multiple events
+    (workshops, free trial week 12.1-16.1, competitions on 25.4.2026) in headings.
+    Navigation shows 'Lajit' (dance types) and 'Hinnasto' (pricing). External link
+    to dancesport.fi calendar found. No dedicated events page URL identified, but
+    events are referenced throughout. Content appears static HTML, no JavaScript needed.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_lipas

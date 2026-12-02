@@ -1,0 +1,28 @@
+# Auto-discovered from lipas
+# KAO is a vocational school (Kainuun ammattiopisto). Event link found in navigation suggesting a /tapahtumat/ (events) page exists. However, this appears to be an educational institution rather than a sports/hobby organization. The page mentions sports-related education tracks (Haluan yhdistää urheilun ja opinnot) but is not a hobby/sports club. Events listed are likely school-related activities, not recreational sports/hobby classes.
+# Original URL: http://www.kao.fi/
+# Event page: https://kao.fi/tapahtumat/
+# Confidence: 75%
+
+id: kao-fi-tapahtumat
+name: Kajaanin ammattiopiston liikuntasali
+url: https://kao.fi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. KAO is a vocational school (Kainuun ammattiopisto).
+    Event link found in navigation suggesting a /tapahtumat/ (events) page exists.
+    However, this appears to be an educational institution rather than a sports/hobby
+    organization. The page mentions sports-related education tracks (Haluan yhdistää
+    urheilun ja opinnot) but is not a hobby/sports club. Events listed are likely
+    school-related activities, not recreational sports/hobby classes.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

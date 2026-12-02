@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Site has multiple event-related pages: courses/workshops section and a schedule/timetable page. Also uses Varaaheti (Finnish booking system) for reservations. Appears to be a sports facility (CrossFit, SUP, Fly activities) with courses and workshops listed.
+# Original URL: http://thevoima.fi/
+# Confidence: 85%
+
+id: thevoima-fi
+name: Liikunta- ja hyvinvointikeskus Voima
+url: http://thevoima.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: 'This is a sports organization. Site has multiple event-related pages: courses/workshops
+    section and a schedule/timetable page. Also uses Varaaheti (Finnish booking system)
+    for reservations. Appears to be a sports facility (CrossFit, SUP, Fly activities)
+    with courses and workshops listed.'
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

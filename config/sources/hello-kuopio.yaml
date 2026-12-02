@@ -1,0 +1,30 @@
+# Kuopio city event portal (kuopio.fi)
+# hellokuopio.fi/tapahtumat redirects to tapahtumakuopio.fi → kuopio.fi
+# Backend is Ahooy/Placekeep (no public API). Server-rendered HTML.
+
+id: hello-kuopio
+name: "Kuopio Tapahtumat"
+url: "https://www.kuopio.fi/vapaa-aika-ja-hyvinvointi/tapahtumat/"
+
+fetch:
+  method: http
+  max_pages: 1
+
+extract:
+  method: llm
+  hint: >
+    Kuopio city event page. Extract all upcoming events with dates,
+    venues, and descriptions. Events are in Kuopio unless otherwise specified.
+  css_selector: "article, .event-item, main, [class*='event']"
+
+location:
+  default_city: "Kuopio"
+  default_lat: 62.8924
+  default_lng: 27.6782
+  geocode: true
+
+schedule: "0 7 * * *"  # Daily
+enabled: true
+tags:
+  - city_portal
+  - multi_category

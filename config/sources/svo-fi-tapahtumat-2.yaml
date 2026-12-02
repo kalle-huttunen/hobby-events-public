@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Navigation menu shows 'AJANKOHTAISTA' (Current/News) link pointing to /tapahtumat-2/ which likely contains events. Site appears to be WordPress-based with standard content structure. No iCal feed or API visible in source. Gymnastics/voimistelu organization with summer courses and event team mentioned.
+# Original URL: https://www.svo.fi/svohalli/
+# Event page: https://www.svo.fi/tapahtumat-2/
+# Confidence: 85%
+
+id: svo-fi-tapahtumat-2
+name: POP Pankki Areenan balettisali
+url: https://www.svo.fi/tapahtumat-2/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a dance organization. Navigation menu shows 'AJANKOHTAISTA' (Current/News)
+    link pointing to /tapahtumat-2/ which likely contains events. Site appears to
+    be WordPress-based with standard content structure. No iCal feed or API visible
+    in source. Gymnastics/voimistelu organization with summer courses and event team
+    mentioned.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_lipas

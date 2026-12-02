@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Salpaus is an educational institution (vocational school), not a sports/hobby organization. However, it does have an events page at /tapahtuma/ listing various events and seminars. Multiple event links found including 'Ala tutuksi -kierros' and webinars. No iCal or API endpoints visible. Content appears to be server-rendered HTML.
+# Original URL: https://www.salpaus.fi
+# Event page: https://www.salpaus.fi/tapahtuma/
+# Confidence: 85%
+
+id: salpaus-fi-tapahtuma
+name: Koulutuskeskus Salpauksen liikuntasali
+url: https://www.salpaus.fi/tapahtuma/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Salpaus is an educational institution (vocational
+    school), not a sports/hobby organization. However, it does have an events page
+    at /tapahtuma/ listing various events and seminars. Multiple event links found
+    including 'Ala tutuksi -kierros' and webinars. No iCal or API endpoints visible.
+    Content appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

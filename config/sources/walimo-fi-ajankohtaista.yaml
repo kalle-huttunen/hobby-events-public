@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has multiple event-related pages: main events page at /ajankohtaista/ and a group exercise calendar at /ryhmaliikuntakalenteri/. Links reference 'Luennot ja tapahtumat' (lectures and events) and current activities. No iCal feed or API endpoint visible in navigation.
+# Original URL: https://www.walimo.fi/
+# Event page: https://www.walimo.fi/ajankohtaista/
+# Confidence: 85%
+
+id: walimo-fi-ajankohtaista
+name: Hyvinvoinnin Walimo
+url: https://www.walimo.fi/ajankohtaista/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: 'This is a sports organization. Site has multiple event-related pages: main
+    events page at /ajankohtaista/ and a group exercise calendar at /ryhmaliikuntakalenteri/.
+    Links reference ''Luennot ja tapahtumat'' (lectures and events) and current activities.
+    No iCal feed or API endpoint visible in navigation.'
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

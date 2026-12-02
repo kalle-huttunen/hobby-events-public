@@ -1,0 +1,25 @@
+# Auto-discovered from federation
+# Tennis club website with multiple event/course pages: aikuiskurssit (adult courses), juniorikurssit (junior courses), padelkurssit (padel courses), and kilpailut (competitions). No iCal feed or API visible. Content appears to be server-rendered.
+# Original URL: http://www.hankotennis.fi
+# Confidence: 75%
+
+id: hankotennis-fi
+name: Hangon Tenniskerho ry; Hangö Tennisklubb rf
+url: http://www.hankotennis.fi
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: 'This is a sports organization. Tennis club website with multiple event/course
+    pages: aikuiskurssit (adult courses), juniorikurssit (junior courses), padelkurssit
+    (padel courses), and kilpailut (competitions). No iCal feed or API visible. Content
+    appears to be server-rendered.'
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

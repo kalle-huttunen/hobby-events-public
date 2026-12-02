@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Site has dedicated events page at /event/ URL. Also offers online booking system (Varaus) and courses/groups page. No visible iCal feed or API endpoint. Content appears to be server-rendered.
+# Original URL: https://vaasanseudunareenat.fi/
+# Event page: https://www.vaasanseudunareenat.fi/event/
+# Confidence: 85%
+
+id: vaasanseudunareenat-fi-event
+name: Botniahallin kuntosali
+url: https://www.vaasanseudunareenat.fi/event/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has dedicated events page at /event/ URL.
+    Also offers online booking system (Varaus) and courses/groups page. No visible
+    iCal feed or API endpoint. Content appears to be server-rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

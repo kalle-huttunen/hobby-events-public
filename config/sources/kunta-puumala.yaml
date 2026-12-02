@@ -1,0 +1,17 @@
+# puumala — municipal event calendar (iCal feed)
+
+id: kunta-puumala
+name: Puumala tapahtumat
+url: https://puumala.fi/tapahtumat/?ical=1
+fetch:
+  method: ical
+extract:
+  method: ical
+location:
+  default_city: Puumala
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- culture
+- municipality

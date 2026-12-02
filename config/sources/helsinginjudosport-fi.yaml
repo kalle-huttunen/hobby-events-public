@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Judo club homepage with prominent h1 about 'Alkeiskurssialkaa 8.8.' (beginner courses starting 8.8.). Direct link to /alkeiskurssit/ (beginner courses) page found. Likely contains upcoming class/course information. No iCal or API detected. Content appears static HTML.
+# Original URL: http://www.helsinginjudosport.fi
+# Confidence: 75%
+
+id: helsinginjudosport-fi
+name: Helsingin JudoSport / Kamppailusali
+url: http://www.helsinginjudosport.fi
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Judo club homepage with prominent h1
+    about 'Alkeiskurssialkaa 8.8.' (beginner courses starting 8.8.). Direct link to
+    /alkeiskurssit/ (beginner courses) page found. Likely contains upcoming class/course
+    information. No iCal or API detected. Content appears static HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

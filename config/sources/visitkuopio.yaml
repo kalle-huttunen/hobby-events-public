@@ -1,0 +1,25 @@
+# VisitKuopio — city/regional event portal
+# May need Playwright if JS-rendered
+
+id: visitkuopio
+name: "VisitKuopio"
+url: "https://visitkuopio.fi/tapahtumat"
+
+fetch:
+  method: http
+
+extract:
+  method: llm
+  hint: "City/regional event listing. Extract all upcoming events with dates, venues, and descriptions."
+  css_selector: "article, .event-item, .entry-content, main, [class*='event']"
+
+location:
+  default_city: "Kuopio"
+  geocode: true
+
+schedule: "0 8 * * 1"
+enabled: true
+tags:
+  - culture
+  - city_portal
+  - kuopio

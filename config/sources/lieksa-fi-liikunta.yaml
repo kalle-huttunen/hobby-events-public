@@ -1,0 +1,22 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: http://www.lieksa.fi/liikunta
+# Confidence: 95%
+
+id: lieksa-fi-liikunta
+name: Rauhalantien entisen koulun liikuntasali
+url: http://www.lieksa.fi/liikunta
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

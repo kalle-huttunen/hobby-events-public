@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has a 'Kalender' (Calendar) link in navigation. This appears to be a municipal website for Föglö Kommun in Åland Islands, not specifically a sports/hobby site. The calendar likely contains municipal events rather than sports activities, but it's the best available events listing.
+# Original URL: http://www.foglo.ax/
+# Event page: http://www.foglo.ax/kalender
+# Confidence: 70%
+
+id: foglo-ax-kalender
+name: Föglön koulun kuntosali
+url: http://www.foglo.ax/kalender
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a 'Kalender' (Calendar) link in navigation.
+    This appears to be a municipal website for Föglö Kommun in Åland Islands, not
+    specifically a sports/hobby site. The calendar likely contains municipal events
+    rather than sports activities, but it's the best available events listing.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

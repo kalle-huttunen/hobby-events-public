@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Merijärvi municipality website has a clear 'Tapahtumakalenteri' (event calendar) link in navigation. This is a municipal website, not a sports-specific site, but it appears to list local events and activities. No iCal feed or API visible in the page structure. The calendar page should be fetched via HTTP and parsed with LLM to extract event details.
+# Original URL: http://www.merijarvi.fi/
+# Event page: http://www.merijarvi.fi/tapahtumakalenteri
+# Confidence: 85%
+
+id: merijarvi-fi-tapahtumakalenteri
+name: Kilpukan kuntosali
+url: http://www.merijarvi.fi/tapahtumakalenteri
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Merijärvi municipality website has a clear
+    'Tapahtumakalenteri' (event calendar) link in navigation. This is a municipal
+    website, not a sports-specific site, but it appears to list local events and activities.
+    No iCal feed or API visible in the page structure. The calendar page should be
+    fetched via HTTP and parsed with LLM to extract event details.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

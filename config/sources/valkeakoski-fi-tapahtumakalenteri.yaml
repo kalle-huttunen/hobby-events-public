@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Valkeakoski city website has a dedicated event calendar page (Tapahtumakalenteri) listing upcoming events. Multiple event links found with dates. No iCal feed or API endpoint visible in the provided content. The calendar appears to be a standard web-based event listing, not sports-specific but includes various community events.
+# Original URL: http://www.valkeakoski.fi/
+# Event page: https://www.valkeakoski.fi/tapahtumakalenteri/
+# Confidence: 85%
+
+id: valkeakoski-fi-tapahtumakalenteri
+name: Urheilutalon kuntosali
+url: https://www.valkeakoski.fi/tapahtumakalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Valkeakoski city website has a dedicated event
+    calendar page (Tapahtumakalenteri) listing upcoming events. Multiple event links
+    found with dates. No iCal feed or API endpoint visible in the provided content.
+    The calendar appears to be a standard web-based event listing, not sports-specific
+    but includes various community events.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

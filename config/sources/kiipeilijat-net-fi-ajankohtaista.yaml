@@ -1,0 +1,26 @@
+# Auto-discovered from federation
+# Climbing sports club website with events/news section ('Ajankohtaista') listing upcoming courses, meetings, and activities. Courses section shows 'Peruskurssi 1/2026', 'Jatkokurssi 1/2025', and 'Kalliokiipeilykurssi'. No iCal or API feeds detected. Content appears to be server-rendered HTML.
+# Original URL: http://www.kiipeilijat.net/
+# Event page: http://www.kiipeilijat.net/fi/ajankohtaista/
+# Confidence: 85%
+
+id: kiipeilijat-net-fi-ajankohtaista
+name: Karelian Kiipeilijät ry
+url: http://www.kiipeilijat.net/fi/ajankohtaista/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Climbing sports club website with events/news
+    section ('Ajankohtaista') listing upcoming courses, meetings, and activities.
+    Courses section shows 'Peruskurssi 1/2026', 'Jatkokurssi 1/2025', and 'Kalliokiipeilykurssi'.
+    No iCal or API feeds detected. Content appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

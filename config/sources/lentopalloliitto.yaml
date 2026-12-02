@@ -1,0 +1,25 @@
+# Suomen Lentopalloliitto — Finnish Volleyball Federation
+# WordPress event listing with dates, locations
+# Also has /tapahtumat/koulutukset/ for training events
+
+id: lentopalloliitto
+name: "Suomen Lentopalloliitto"
+url: "https://www.lentopalloliitto.fi/tapahtumat/"
+
+fetch:
+  method: http
+
+extract:
+  method: llm
+  hint: "Volleyball competitions and events. Look for Mestaruusliiga, Power Cup, EM-kisat, koulutukset, European League."
+  css_selector: "article, .event-item, .entry-content"
+
+location:
+  default_city: "Helsinki"
+  geocode: true
+
+schedule: "0 8 * * 1"
+enabled: false  # Redundant — SuomiSport covers volleyball federation events for free
+tags:
+  - sports
+  - nationwide

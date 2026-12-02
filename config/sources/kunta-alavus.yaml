@@ -1,0 +1,24 @@
+# Alavus — municipal event calendar
+# Auto-discovered: 35 date patterns found on page
+
+id: kunta-alavus
+name: "Alavus tapahtumat"
+url: "https://www.alavus.fi/fi/etusivu/ajankohtaista/tapahtumat.html"
+
+fetch:
+  method: http
+
+extract:
+  method: llm
+  hint: "Municipal event calendar. Extract all upcoming events with dates, venues, and descriptions."
+  css_selector: "article, .event-item, .entry-content, main, [class*='event']"
+
+location:
+  default_city: "Alavus"
+  geocode: true
+
+schedule: "0 8 * * 1"
+enabled: true
+tags:
+  - culture
+  - municipality

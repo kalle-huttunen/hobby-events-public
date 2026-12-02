@@ -1,0 +1,23 @@
+# Auto-discovered from business_register (platform: wordpress)
+# Original URL: https://www.helenatantsukool.ee
+# Probe: http_with_dates
+
+id: helenatantsukool-ee
+name: MTÜ Helena Tantsukool
+url: https://www.helenatantsukool.ee
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: This is a dance organization.
+location:
+  default_city: Tartu
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_business_register
+- estonia

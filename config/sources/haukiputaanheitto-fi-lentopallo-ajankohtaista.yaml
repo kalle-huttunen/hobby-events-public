@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Multi-sport club (Haukiputaan Heitto) with various 'ajankohtaista' (current affairs/news) pages that likely contain event information. Found event-related links for volleyball, wrestling, and other sports. No dedicated calendar, iCal feed, or API endpoint identified. Content appears to be static HTML.
+# Original URL: http://www.haukiputaanheitto.fi/heiton_talo/
+# Event page: http://www.haukiputaanheitto.fi/lentopallo/ajankohtaista/
+# Confidence: 70%
+
+id: haukiputaanheitto-fi-lentopallo-ajankohtaista
+name: Heiton talon sali
+url: http://www.haukiputaanheitto.fi/lentopallo/ajankohtaista/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Multi-sport club (Haukiputaan Heitto) with
+    various 'ajankohtaista' (current affairs/news) pages that likely contain event
+    information. Found event-related links for volleyball, wrestling, and other sports.
+    No dedicated calendar, iCal feed, or API endpoint identified. Content appears
+    to be static HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

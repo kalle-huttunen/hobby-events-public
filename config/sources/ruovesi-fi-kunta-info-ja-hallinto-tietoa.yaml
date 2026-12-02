@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Sports center page found with link to general events page. The 'Tapahtumat' (Events) link appears to be the main events listing for the municipality. No direct iCal or API endpoints visible on this page. Would need to check the events page itself for calendar/feed functionality.
+# Original URL: https://www.ruovesi.fi/urheilukeskus
+# Event page: https://www.ruovesi.fi/kunta-info-ja-hallinto/tietoa-ruovedesta/tapahtumat
+# Confidence: 65%
+
+id: ruovesi-fi-kunta-info-ja-hallinto-tietoa
+name: Ruoveden urheilukeskuksen kuntosali
+url: https://www.ruovesi.fi/kunta-info-ja-hallinto/tietoa-ruovedesta/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Sports center page found with link to general
+    events page. The 'Tapahtumat' (Events) link appears to be the main events listing
+    for the municipality. No direct iCal or API endpoints visible on this page. Would
+    need to check the events page itself for calendar/feed functionality.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

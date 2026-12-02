@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Töölö Gym has an 'Ajankohtaista' (News/Current) section which likely contains upcoming group fitness classes and training schedules. The site offers group fitness classes (Ryhmäliikunta) and personal training services. No explicit iCal feed or API found. Content appears to be server-rendered HTML.
+# Original URL: https://www.toologym.fi
+# Event page: https://www.toologym.fi/ajankohtaista
+# Confidence: 70%
+
+id: toologym-fi-ajankohtaista
+name: Töölö Gym / Kuntokeskus
+url: https://www.toologym.fi/ajankohtaista
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Töölö Gym has an 'Ajankohtaista' (News/Current)
+    section which likely contains upcoming group fitness classes and training schedules.
+    The site offers group fitness classes (Ryhmäliikunta) and personal training services.
+    No explicit iCal feed or API found. Content appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

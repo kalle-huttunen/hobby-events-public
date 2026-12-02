@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Navigation contains 'Tapahtumat' (Events) links pointing to https://www.kinnula.fi/ajankohtaista/tapahtumat.html which appears to be the main events listing page. Current page is about sports facilities but not the events calendar itself. No iCal or API endpoints visible in the provided content.
+# Original URL: https://www.kinnula.fi/hyvinvointi-liikunta-ja-terveyspalvelut/liikuntapalvelut/liikunta-ja-kuntosali.html
+# Event page: https://www.kinnula.fi/ajankohtaista/tapahtumat.html
+# Confidence: 85%
+
+id: kinnula-fi-ajankohtaista-tapahtumat.html
+name: Liikuntahallin kuntosali
+url: https://www.kinnula.fi/ajankohtaista/tapahtumat.html
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Navigation contains 'Tapahtumat' (Events) links
+    pointing to https://www.kinnula.fi/ajankohtaista/tapahtumat.html which appears
+    to be the main events listing page. Current page is about sports facilities but
+    not the events calendar itself. No iCal or API endpoints visible in the provided
+    content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

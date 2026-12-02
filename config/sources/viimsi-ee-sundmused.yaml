@@ -1,0 +1,22 @@
+# Auto-discovered from manual (platform: drupal)
+# Original URL: https://www.viimsi.ee/events
+# Probe: http_with_dates
+
+id: viimsi-ee-sundmused
+name: viimsi municipality
+url: https://viimsi.ee/sundmused
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: ''
+location:
+  default_city: viimsi
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- seed_manual
+- estonia

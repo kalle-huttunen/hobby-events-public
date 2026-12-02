@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Dance school website with clear 'Tapahtumat' (Events) link appearing multiple times in navigation. URL points to events/activities page. No iCal or API visible. Content appears to be server-rendered HTML.
+# Original URL: https://www.tanssiklubimaster.fi
+# Event page: https://www.tanssiklubimaster.fi/tanssitapahtumat
+# Confidence: 95%
+
+id: tanssiklubimaster-fi-tanssitapahtumat
+name: Tanssiklubi Master / Tanssisali
+url: https://www.tanssiklubimaster.fi/tanssitapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a dance organization. Dance school website with clear 'Tapahtumat'
+    (Events) link appearing multiple times in navigation. URL points to events/activities
+    page. No iCal or API visible. Content appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has 'Ajankohtaista' (News/Updates) section listing events and activities like workshops, HYROX simulations, and class schedule changes. No dedicated calendar view, iCal feed, or API endpoint visible. Content appears to be server-rendered.
+# Original URL: https://varkaus.ole.fit/
+# Event page: https://www.varkaus.ole.fit/ajankohtaista
+# Confidence: 75%
+
+id: varkaus-ole-fit-ajankohtaista
+name: Fit Varkaus
+url: https://www.varkaus.ole.fit/ajankohtaista
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has 'Ajankohtaista' (News/Updates) section
+    listing events and activities like workshops, HYROX simulations, and class schedule
+    changes. No dedicated calendar view, iCal feed, or API endpoint visible. Content
+    appears to be server-rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

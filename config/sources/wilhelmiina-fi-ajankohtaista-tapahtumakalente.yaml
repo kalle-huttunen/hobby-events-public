@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has a dedicated 'Tapahtumakalenteri' (event calendar) page in navigation. Multiple references to weekly programs and activities. Site appears to be for a senior care facility in Helsinki with activities for residents. No visible iCal feed or API endpoint. Content appears to be server-rendered HTML.
+# Original URL: https://www.wilhelmiina.fi
+# Event page: https://www.wilhelmiina.fi/ajankohtaista/tapahtumakalenteri
+# Confidence: 85%
+
+id: wilhelmiina-fi-ajankohtaista-tapahtumakalente
+name: Asumispalvelukeskus Wilhelmiina / Kuntosali
+url: https://www.wilhelmiina.fi/ajankohtaista/tapahtumakalenteri
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a dedicated 'Tapahtumakalenteri' (event
+    calendar) page in navigation. Multiple references to weekly programs and activities.
+    Site appears to be for a senior care facility in Helsinki with activities for
+    residents. No visible iCal feed or API endpoint. Content appears to be server-rendered
+    HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

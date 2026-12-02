@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Sports facility reservation calendar found. Site appears to use a booking system (Asio) for classes, courses and activities. Multiple calendar/reservation links present. Content likely needs JavaScript for full functionality but calendar URL is identifiable from navigation.
+# Original URL: http://www.hmlliikuntahallit.fi/
+# Event page: https://www.liikuntahallit.fi/liikuntapaikat/varauskalenteriin/
+# Confidence: 75%
+
+id: liikuntahallit-fi-liikuntapaikat-varauskalenteri
+name: Vuorentaan koulun liikuntasali
+url: https://www.liikuntahallit.fi/liikuntapaikat/varauskalenteriin/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Sports facility reservation calendar found.
+    Site appears to use a booking system (Asio) for classes, courses and activities.
+    Multiple calendar/reservation links present. Content likely needs JavaScript for
+    full functionality but calendar URL is identifiable from navigation.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

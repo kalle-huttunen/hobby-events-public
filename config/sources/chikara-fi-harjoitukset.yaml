@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Judo club site with 'Harjoitusajat' (training times) and 'Peruskurssit' (basic courses) pages that likely list upcoming activities and schedules. No direct calendar, iCal feed, or API visible. Main event information appears to be on training schedule and courses pages.
+# Original URL: http://www.chikara.fi
+# Event page: http://www.chikara.fi/harjoitukset/
+# Confidence: 70%
+
+id: chikara-fi-harjoitukset
+name: Helsingin Tarmo / Chikara Judo / Kamppailulajien sali
+url: http://www.chikara.fi/harjoitukset/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Judo club site with 'Harjoitusajat' (training
+    times) and 'Peruskurssit' (basic courses) pages that likely list upcoming activities
+    and schedules. No direct calendar, iCal feed, or API visible. Main event information
+    appears to be on training schedule and courses pages.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

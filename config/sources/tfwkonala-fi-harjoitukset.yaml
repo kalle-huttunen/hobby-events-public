@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has a link to 'treeniaikataulu' (training schedule) page at /harjoitukset which likely lists upcoming classes/training sessions. The main page mentions a course starting 14.3.2026 and Warrior Start program. No iCal or API endpoints detected. Content appears to be server-rendered HTML.
+# Original URL: https://www.tfwkonala.fi
+# Event page: https://www.tfwkonala.fi/harjoitukset
+# Confidence: 85%
+
+id: tfwkonala-fi-harjoitukset
+name: TFW Konala / Voimailusali
+url: https://www.tfwkonala.fi/harjoitukset
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Site has a link to 'treeniaikataulu'
+    (training schedule) page at /harjoitukset which likely lists upcoming classes/training
+    sessions. The main page mentions a course starting 14.3.2026 and Warrior Start
+    program. No iCal or API endpoints detected. Content appears to be server-rendered
+    HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

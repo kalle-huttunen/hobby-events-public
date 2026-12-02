@@ -1,0 +1,22 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: http://www.kaavi.fi/Nuoriso
+# Confidence: 95%
+
+id: kaavi-fi-Nuoriso
+name: Nuorisotalon liikuntasali
+url: http://www.kaavi.fi/Nuoriso
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

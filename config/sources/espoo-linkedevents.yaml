@@ -1,0 +1,50 @@
+# Espoo LinkedEvents API — 503 SERVICE UNAVAILABLE
+# api.espoo.fi/linkedevents/v1/ exists (returns 503) but is not serving data.
+# Espoo uses espoon-voltti/espooevents (GitHub). Same LinkedEvents format as Helsinki.
+# Still 503 as of 2026-04-02. Enable when service is restored.
+
+id: espoo-linkedevents
+name: "Espoo LinkedEvents"
+url: "https://api.espoo.fi/linkedevents/v1/"
+
+fetch:
+  method: api
+  max_pages: 30
+  pagination: cursor
+
+api:
+  base_url: "https://api.espoo.fi/linkedevents/v1"
+  endpoint: "/event/"
+  params:
+    start: "today"
+    sort: "start_time"
+    page_size: "100"
+    include: "location"
+  response_path: "data"
+  field_map:
+    title: "name.fi|name.en|name.sv"
+    description: "short_description.fi|short_description.en"
+    start_date: "start_time"
+    end_date: "end_time"
+    location_name: "location.name.fi|location.name.en"
+    address: "location.street_address.fi"
+    city: "location.address_locality.fi"
+    image_url: "images.0.url"
+    registration_url: "info_url.fi|info_url.en"
+    source_url: "@id"
+    price: "offers.0.price.fi|offers.0.price.en"
+
+extract:
+  method: json_map
+
+location:
+  default_city: "Espoo"
+  geocode: true
+
+schedule: "0 */4 * * *"
+enabled: false  # API returns 503 — enable when service is restored
+tags:
+  - sports
+  - culture
+  - courses
+  - multi_city

@@ -1,0 +1,28 @@
+# Auto-discovered from federation
+# Hiihtokalenteri is a Finnish skiing event calendar site. Main navigation shows 'Maastohiihto' (cross-country skiing) and 'Mäkihyppy & Yhdistetty' (ski jumping & combined) sections which appear to be event listings. The site mentions 'Kilpailukalenterit' (competition calendars). No iCal feed or API endpoint visible in provided content. May require JavaScript rendering to fully display events.
+# Original URL: http://hiihtokalenteri.fi
+# Event page: https://hiihtokalenteri.fi/maastohiihto
+# Confidence: 85%
+
+id: hiihtokalenteri-fi-maastohiihto
+name: Hiihtokalenteri.fi
+url: https://hiihtokalenteri.fi/maastohiihto
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Hiihtokalenteri is a Finnish skiing event calendar
+    site. Main navigation shows 'Maastohiihto' (cross-country skiing) and 'Mäkihyppy
+    & Yhdistetty' (ski jumping & combined) sections which appear to be event listings.
+    The site mentions 'Kilpailukalenterit' (competition calendars). No iCal feed or
+    API endpoint visible in provided content. May require JavaScript rendering to
+    fully display events.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_federation

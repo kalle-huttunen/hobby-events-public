@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Navigation shows 'Bokningskalender' (booking calendar) link pointing to external DL Software calendar system. The site also has '/kurser' (classes) page for group training. Calendar appears to be JavaScript-rendered in external booking system.
+# Original URL: https://www.verkstadsgymmet.fi/
+# Event page: https://extweb553.dlsoftware.com/index.php?func=la&view=list&fetch=1&fetchdate=all&location=Malax
+# Confidence: 85%
+
+id: extweb553-dlsoftware-com-index.php
+name: Verkstadsgymmet Malax
+url: https://extweb553.dlsoftware.com/index.php?func=la&view=list&fetch=1&fetchdate=all&location=Malax
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Navigation shows 'Bokningskalender' (booking
+    calendar) link pointing to external DL Software calendar system. The site also
+    has '/kurser' (classes) page for group training. Calendar appears to be JavaScript-rendered
+    in external booking system.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

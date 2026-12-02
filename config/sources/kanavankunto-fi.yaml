@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site is a fitness center (kuntosali) with some event/activity information on homepage under 'Ajankohtaista' section mentioning spring training. No dedicated events calendar page found in navigation. Events appear to be listed on main page only.
+# Original URL: http://www.kanavankunto.fi/
+# Event page: https://kanavankunto.fi/
+# Confidence: 60%
+
+id: kanavankunto-fi
+name: Kanavan Kunto
+url: https://kanavankunto.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site is a fitness center (kuntosali) with some
+    event/activity information on homepage under 'Ajankohtaista' section mentioning
+    spring training. No dedicated events calendar page found in navigation. Events
+    appear to be listed on main page only.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

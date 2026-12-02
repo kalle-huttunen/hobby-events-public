@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Urhea-halli is a sports facility in Helsinki with dedicated event pages. The site has 'Urheilutapahtumat' (sports events) section with a 'Tulevat tapahtumat' (upcoming events) page. No iCal or API endpoints detected in navigation. Content appears to be server-rendered.
+# Original URL: https://urhea-halli.fi/
+# Event page: https://urhea-halli.fi/urheilutapahtumat/tulevat-tapahtumat/
+# Confidence: 85%
+
+id: urhea-halli-fi-urheilutapahtumat-tulevat-tapa
+name: Urhea-halli / Voimaharjoittelutila
+url: https://urhea-halli.fi/urheilutapahtumat/tulevat-tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Urhea-halli is a sports facility in Helsinki
+    with dedicated event pages. The site has 'Urheilutapahtumat' (sports events) section
+    with a 'Tulevat tapahtumat' (upcoming events) page. No iCal or API endpoints detected
+    in navigation. Content appears to be server-rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has navigation links to 'Ajankohtaista' (Current) and 'Kasinon tapahtumat' (Casino events) pages. Main events page appears to be /tapahtumat/. No iCal or API feeds visible in navigation structure. Content appears to be static HTML.
+# Original URL: http://www.kutala.net/
+# Event page: http://www.kutala.net/tapahtumat/
+# Confidence: 85%
+
+id: kutala-net-tapahtumat
+name: Kutalan nuorisoseurantalon sali
+url: http://www.kutala.net/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has navigation links to 'Ajankohtaista'
+    (Current) and 'Kasinon tapahtumat' (Casino events) pages. Main events page appears
+    to be /tapahtumat/. No iCal or API feeds visible in navigation structure. Content
+    appears to be static HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

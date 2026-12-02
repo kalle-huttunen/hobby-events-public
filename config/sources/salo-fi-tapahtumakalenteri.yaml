@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# City of Salo website has dedicated event calendar (tapahtumakalenteri) and hobby calendar (harrastuskalenteri) pages. Multiple links point to these calendar pages. No iCal feed or API visible on main page, but calendar pages likely contain event listings.
+# Original URL: http://www.salo.fi/
+# Event page: https://salo.fi/tapahtumakalenteri/
+# Confidence: 95%
+
+id: salo-fi-tapahtumakalenteri
+name: Perniön lukion liikuntasali
+url: https://salo.fi/tapahtumakalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. City of Salo website has dedicated event calendar
+    (tapahtumakalenteri) and hobby calendar (harrastuskalenteri) pages. Multiple links
+    point to these calendar pages. No iCal feed or API visible on main page, but calendar
+    pages likely contain event listings.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

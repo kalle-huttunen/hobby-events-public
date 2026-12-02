@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Gym/fitness facility with group classes (Ryhmäliikunta). The ryhmaliikunta/ page likely lists group fitness classes and schedules. No direct calendar, iCal feed, or API visible in navigation. External shop link (enkora.fi) may have booking/schedule info but appears to be a separate reservation system.
+# Original URL: https://www.stretchkuntosali.fi
+# Event page: https://www.stretchkuntosali.fi/ryhmaliikunta/
+# Confidence: 65%
+
+id: stretchkuntosali-fi-ryhmaliikunta
+name: Stretch
+url: https://www.stretchkuntosali.fi/ryhmaliikunta/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Gym/fitness facility with group classes (Ryhmäliikunta).
+    The ryhmaliikunta/ page likely lists group fitness classes and schedules. No direct
+    calendar, iCal feed, or API visible in navigation. External shop link (enkora.fi)
+    may have booking/schedule info but appears to be a separate reservation system.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

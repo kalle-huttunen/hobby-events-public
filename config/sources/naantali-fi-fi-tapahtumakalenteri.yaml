@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# The requested URL returns 404, but the page contains a link to 'Tapahtumakalenteri' (Event Calendar) at /fi/tapahtumakalenteri which is the main events page. No iCal or API endpoints are visible in the navigation.
+# Original URL: http://www.naantali.fi/liikunta_ja_ulkoilu/
+# Event page: http://www.naantali.fi/fi/tapahtumakalenteri
+# Confidence: 85%
+
+id: naantali-fi-fi-tapahtumakalenteri
+name: Suopellon kuntosali
+url: http://www.naantali.fi/fi/tapahtumakalenteri
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. The requested URL returns 404, but the page
+    contains a link to 'Tapahtumakalenteri' (Event Calendar) at /fi/tapahtumakalenteri
+    which is the main events page. No iCal or API endpoints are visible in the navigation.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

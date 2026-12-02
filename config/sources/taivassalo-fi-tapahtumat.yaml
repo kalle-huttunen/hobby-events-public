@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Municipality website has a dedicated 'Tapahtumat' (Events) page. Navigation shows clear event link. Recent sports-related activity mentions (Porrastreenit/stair training, Matalan kynnyksen tanssi/low-threshold dancing) visible on homepage. No iCal feed or API endpoint detected in page structure.
+# Original URL: https://www.taivassalo.fi
+# Event page: https://www.taivassalo.fi/tapahtumat
+# Confidence: 85%
+
+id: taivassalo-fi-tapahtumat
+name: Taivassalon liikuntahallin kuntosali
+url: https://www.taivassalo.fi/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipality website has a dedicated 'Tapahtumat'
+    (Events) page. Navigation shows clear event link. Recent sports-related activity
+    mentions (Porrastreenit/stair training, Matalan kynnyksen tanssi/low-threshold
+    dancing) visible on homepage. No iCal feed or API endpoint detected in page structure.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

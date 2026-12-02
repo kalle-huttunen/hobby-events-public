@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Fysiox is a physiotherapy and group fitness center with clear event pages: 'Ryhmäliikuntakalenteri' (Group fitness calendar) and 'Kurssit' (Courses) sections. The main event listing appears to be at /ryhmaliikuntakalenteri/. No iCal feed or API endpoint detected in navigation.
+# Original URL: https://www.fysiox.fi/
+# Event page: https://www.fysiox.fi/ryhmaliikuntakalenteri/
+# Confidence: 85%
+
+id: fysiox-fi-ryhmaliikuntakalenteri
+name: X-Gym
+url: https://www.fysiox.fi/ryhmaliikuntakalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: 'This is a sports organization. Fysiox is a physiotherapy and group fitness
+    center with clear event pages: ''Ryhmäliikuntakalenteri'' (Group fitness calendar)
+    and ''Kurssit'' (Courses) sections. The main event listing appears to be at /ryhmaliikuntakalenteri/.
+    No iCal feed or API endpoint detected in navigation.'
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

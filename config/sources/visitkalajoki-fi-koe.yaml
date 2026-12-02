@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Visit Kalajoki site has event section 'Koe tapahtumat' with 'Tapahtumakalenteri' (event calendar) link. Current page is a venue listing. Main events page should contain calendar or event listings. No explicit iCal feed or API endpoint visible on this page.
+# Original URL: https://visitkalajoki.fi/yritys/hiekkasarkatareena/
+# Event page: https://visitkalajoki.fi/koe/
+# Confidence: 75%
+
+id: visitkalajoki-fi-koe
+name: Hiekkasärkät Areena
+url: https://visitkalajoki.fi/koe/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Visit Kalajoki site has event section 'Koe
+    tapahtumat' with 'Tapahtumakalenteri' (event calendar) link. Current page is a
+    venue listing. Main events page should contain calendar or event listings. No
+    explicit iCal feed or API endpoint visible on this page.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

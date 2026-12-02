@@ -1,0 +1,23 @@
+# Auto-discovered from business_register (platform: wordpress)
+# Original URL: https://www.maarduhuvikool.ee
+# Probe: http_with_dates
+
+id: maarduhuvikool-ee
+name: Maardu Huvikool
+url: https://www.maarduhuvikool.ee
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: This is a kids organization.
+location:
+  default_city: Maardu
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- kids
+- seed_business_register
+- estonia

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Website has a dedicated 'Tulevat tapahtumat' (Upcoming events) page under sports/leisure services. Multiple event links found including sporting events like marathons and runs. No iCal feed or API endpoint visible in navigation or links.
+# Original URL: https://www.vimpeli.fi
+# Event page: https://www.vimpeli.fi/liikuntapalvelut/tulevat-tapahtumat
+# Confidence: 85%
+
+id: vimpeli-fi-liikuntapalvelut-tulevat-tapah
+name: Vimpelin liikuntahalli
+url: https://www.vimpeli.fi/liikuntapalvelut/tulevat-tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Website has a dedicated 'Tulevat tapahtumat'
+    (Upcoming events) page under sports/leisure services. Multiple event links found
+    including sporting events like marathons and runs. No iCal feed or API endpoint
+    visible in navigation or links.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Bowling hall website with clear navigation to 'Juhlat ja tapahtumat' (Events and parties) and 'Keilailukurssit' (Bowling courses). Multiple event-related pages suggest listing of activities/events. No iCal or API endpoints visible. Content appears to be static HTML.
+# Original URL: http://www.loviisankeilahalli.fi/
+# Event page: http://www.loviisankeilahalli.fi/juhlat-ja-tapahtumat
+# Confidence: 75%
+
+id: loviisankeilahalli-fi-juhlat-ja-tapahtumat
+name: Loviisan keilahallin kuntosali
+url: http://www.loviisankeilahalli.fi/juhlat-ja-tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Bowling hall website with clear navigation
+    to 'Juhlat ja tapahtumat' (Events and parties) and 'Keilailukurssit' (Bowling
+    courses). Multiple event-related pages suggest listing of activities/events. No
+    iCal or API endpoints visible. Content appears to be static HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

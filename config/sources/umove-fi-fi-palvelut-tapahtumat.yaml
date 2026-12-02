@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has dedicated event/tournament page and courses page. Also has a reservation calendar system (Enkora). No direct iCal feed visible on this location page, but events are likely accessible through /fi/palvelut/tapahtumat and /fi/palvelut/kurssit pages.
+# Original URL: https://umove.fi/fi/liikuntapaikat/liikunta-rakennus
+# Event page: https://umove.fi/fi/palvelut/tapahtumat
+# Confidence: 85%
+
+id: umove-fi-fi-palvelut-tapahtumat
+name: Yliopisto / liikunnan palloilusali
+url: https://umove.fi/fi/palvelut/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has dedicated event/tournament page and
+    courses page. Also has a reservation calendar system (Enkora). No direct iCal
+    feed visible on this location page, but events are likely accessible through /fi/palvelut/tapahtumat
+    and /fi/palvelut/kurssit pages.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

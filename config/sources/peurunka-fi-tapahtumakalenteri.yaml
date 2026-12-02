@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Peurunka is a spa and resort facility with sports/activity offerings. Clear 'Tapahtumakalenteri' (event calendar) link found in navigation and heading section. Site also lists specific upcoming events like Easter 2026 and May activities. No iCal or API endpoints visible on homepage.
+# Original URL: https://www.peurunka.fi
+# Event page: https://peurunka.fi/tapahtumakalenteri/
+# Confidence: 95%
+
+id: peurunka-fi-tapahtumakalenteri
+name: Peurungan kuntosali 1
+url: https://peurunka.fi/tapahtumakalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Peurunka is a spa and resort facility with
+    sports/activity offerings. Clear 'Tapahtumakalenteri' (event calendar) link found
+    in navigation and heading section. Site also lists specific upcoming events like
+    Easter 2026 and May activities. No iCal or API endpoints visible on homepage.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

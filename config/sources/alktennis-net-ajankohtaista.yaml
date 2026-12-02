@@ -1,0 +1,27 @@
+# Auto-discovered from federation
+# Tennis club site has multiple event-related pages including competition calendars (kilpailukalenteri) for spring 2026, adult courses (aikuisten kurssit), and news/events section (ajankohtaista). Best entry point is the 'Ajankohtaista' (News/Events) page which aggregates upcoming events and courses.
+# Original URL: http://www.ålk.fi
+# Event page: https://www.alktennis.net/ajankohtaista/
+# Confidence: 85%
+
+id: alktennis-net-ajankohtaista
+name: Åbo Lawn-Tennis Klubb
+url: https://www.alktennis.net/ajankohtaista/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Tennis club site has multiple event-related
+    pages including competition calendars (kilpailukalenteri) for spring 2026, adult
+    courses (aikuisten kurssit), and news/events section (ajankohtaista). Best entry
+    point is the 'Ajankohtaista' (News/Events) page which aggregates upcoming events
+    and courses.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

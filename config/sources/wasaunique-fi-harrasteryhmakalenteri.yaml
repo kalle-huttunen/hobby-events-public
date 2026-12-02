@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Found link to 'Liikuntakalenteri kevät 2026' (Sports Calendar Spring 2026) on the Vilpe Arena page. This appears to be a calendar listing upcoming activities and events for spring 2026. The link suggests the site maintains an activity calendar for hobby groups.
+# Original URL: https://www.wasaunique.fi/vilpe-arena-2/
+# Event page: https://www.wasaunique.fi/harrasteryhmakalenteri/
+# Confidence: 85%
+
+id: wasaunique-fi-harrasteryhmakalenteri
+name: Vilpe Arena
+url: https://www.wasaunique.fi/harrasteryhmakalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found link to 'Liikuntakalenteri kevät 2026'
+    (Sports Calendar Spring 2026) on the Vilpe Arena page. This appears to be a calendar
+    listing upcoming activities and events for spring 2026. The link suggests the
+    site maintains an activity calendar for hobby groups.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

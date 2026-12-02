@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Paltamo municipality website has a dedicated events page ('Tapahtumat') under the 'Ajankohtaista' (News/Updates) section. Also has a 'Kesätapahtumat' (Summer events) page. No iCal feed or API endpoint visible in the page structure. Content appears to be server-rendered HTML.
+# Original URL: http://www.paltamo.fi/
+# Event page: https://www.paltamo.fi/ajankohtaista/tapahtumat.html
+# Confidence: 85%
+
+id: paltamo-fi-ajankohtaista-tapahtumat.html
+name: Koulukankaan koulun kuntosali
+url: https://www.paltamo.fi/ajankohtaista/tapahtumat.html
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Paltamo municipality website has a dedicated
+    events page ('Tapahtumat') under the 'Ajankohtaista' (News/Updates) section. Also
+    has a 'Kesätapahtumat' (Summer events) page. No iCal feed or API endpoint visible
+    in the page structure. Content appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

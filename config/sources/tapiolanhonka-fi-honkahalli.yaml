@@ -1,0 +1,22 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: http://www.tapiolanhonka.fi/honkahalli/
+# Confidence: 95%
+
+id: tapiolanhonka-fi-honkahalli
+name: Summa-Halli
+url: http://www.tapiolanhonka.fi/honkahalli/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

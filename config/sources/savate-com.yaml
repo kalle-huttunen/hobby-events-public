@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has dedicated course/event pages listing upcoming courses (peruskurssit, jatkokurssit) with specific dates and locations (Sörnäinen, Konala). Navigation shows individual course pages with dates like February-May 2026. No iCal or API feed detected. Content appears to be server-rendered HTML.
+# Original URL: http://www.savate.com
+# Confidence: 95%
+
+id: savate-com
+name: Savate Club Sörnäinen / Nyrkkeilysali
+url: http://www.savate.com
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Site has dedicated course/event pages
+    listing upcoming courses (peruskurssit, jatkokurssit) with specific dates and
+    locations (Sörnäinen, Konala). Navigation shows individual course pages with dates
+    like February-May 2026. No iCal or API feed detected. Content appears to be server-rendered
+    HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

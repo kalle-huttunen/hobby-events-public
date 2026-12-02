@@ -1,0 +1,17 @@
+# hankasalmi — municipal event calendar (iCal feed)
+
+id: kunta-hankasalmi
+name: Hankasalmi tapahtumat
+url: https://hankasalmi.fi/tapahtumat/?ical=1
+fetch:
+  method: ical
+extract:
+  method: ical
+location:
+  default_city: Hankasalmi
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- culture
+- municipality

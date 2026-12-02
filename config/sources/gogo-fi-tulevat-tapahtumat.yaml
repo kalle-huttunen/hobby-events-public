@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# GOGO fitness center site with multiple event/activity URLs. Main events page at /tulevat-tapahtumat, schedule page at /aikataulut, and GoActiveBooking integration for class reservations. Likely needs HTTP fetch but may have JavaScript rendering for schedule details.
+# Original URL: https://gogo.fi/gogo-hervanta/
+# Event page: https://gogo.fi/tulevat-tapahtumat
+# Confidence: 85%
+
+id: gogo-fi-tulevat-tapahtumat
+name: GOGO Hervanta
+url: https://gogo.fi/tulevat-tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. GOGO fitness center site with multiple event/activity
+    URLs. Main events page at /tulevat-tapahtumat, schedule page at /aikataulut, and
+    GoActiveBooking integration for class reservations. Likely needs HTTP fetch but
+    may have JavaScript rendering for schedule details.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

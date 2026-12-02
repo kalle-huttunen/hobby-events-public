@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has multiple event calendars: 'Liikuntakalenteri' (sports/activities calendar) and 'Kylpylän viihdekalenteri' (entertainment calendar). Primary sports events URL is /liikuntakalenteri/. No iCal feed or API endpoint visible in navigation.
+# Original URL: http://www.ruissalospa.fi/
+# Event page: https://ruissalospa.fi/liikuntakalenteri/
+# Confidence: 85%
+
+id: ruissalospa-fi-liikuntakalenteri
+name: Ruissalon kylpylän kuntosali
+url: https://ruissalospa.fi/liikuntakalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: 'This is a sports organization. Site has multiple event calendars: ''Liikuntakalenteri''
+    (sports/activities calendar) and ''Kylpylän viihdekalenteri'' (entertainment calendar).
+    Primary sports events URL is /liikuntakalenteri/. No iCal feed or API endpoint
+    visible in navigation.'
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,17 @@
+# mikkeli — municipal event calendar (iCal feed)
+
+id: kunta-mikkeli
+name: Mikkeli tapahtumat
+url: https://mikkeli.fi/events/?ical=1
+fetch:
+  method: ical
+extract:
+  method: ical
+location:
+  default_city: Mikkeli
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- culture
+- municipality

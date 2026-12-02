@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# The main page lists 'Liikuntavuorot-kevät 2026' (sports schedules for spring 2026) as a heading, indicating upcoming activities/events are present. No dedicated events calendar page or iCal feed detected. Content appears to be static HTML.
+# Original URL: https://ypajanyllatys.fi/
+# Confidence: 70%
+
+id: ypajanyllatys-fi
+name: Pertunkaaren liikuntahalli
+url: https://ypajanyllatys.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. The main page lists 'Liikuntavuorot-kevät 2026'
+    (sports schedules for spring 2026) as a heading, indicating upcoming activities/events
+    are present. No dedicated events calendar page or iCal feed detected. Content
+    appears to be static HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

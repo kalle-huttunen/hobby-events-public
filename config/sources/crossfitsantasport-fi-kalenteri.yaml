@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has a calendar page (Kalenteri) linked multiple times from navigation and content sections. Offers courses (OnRamp), training programs (Strength&Conditioning), and nutrition coaching. Page appears to be static HTML, likely uses a calendar plugin or custom calendar implementation without visible iCal/API endpoints.
+# Original URL: http://crossfitsantasport.fi/
+# Event page: https://crossfitsantasport.fi/kalenteri/
+# Confidence: 85%
+
+id: crossfitsantasport-fi-kalenteri
+name: CrossFit Santasport
+url: https://crossfitsantasport.fi/kalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Site has a calendar page (Kalenteri)
+    linked multiple times from navigation and content sections. Offers courses (OnRamp),
+    training programs (Strength&Conditioning), and nutrition coaching. Page appears
+    to be static HTML, likely uses a calendar plugin or custom calendar implementation
+    without visible iCal/API endpoints.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

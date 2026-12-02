@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has a sports schedule page (Liikunta-aikataulu) and courses page (Kurssit) for upcoming activities. Navigation shows 'Varaa tunti' (Book a class) reservation system. No direct iCal or API endpoints visible, but content appears to be server-rendered HTML.
+# Original URL: https://www.campussport.fi/liikuntapaikat/educarium/
+# Event page: https://www.campussport.fi/liikunta-aikataulu/
+# Confidence: 85%
+
+id: campussport-fi-liikunta-aikataulu
+name: Educariumin kuntosali
+url: https://www.campussport.fi/liikunta-aikataulu/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a sports schedule page (Liikunta-aikataulu)
+    and courses page (Kurssit) for upcoming activities. Navigation shows 'Varaa tunti'
+    (Book a class) reservation system. No direct iCal or API endpoints visible, but
+    content appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

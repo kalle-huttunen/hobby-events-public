@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Liikuntahalli (sports hall) page links to Julius booking system (Varauskalenterit) which likely shows sports hall reservations and events. The main page itself is informational only. Julius is a Finnish booking/calendar system that typically requires JavaScript rendering to display event content.
+# Original URL: https://www.kemijarvi.fi/fi/asukkaalle/hyvinvointipalvelut/kulttuuri_ja_vapaa-ajanpalvelut/liikuntapalvelut/liikuntahalli/
+# Event page: https://juliusvaraus.fi/julius/etu?companyId=137
+# Confidence: 65%
+
+id: juliusvaraus-fi-julius-etu
+name: Kemijärven liikuntahalli
+url: https://juliusvaraus.fi/julius/etu?companyId=137
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Liikuntahalli (sports hall) page links to Julius
+    booking system (Varauskalenterit) which likely shows sports hall reservations
+    and events. The main page itself is informational only. Julius is a Finnish booking/calendar
+    system that typically requires JavaScript rendering to display event content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

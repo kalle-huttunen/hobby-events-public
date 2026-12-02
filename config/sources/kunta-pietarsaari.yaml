@@ -1,0 +1,24 @@
+# Pietarsaari — municipal event calendar
+# Auto-discovered: 21 date patterns found on page
+
+id: kunta-pietarsaari
+name: "Pietarsaari tapahtumat"
+url: "https://pietarsaari.fi/nae-ja-koe/tapahtumat-ja-kulttuuri"
+
+fetch:
+  method: http
+
+extract:
+  method: llm
+  hint: "Municipal event calendar. Extract all upcoming events with dates, venues, and descriptions."
+  css_selector: "article, .event-item, .entry-content, main, [class*='event']"
+
+location:
+  default_city: "Pietarsaari"
+  geocode: true
+
+schedule: "0 8 * * 1"
+enabled: true
+tags:
+  - culture
+  - municipality

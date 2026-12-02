@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Current page is a gym facility info page. Navigation shows 'Tapahtumat' (Events) link in main menu and 'Ajankohtaista liikuntapalveluilla' (News from sports services) which likely lists sports events. Best match is the sports services events page at /vapaa-aika/liikuntapalvelut/liikuntatapahtumat/. No iCal or API endpoints visible.
+# Original URL: http://www.huittinen.fi/palvelut/liikuntapalvelut/uimahalli/kuntosali
+# Event page: http://www.huittinen.fi/vapaa-aika/liikuntapalvelut/liikuntatapahtumat/
+# Confidence: 75%
+
+id: huittinen-fi-vapaa-aika-liikuntapalvelut-li
+name: Huittisten uimahallin kuntosali
+url: http://www.huittinen.fi/vapaa-aika/liikuntapalvelut/liikuntatapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Current page is a gym facility info page. Navigation
+    shows 'Tapahtumat' (Events) link in main menu and 'Ajankohtaista liikuntapalveluilla'
+    (News from sports services) which likely lists sports events. Best match is the
+    sports services events page at /vapaa-aika/liikuntapalvelut/liikuntatapahtumat/.
+    No iCal or API endpoints visible.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

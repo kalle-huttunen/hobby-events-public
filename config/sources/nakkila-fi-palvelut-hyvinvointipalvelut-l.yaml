@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Found 'Liikuntakalenteri' (Sports Calendar) link which is the dedicated events page for sports activities. The main page links to this calendar but doesn't show events directly. No iCal feed or API endpoint visible in navigation.
+# Original URL: https://nakkila.fi/vapaa-aika-ja-hyvinvointi/liikuntapalvelut/liikuntakeskus/
+# Event page: https://nakkila.fi/palvelut/hyvinvointipalvelut/liikuntapalvelut/liikuntakalenteri/
+# Confidence: 85%
+
+id: nakkila-fi-palvelut-hyvinvointipalvelut-l
+name: Liikuntakeskuksen kuntosali
+url: https://nakkila.fi/palvelut/hyvinvointipalvelut/liikuntapalvelut/liikuntakalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found 'Liikuntakalenteri' (Sports Calendar)
+    link which is the dedicated events page for sports activities. The main page links
+    to this calendar but doesn't show events directly. No iCal feed or API endpoint
+    visible in navigation.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

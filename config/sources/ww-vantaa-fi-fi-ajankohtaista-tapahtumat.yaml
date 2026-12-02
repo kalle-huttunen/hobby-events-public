@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Vantaa city website has a dedicated events page (Tapahtumat) linked from the main navigation. The page appears to list events but no iCal feed or API endpoint is visible in the provided content. May need to visit the events page directly to confirm sports/hobby event availability.
+# Original URL: https://ww.vantaa.fi
+# Event page: https://ww.vantaa.fi/fi/ajankohtaista/tapahtumat
+# Confidence: 85%
+
+id: ww-vantaa-fi-fi-ajankohtaista-tapahtumat
+name: Myyrmäen nuorisotilan liikuntasali
+url: https://ww.vantaa.fi/fi/ajankohtaista/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Vantaa city website has a dedicated events
+    page (Tapahtumat) linked from the main navigation. The page appears to list events
+    but no iCal feed or API endpoint is visible in the provided content. May need
+    to visit the events page directly to confirm sports/hobby event availability.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

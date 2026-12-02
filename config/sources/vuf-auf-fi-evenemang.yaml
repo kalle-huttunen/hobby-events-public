@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Clear 'Evenemang' (Events) link in navigation menu indicates dedicated events page. Site appears to be a Swedish-language Finnish sports club website with standard page structure.
+# Original URL: https://vuf.auf.fi/
+# Event page: https://vuf.auf.fi/evenemang/
+# Confidence: 95%
+
+id: vuf-auf-fi-evenemang
+name: Vårdkasenin sali
+url: https://vuf.auf.fi/evenemang/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Clear 'Evenemang' (Events) link in navigation
+    menu indicates dedicated events page. Site appears to be a Swedish-language Finnish
+    sports club website with standard page structure.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

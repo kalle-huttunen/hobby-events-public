@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Site has a weekly schedule/timetable page (Viikkoaikataulu) listing upcoming pilates classes. Also uses Acuity Scheduling (as.me) for bookings. No visible iCal feed or API endpoint. Content appears to be server-rendered.
+# Original URL: https://www.pilatescircle.fi/
+# Event page: https://www.pilatescircle.fi/viikkoaikataulu/
+# Confidence: 85%
+
+id: pilatescircle-fi-viikkoaikataulu
+name: Pilates Circle / Pilatesstudio
+url: https://www.pilatescircle.fi/viikkoaikataulu/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a dance organization. Site has a weekly schedule/timetable page (Viikkoaikataulu)
+    listing upcoming pilates classes. Also uses Acuity Scheduling (as.me) for bookings.
+    No visible iCal feed or API endpoint. Content appears to be server-rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_lipas

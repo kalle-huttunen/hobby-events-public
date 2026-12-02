@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has a /ryhmäliikunta (group exercise) page in navigation which likely lists classes/activities. Main page mentions 'Buustin ryhmäliikuntatunnit' (Buusti group exercise sessions). No iCal feed or API visible. Content appears to be static HTML.
+# Original URL: https://www.liikuntakeskusbuusti.fi/
+# Event page: https://www.liikuntakeskusbuusti.fi/ryhmäliikunta
+# Confidence: 70%
+
+id: liikuntakeskusbuusti-fi-ryhmäliikunta
+name: Liikuntakeskus Buusti Kärsämäki
+url: https://www.liikuntakeskusbuusti.fi/ryhmäliikunta
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a /ryhmäliikunta (group exercise)
+    page in navigation which likely lists classes/activities. Main page mentions 'Buustin
+    ryhmäliikuntatunnit' (Buusti group exercise sessions). No iCal feed or API visible.
+    Content appears to be static HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

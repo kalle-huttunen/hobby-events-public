@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Site has event-related links including /info/leirit (camps/events) and /eventtemplate/calendar. The leirit page appears to be the main events listing. No iCal or API endpoints detected in navigation or links.
+# Original URL: http://hippa.fi/
+# Event page: https://hippa.fi/info/leirit
+# Confidence: 75%
+
+id: hippa-fi-info-leirit
+name: Perheliikuntakeskus Hippa Leinola
+url: https://hippa.fi/info/leirit
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has event-related links including /info/leirit
+    (camps/events) and /eventtemplate/calendar. The leirit page appears to be the
+    main events listing. No iCal or API endpoints detected in navigation or links.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

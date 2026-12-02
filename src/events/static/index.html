@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harrastustapahtumat</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%230f6e56'/%3E%3C/svg%3E">
+<style>
+  :root { --bg: #fafaf8; --card: #fff; --border: #e5e5e3; --text: #1f1e1d; --muted: #6e6e6a; --accent: #0f6e56; --accent-bg: #e1f5ee; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  .container { max-width: 900px; margin: 0 auto; padding: 1rem; }
+  h1 { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.25rem; }
+  .subtitle { color: var(--muted); font-size: 0.875rem; margin-bottom: 1.5rem; }
+  .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .filters input, .filters select { padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.875rem; background: var(--card); }
+  .filters input { flex: 1; min-width: 200px; }
+  .filters select { min-width: 140px; }
+  .stats { font-size: 0.8rem; color: var(--muted); margin-bottom: 1rem; }
+  .events { display: flex; flex-direction: column; gap: 0.75rem; }
+
+  .event-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; transition: border-color 0.15s, box-shadow 0.15s; }
+  .event-card:hover { border-color: var(--accent); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .event-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  .event-title { font-weight: 600; font-size: 1rem; margin-bottom: 0.25rem; color: var(--text); }
+  .event-date-badge { flex-shrink: 0; text-align: center; background: var(--accent-bg); border-radius: 8px; padding: 0.3rem 0.6rem; min-width: 3.5rem; }
+  .event-date-badge .day { font-size: 1.2rem; font-weight: 700; color: var(--accent); line-height: 1.2; }
+  .event-date-badge .month { font-size: 0.7rem; color: var(--accent); text-transform: uppercase; }
+  .event-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.4rem; }
+  .event-desc { font-size: 0.85rem; color: #444; margin-top: 0.5rem; }
+  .event-toggle { all: unset; display: block; box-sizing: border-box; width: 100%; padding: 1rem 1.25rem; cursor: pointer; border-radius: 10px; }
+  .event-main, .event-title, .event-desc, .event-date-badge, .event-date-badge .day, .event-date-badge .month { display: block; }
+  .event-main { min-width: 0; overflow-wrap: anywhere; }
+  .event-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .filters input:focus-visible, .filters select:focus-visible, .load-more:focus-visible, .event-detail a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  .tag { display: inline-block; background: var(--accent-bg); color: var(--accent); padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: 500; }
+  .tag.free { background: #e8f5e9; color: #2e7d32; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.4rem; }
+
+  .event-detail { display: none; margin: 0 1.25rem; padding: 0.75rem 0 1rem; border-top: 1px solid var(--border); font-size: 0.85rem; }
+  .event-card.expanded .event-detail { display: block; }
+  .event-detail .detail-row { display: flex; gap: 0.5rem; margin-bottom: 0.3rem; }
+  .event-detail .detail-label { color: var(--muted); min-width: 5rem; flex-shrink: 0; }
+  .event-detail .detail-value { color: var(--text); overflow-wrap: anywhere; }
+  .event-detail .detail-value.multiline { white-space: pre-line; }
+  .event-detail a { color: var(--accent); text-decoration: none; }
+  .event-detail a:hover { text-decoration: underline; }
+  .event-detail .open-link { display: inline-block; margin-top: 0.5rem; padding: 0.4rem 1rem; background: var(--accent); color: white; border-radius: 6px; font-size: 0.8rem; font-weight: 500; text-decoration: none; }
+  .event-detail .open-link:hover { opacity: 0.9; text-decoration: none; }
+
+  .load-more { display: block; width: 100%; padding: 0.75rem; margin-top: 1rem; border: 1px solid var(--border); border-radius: 8px; background: var(--card); cursor: pointer; font-size: 0.875rem; color: var(--muted); }
+  .load-more:hover { border-color: var(--accent); color: var(--accent); }
+  .load-more[hidden] { display: none; }
+  .load-more:disabled { cursor: wait; opacity: 0.6; }
+  .empty { text-align: center; padding: 3rem; color: var(--muted); }
+  .empty button { margin-top: 0.75rem; padding: 0.4rem 1rem; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--accent); cursor: pointer; font: inherit; font-size: 0.85rem; }
+  @media (max-width: 600px) { .filters { flex-direction: column; } .filters input, .filters select { min-width: 100%; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Harrastustapahtumat</h1>
+  <p class="subtitle">Urheilua, tanssia, musiikkia, taidetta ja paljon muuta ympäri Suomen</p>
+
+  <div class="filters">
+    <input type="search" id="search" placeholder="Hae tapahtumia…" aria-label="Hae tapahtumia">
+    <select id="city" aria-label="Kaupunki"><option value="">Kaikki kaupungit</option></select>
+    <select id="category" aria-label="Aihe"><option value="">Kaikki aiheet</option></select>
+    <select id="free" aria-label="Hinta">
+      <option value="">Kaikki hinnat</option>
+      <option value="true">Vain maksuttomat</option>
+    </select>
+  </div>
+
+  <div class="stats" id="stats" role="status" aria-live="polite"></div>
+  <div class="events" id="events"></div>
+  <button class="load-more" id="loadMore" type="button" hidden>Näytä lisää</button>
+</div>
+
+<script>
+const API = '/api/v1';
+const TZ = 'Europe/Helsinki';
+const LIMIT = 30;
+const UNKNOWN_CITY = 'Tuntematon';
+const MONTHS_FI = ['tammi','helmi','maalis','huhti','touko','kesä','heinä','elo','syys','loka','marras','joulu'];
+const CATEGORY_LABELS = {
+  martial_arts: 'Kamppailulajit', dance: 'Tanssi', sports: 'Urheilu', music: 'Musiikki',
+  art: 'Taide', crafts: 'Käsityöt', outdoor: 'Ulkoilu', gaming: 'Pelit', tech: 'Teknologia',
+  cooking: 'Ruoka', wellness: 'Hyvinvointi', kids: 'Lapset', other: 'Muut',
+};
+const DATE_LONG = new Intl.DateTimeFormat('fi-FI', { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const TIME = new Intl.DateTimeFormat('fi-FI', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
+const DAY_MONTH = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, day: 'numeric', month: 'numeric' });
+
+let offset = 0;
+let totalCount = 0;
+let debounceTimer;
+let requestSeq = 0;
+let cardSeq = 0;
+
+const $ = (id) => document.getElementById(id);
+
+// Event fields come from thousands of scraped third-party pages: escape everything before it touches innerHTML.
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+
+// Only http(s) links become clickable; javascript:, data: and malformed URLs are dropped.
+function safeUrl(value) {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function shortUrl(href) {
+  const url = new URL(href);
+  const text = url.hostname.replace(/^www\./, '') + (url.pathname === '/' ? '' : url.pathname);
+  return text.length > 50 ? text.slice(0, 49) + '…' : text;
+}
+
+function categoryLabel(key) {
+  return CATEGORY_LABELS[key] || key.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
+}
+
+function countText(n) {
+  return `${n.toLocaleString('fi-FI')} ${n === 1 ? 'tapahtuma' : 'tapahtumaa'}`;
+}
+
+function badgeParts(date) {
+  const parts = Object.fromEntries(DAY_MONTH.formatToParts(date).map(p => [p.type, p.value]));
+  return { day: Number(parts.day), month: Number(parts.month) - 1 };
+}
+
+async function getJson(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+async function loadFilters() {
+  try {
+    const [cities, categories] = await Promise.all([
+      getJson(`${API}/events/cities`),
+      getJson(`${API}/events/categories`),
+    ]);
+    const citySelect = $('city');
+    cities.forEach(c => {
+      if (c.city === UNKNOWN_CITY) return;
+      citySelect.add(new Option(`${c.city} (${c.event_count})`, c.city));
+    });
+    const catSelect = $('category');
+    categories.forEach(c => catSelect.add(new Option(`${categoryLabel(c.category)} (${c.event_count})`, c.category)));
+  } catch (err) {
+    // Search still works without the dropdown options.
+    console.error('filters_load_failed', err);
+  }
+}
+
+async function searchEvents(append = false) {
+  const seq = ++requestSeq;
+  if (!append) offset = 0;
+  const params = new URLSearchParams({ limit: LIMIT, offset });
+  const q = $('search').value.trim();
+  const city = $('city').value;
+  const category = $('category').value;
+  const free = $('free').value;
+  if (q) params.set('q', q);
+  if (city) params.set('city', city);
+  if (category) params.set('category', category);
+  if (free) params.set('free_only', free);
+
+  const container = $('events');
+  const stats = $('stats');
+  const btn = $('loadMore');
+  container.setAttribute('aria-busy', 'true');
+  if (append) btn.disabled = true;
+  else stats.textContent = 'Haetaan…';
+
+  let data;
+  try {
+    data = await getJson(`${API}/events?${params}`);
+  } catch (err) {
+    if (seq !== requestSeq) return;
+    console.error('events_load_failed', err);
+    container.setAttribute('aria-busy', 'false');
+    btn.disabled = false;
+    if (append) {
+      offset -= LIMIT;
+      stats.textContent = `${countText(totalCount)} · lisää ei saatu haettua, yritä uudelleen`;
+      return;
+    }
+    stats.textContent = '';
+    btn.hidden = true;
+    container.innerHTML = '<div class="empty">Tapahtumien haku epäonnistui.<br><button type="button">Yritä uudelleen</button></div>';
+    container.querySelector('button').addEventListener('click', () => searchEvents());
+    return;
+  }
+  // A newer search started while this one was in flight: its results win.
+  if (seq !== requestSeq) return;
+
+  container.setAttribute('aria-busy', 'false');
+  totalCount = data.count;
+  if (!append) container.innerHTML = '';
+  if (data.events.length === 0 && !append) {
+    container.innerHTML = '<div class="empty">Tapahtumia ei löytynyt</div>';
+  }
+  data.events.forEach(ev => container.appendChild(renderEvent(ev)));
+
+  stats.textContent = countText(totalCount);
+  btn.disabled = false;
+  btn.hidden = offset + LIMIT >= totalCount;
+}
+
+function renderEvent(ev) {
+  const detailId = `event-detail-${++cardSeq}`;
+  const start = new Date(ev.starts_at);
+  const { day, month } = badgeParts(start);
+  const dateStr = DATE_LONG.format(start);
+  const timeStr = ev.is_all_day ? '' : TIME.format(start);
+  const endStr = ev.ends_at && !ev.is_all_day ? TIME.format(new Date(ev.ends_at)) : '';
+
+  const city = ev.city && ev.city !== UNKNOWN_CITY ? ev.city : '';
+  const loc = [ev.location_name, city].filter(Boolean).join(', ');
+
+  const tags = (ev.categories || []).filter(c => c !== 'other').map(c => `<span class="tag">${esc(categoryLabel(c))}</span>`);
+  if (ev.is_free) tags.push('<span class="tag free">Maksuton</span>');
+  else if (ev.price_text) tags.push(`<span class="tag">${esc(ev.price_text)}</span>`);
+
+  const desc = (ev.description || '').trim();
+  const shortDesc = desc.length > 150 ? desc.slice(0, 150).trimEnd() + '…' : desc;
+  const regUrl = safeUrl(ev.registration_url);
+  const srcUrl = safeUrl(ev.source_url);
+
+  const row = (label, html, cls = '') =>
+    `<div class="detail-row"><span class="detail-label">${label}</span><span class="detail-value ${cls}">${html}</span></div>`;
+  let details = row('Aika', esc(dateStr + (timeStr ? ` klo ${timeStr}` : '') + (endStr ? `–${endStr}` : '')));
+  if (ev.location_name) details += row('Paikka', esc(ev.location_name));
+  if (ev.address) details += row('Osoite', esc(ev.address + (city ? `, ${city}` : '')));
+  if (ev.organizer) details += row('Järjestäjä', esc(ev.organizer));
+  if (desc) details += row('Kuvaus', esc(desc), 'multiline');
+  if (regUrl) details += row('Ilmoittaudu', `<a href="${esc(regUrl)}" target="_blank" rel="noopener noreferrer">${esc(shortUrl(regUrl))}</a>`);
+  if (srcUrl) details += `<a class="open-link" href="${esc(srcUrl)}" target="_blank" rel="noopener noreferrer">Avaa lähde &rarr;</a>`;
+
+  const card = document.createElement('article');
+  card.className = 'event-card';
+  card.innerHTML = `
+    <button type="button" class="event-toggle" aria-expanded="false" aria-controls="${detailId}">
+      <span class="event-header">
+        <span class="event-main">
+          <span class="event-title">${esc(ev.title)}</span>
+          <span class="event-meta">
+            <span>${esc([timeStr, dateStr].filter(Boolean).join(' '))}</span>
+            ${loc ? `<span>${esc(loc)}</span>` : ''}
+          </span>
+          ${tags.length ? `<span class="tags">${tags.join('')}</span>` : ''}
+          ${shortDesc ? `<span class="event-desc">${esc(shortDesc)}</span>` : ''}
+        </span>
+        <span class="event-date-badge" aria-hidden="true">
+          <span class="day">${day}</span>
+          <span class="month">${MONTHS_FI[month]}</span>
+        </span>
+      </span>
+    </button>
+    <div class="event-detail" id="${detailId}">${details}</div>
+  `;
+
+  const toggle = card.querySelector('.event-toggle');
+  toggle.addEventListener('click', () => {
+    const open = card.classList.toggle('expanded');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  return card;
+}
+
+// Event listeners. Wrapped in arrows so the DOM event is never passed as the `append` flag.
+$('search').addEventListener('input', () => {
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(() => searchEvents(), 300);
+});
+['city', 'category', 'free'].forEach(id => $(id).addEventListener('change', () => searchEvents()));
+$('loadMore').addEventListener('click', () => {
+  offset += LIMIT;
+  searchEvents(true);
+});
+
+// Init
+loadFilters();
+searchEvents();
+</script>
+</body>
+</html>

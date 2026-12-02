@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Main city website has prominent event calendar link. Primary event URL is https://tapahtumat.savonlinna.fi/fi-FI with h1 'Meillä on tapahtumia ympäri vuoden'. Alternative tourism events at https://tapahtumat.visitsavonlinna.fi/. Page appears to be JavaScript-rendered calendar application.
+# Original URL: http://www.savonlinna.fi
+# Event page: https://tapahtumat.savonlinna.fi/fi-FI
+# Confidence: 85%
+
+id: tapahtumat-savonlinna-fi-fi-FI
+name: Savonlinnan uimahallin kuntosali
+url: https://tapahtumat.savonlinna.fi/fi-FI
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Main city website has prominent event calendar
+    link. Primary event URL is https://tapahtumat.savonlinna.fi/fi-FI with h1 'Meillä
+    on tapahtumia ympäri vuoden'. Alternative tourism events at https://tapahtumat.visitsavonlinna.fi/.
+    Page appears to be JavaScript-rendered calendar application.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

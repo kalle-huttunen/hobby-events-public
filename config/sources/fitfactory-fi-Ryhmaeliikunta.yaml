@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# FitFactory is a gym/fitness facility. 'Ryhmäliikunta' (Group Exercise) section likely lists classes and activities. No direct calendar or feed visible in navigation, but this appears to be the most likely page for upcoming events/classes. May require JavaScript rendering to see full schedule.
+# Original URL: http://www.fitfactory.fi/
+# Event page: http://www.fitfactory.fi/Ryhmaeliikunta/
+# Confidence: 70%
+
+id: fitfactory-fi-Ryhmaeliikunta
+name: Kuntokeskus FitFactory
+url: http://www.fitfactory.fi/Ryhmaeliikunta/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. FitFactory is a gym/fitness facility. 'Ryhmäliikunta'
+    (Group Exercise) section likely lists classes and activities. No direct calendar
+    or feed visible in navigation, but this appears to be the most likely page for
+    upcoming events/classes. May require JavaScript rendering to see full schedule.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

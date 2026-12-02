@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has a 'Ryhmäliikuntakalenteri' (group exercise calendar) page which is the primary events listing. The page likely contains a calendar/schedule rendered by JavaScript. No visible iCal feed or API endpoint detected. May need headless browser to fully extract calendar data.
+# Original URL: https://www.kalajoki.ole.fit/
+# Event page: https://www.kalajoki.ole.fit/palvelut/ryhmaliikuntakalenteri
+# Confidence: 85%
+
+id: kalajoki-ole-fit-palvelut-ryhmaliikuntakalenter
+name: Fit Kalajoki
+url: https://www.kalajoki.ole.fit/palvelut/ryhmaliikuntakalenteri
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a 'Ryhmäliikuntakalenteri' (group
+    exercise calendar) page which is the primary events listing. The page likely contains
+    a calendar/schedule rendered by JavaScript. No visible iCal feed or API endpoint
+    detected. May need headless browser to fully extract calendar data.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

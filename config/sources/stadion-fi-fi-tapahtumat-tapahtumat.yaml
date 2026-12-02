@@ -1,0 +1,28 @@
+# Auto-discovered from lipas
+# The page contains multiple links to 'Tulevat tapahtumat' (Upcoming events) at /fi/tapahtumat/tapahtumat. The current page shows a section titled 'Tulevia tapahtumia' but specific events are not visible in the provided content. The events page likely requires JavaScript rendering to display event details. No iCal or API endpoints are evident from the navigation structure.
+# Original URL: https://www.stadion.fi/tilat/liikuntasali-3
+# Event page: https://www.stadion.fi/fi/tapahtumat/tapahtumat
+# Confidence: 85%
+
+id: stadion-fi-fi-tapahtumat-tapahtumat
+name: Olympiastadion / Liikuntasali 3 / Auditorio
+url: https://www.stadion.fi/fi/tapahtumat/tapahtumat
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. The page contains multiple links to 'Tulevat
+    tapahtumat' (Upcoming events) at /fi/tapahtumat/tapahtumat. The current page shows
+    a section titled 'Tulevia tapahtumia' but specific events are not visible in the
+    provided content. The events page likely requires JavaScript rendering to display
+    event details. No iCal or API endpoints are evident from the navigation structure.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

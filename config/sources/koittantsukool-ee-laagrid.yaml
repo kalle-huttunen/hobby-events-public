@@ -1,0 +1,23 @@
+# Auto-discovered from business_register (platform: wordpress)
+# Original URL: https://www.koittantsukool.ee
+# Probe: http_with_dates
+
+id: koittantsukool-ee-laagrid
+name: Mittetulundusühing KOIT TANTSUKOOL
+url: https://www.koittantsukool.ee/laagrid
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: This is a dance organization.
+location:
+  default_city: Kesklinna
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_business_register
+- estonia

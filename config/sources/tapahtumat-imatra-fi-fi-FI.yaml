@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Imatra's municipal website has a dedicated event calendar at tapahtumat.imatra.fi. Also found a hobby/sports calendar (harrastuskalenteri) at harrastukset.ekarjala.fi which appears to be region-specific for Eastern Carelia with sports/hobby activities filtered by area.
+# Original URL: http://www.imatra.fi/
+# Event page: https://tapahtumat.imatra.fi/fi-FI
+# Confidence: 95%
+
+id: tapahtumat-imatra-fi-fi-FI
+name: Vuoksenniskan urheilukentän kuntosali
+url: https://tapahtumat.imatra.fi/fi-FI
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Imatra's municipal website has a dedicated
+    event calendar at tapahtumat.imatra.fi. Also found a hobby/sports calendar (harrastuskalenteri)
+    at harrastukset.ekarjala.fi which appears to be region-specific for Eastern Carelia
+    with sports/hobby activities filtered by area.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

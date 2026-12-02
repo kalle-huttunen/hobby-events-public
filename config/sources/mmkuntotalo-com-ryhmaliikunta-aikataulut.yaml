@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Gym/fitness center site with 'Aikataulut' (schedules) link under Ryhmäliikunta (group fitness) section. Likely lists class schedules and times. No iCal or API visible in navigation. Content appears to be static HTML.
+# Original URL: http://www.mmkuntotalo.com/
+# Event page: http://www.mmkuntotalo.com/ryhmaliikunta/aikataulut
+# Confidence: 85%
+
+id: mmkuntotalo-com-ryhmaliikunta-aikataulut
+name: M&M Kuntotalo Kalevantie
+url: http://www.mmkuntotalo.com/ryhmaliikunta/aikataulut
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Gym/fitness center site with 'Aikataulut' (schedules)
+    link under Ryhmäliikunta (group fitness) section. Likely lists class schedules
+    and times. No iCal or API visible in navigation. Content appears to be static
+    HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

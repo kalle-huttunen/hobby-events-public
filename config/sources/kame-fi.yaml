@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Homepage lists several upcoming events (spring meeting 3.3.2026, marathon rowing championships 30.-31.8, race rowing championships 5.-6.7) in headings and main content. No dedicated events page or calendar visible in navigation. Events appear scattered across main page content. No iCal feed or API endpoint detected.
+# Original URL: http://www.kame.fi/
+# Confidence: 65%
+
+id: kame-fi
+name: Vesaniemen kuntosali
+url: http://www.kame.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Homepage lists several upcoming events (spring
+    meeting 3.3.2026, marathon rowing championships 30.-31.8, race rowing championships
+    5.-6.7) in headings and main content. No dedicated events page or calendar visible
+    in navigation. Events appear scattered across main page content. No iCal feed
+    or API endpoint detected.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

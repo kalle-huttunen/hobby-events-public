@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has event-related content (basketball courses/activities) but main page doesn't show a dedicated calendar. Found link to 'Lasten maksuttomat Koriskurssit' (Free children's basketball courses) which likely lists upcoming events. Opening hours mentioned (season 14.8.2020-30.4.2021) suggest scheduling info available. No iCal or API endpoints visible in HTML.
+# Original URL: http://www.superhelmi.fi/helmicenter/
+# Confidence: 65%
+
+id: superhelmi-fi-helmicenter
+name: Helmi Center / Kuntosali
+url: http://www.superhelmi.fi/helmicenter/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has event-related content (basketball
+    courses/activities) but main page doesn't show a dedicated calendar. Found link
+    to 'Lasten maksuttomat Koriskurssit' (Free children's basketball courses) which
+    likely lists upcoming events. Opening hours mentioned (season 14.8.2020-30.4.2021)
+    suggest scheduling info available. No iCal or API endpoints visible in HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

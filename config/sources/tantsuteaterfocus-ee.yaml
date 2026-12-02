@@ -1,0 +1,23 @@
+# Auto-discovered from business_register (platform: wordpress)
+# Original URL: https://www.tantsuteaterfocus.ee
+# Probe: http_with_dates
+
+id: tantsuteaterfocus-ee
+name: MTÜ Tantsuteater Focus
+url: https://www.tantsuteaterfocus.ee
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: This is a dance organization.
+location:
+  default_city: Haabersti
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_business_register
+- estonia

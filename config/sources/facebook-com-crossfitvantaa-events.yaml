@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Facebook business page for CrossFit gym. Events and classes likely posted on Facebook events section, which requires JavaScript rendering to access. No direct iCal feed visible on the page itself.
+# Original URL: https://www.facebook.com/crossfitvantaa/
+# Event page: https://www.facebook.com/crossfitvantaa/events/
+# Confidence: 75%
+
+id: facebook-com-crossfitvantaa-events
+name: CrossFit Vantaa
+url: https://www.facebook.com/crossfitvantaa/events/
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Facebook business page for CrossFit gym. Events
+    and classes likely posted on Facebook events section, which requires JavaScript
+    rendering to access. No direct iCal feed visible on the page itself.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

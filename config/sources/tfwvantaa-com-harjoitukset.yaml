@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site mentions 'Warrior Start -kurssi' starting 14.3.2026 and references courses/classes. HARJOITUKSET (exercises/classes) page likely lists activities/classes. No dedicated calendar or iCal feed visible. Content appears to be server-rendered.
+# Original URL: http://www.tfwvantaa.com/
+# Event page: https://www.tfwvantaa.com/harjoitukset
+# Confidence: 65%
+
+id: tfwvantaa-com-harjoitukset
+name: Training for Warriors Vantaa
+url: https://www.tfwvantaa.com/harjoitukset
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Site mentions 'Warrior Start -kurssi'
+    starting 14.3.2026 and references courses/classes. HARJOITUKSET (exercises/classes)
+    page likely lists activities/classes. No dedicated calendar or iCal feed visible.
+    Content appears to be server-rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

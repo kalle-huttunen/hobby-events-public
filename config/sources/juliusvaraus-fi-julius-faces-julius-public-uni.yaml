@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Page lists school sports halls in Lieto. Links to Julius reservation system (juliusvaraus.fi) which appears to be a booking/calendar system for gymnasium facilities. The linked system likely contains event/reservation information but requires further inspection to determine if it exposes iCal or API endpoints.
+# Original URL: https://lieto.fi/palvelut-ja-asiointi/liikunta/koulujen-liikuntasalit/
+# Event page: https://juliusvaraus.fi/julius/faces/julius/public/unitsAndTargets.jspx?companyId=119
+# Confidence: 70%
+
+id: juliusvaraus-fi-julius-faces-julius-public-uni
+name: Tarvasjoen koulun liikuntasali
+url: https://juliusvaraus.fi/julius/faces/julius/public/unitsAndTargets.jspx?companyId=119
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Page lists school sports halls in Lieto. Links
+    to Julius reservation system (juliusvaraus.fi) which appears to be a booking/calendar
+    system for gymnasium facilities. The linked system likely contains event/reservation
+    information but requires further inspection to determine if it exposes iCal or
+    API endpoints.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Found 'AIKATAULU' (Schedule) navigation link which likely contains class/activity schedule. No iCal feed or API endpoint visible. Standard HTTP fetch should work.
+# Original URL: https://www.crossfitarmo.com/
+# Event page: https://www.crossfitarmo.com/aikataulu
+# Confidence: 85%
+
+id: crossfitarmo-com-aikataulu
+name: CrossFit Armo
+url: https://www.crossfitarmo.com/aikataulu
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Found 'AIKATAULU' (Schedule) navigation
+    link which likely contains class/activity schedule. No iCal feed or API endpoint
+    visible. Standard HTTP fetch should work.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Studio Mp appears to be a fitness/sports studio with a schedule and pricing page (AIKATAULU & HINNASTO) that likely lists classes and activities. Navigation indicates this is the events/schedule page. No iCal or API endpoints visible on the homepage.
+# Original URL: https://www.studiomp.fi/
+# Event page: https://www.studiomp.fi/aikataulu-hinnasto
+# Confidence: 85%
+
+id: studiomp-fi-aikataulu-hinnasto
+name: Studio MP:n liikuntatila
+url: https://www.studiomp.fi/aikataulu-hinnasto
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Studio Mp appears to be a fitness/sports studio
+    with a schedule and pricing page (AIKATAULU & HINNASTO) that likely lists classes
+    and activities. Navigation indicates this is the events/schedule page. No iCal
+    or API endpoints visible on the homepage.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

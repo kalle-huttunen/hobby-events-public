@@ -1,0 +1,28 @@
+# Pohjois-Karjala regional event portal (Eventz platform)
+# Aggregates events from ALL municipalities in the region:
+# Joensuu, Ilomantsi, Lieksa, Kitee, Kontiolahti, Liperi,
+# Outokumpu, Nurmes, Juuka, Tohmajärvi, Rääkkylä, Polvijärvi, Heinävesi
+
+id: tapahtumat-pohjois-karjala
+name: "Pohjois-Karjala tapahtumat"
+url: "https://tapahtumat.pohjois-karjala.fi/fi-FI"
+
+fetch:
+  method: playwright
+  wait_selector: ".page-list, .event-list, [class*='event'], main"
+
+extract:
+  method: llm
+  hint: "Regional event portal covering all of Pohjois-Karjala. Extract events with city/municipality specified."
+  css_selector: "article, .event-item, main, [class*='event']"
+
+location:
+  default_city: "Joensuu"
+  geocode: true
+
+schedule: "0 8 * * 1"
+enabled: true
+tags:
+  - culture
+  - regional_portal
+  - pohjois-karjala

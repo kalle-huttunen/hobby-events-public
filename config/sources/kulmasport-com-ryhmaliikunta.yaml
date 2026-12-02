@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has published a new group exercise calendar (ryhmäliikuntakalenteri). The /ryhmaliikunta/ page is the most likely location for the events listing. No direct iCal or API endpoints visible in navigation, but JavaScript rendering may be needed to see calendar details.
+# Original URL: https://www.kulmasport.com
+# Event page: https://www.kulmasport.com/ryhmaliikunta/
+# Confidence: 85%
+
+id: kulmasport-com-ryhmaliikunta
+name: Kulmasportin kuntosali
+url: https://www.kulmasport.com/ryhmaliikunta/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has published a new group exercise calendar
+    (ryhmäliikuntakalenteri). The /ryhmaliikunta/ page is the most likely location
+    for the events listing. No direct iCal or API endpoints visible in navigation,
+    but JavaScript rendering may be needed to see calendar details.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

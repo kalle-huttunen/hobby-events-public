@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Tempputemmellys is a gymnastics/parkour facility with clear event navigation. The 'Aikataulu' (Schedule) page appears to be the main events listing. Multiple event-related sections exist including camps/courses (Leirit/kurssit), parties (Synttärit), and other events. No iCal or API endpoints visible. Content appears to be server-rendered.
+# Original URL: https://www.tempputemmellys.fi/
+# Event page: https://www.tempputemmellys.fi/aikataulu/
+# Confidence: 85%
+
+id: tempputemmellys-fi-aikataulu
+name: Tempputemmellys
+url: https://www.tempputemmellys.fi/aikataulu/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Tempputemmellys is a gymnastics/parkour facility
+    with clear event navigation. The 'Aikataulu' (Schedule) page appears to be the
+    main events listing. Multiple event-related sections exist including camps/courses
+    (Leirit/kurssit), parties (Synttärit), and other events. No iCal or API endpoints
+    visible. Content appears to be server-rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

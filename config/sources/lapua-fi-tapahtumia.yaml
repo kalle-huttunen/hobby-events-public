@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Lapua city website has a dedicated events page at /tapahtumia/ with upcoming events listed. Found references to courses, concerts, and activities. No iCal feed or API endpoint visible in the navigation. Content appears to be server-rendered HTML. Events are categorized (courses, concerts, meetings) with dates and times visible.
+# Original URL: https://www.lapua.fi
+# Event page: https://lapua.fi/tapahtumia/
+# Confidence: 85%
+
+id: lapua-fi-tapahtumia
+name: Uimahallin kuntosali
+url: https://lapua.fi/tapahtumia/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Lapua city website has a dedicated events page
+    at /tapahtumia/ with upcoming events listed. Found references to courses, concerts,
+    and activities. No iCal feed or API endpoint visible in the navigation. Content
+    appears to be server-rendered HTML. Events are categorized (courses, concerts,
+    meetings) with dates and times visible.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

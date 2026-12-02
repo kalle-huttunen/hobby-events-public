@@ -1,0 +1,23 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: https://www.kiipula.fi/guest-house/liiku-kiipulassa/
+# Event page: https://kiipula.fi/tapahtumat/?ical=1
+# Confidence: 95%
+
+id: kiipula-fi-tapahtumat
+name: Kiipulan kuntosali
+url: https://kiipula.fi/tapahtumat/?ical=1
+fetch:
+  method: ical
+  max_pages: 3
+extract:
+  method: ical
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

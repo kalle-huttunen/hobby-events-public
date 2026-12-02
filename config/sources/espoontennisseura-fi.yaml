@@ -1,0 +1,25 @@
+# Auto-discovered from federation
+# Tennis club website with clear navigation to courses and summer camps page. Multiple event-related links point to /kurssit which lists summer camps, courses, and mini-tennis programs. No iCal or API endpoints visible.
+# Original URL: https://espoontennisseura.fi
+# Confidence: 95%
+
+id: espoontennisseura-fi
+name: Espoon Tennisseura ry
+url: https://espoontennisseura.fi
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Tennis club website with clear navigation to
+    courses and summer camps page. Multiple event-related links point to /kurssit
+    which lists summer camps, courses, and mini-tennis programs. No iCal or API endpoints
+    visible.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

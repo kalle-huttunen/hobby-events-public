@@ -1,0 +1,26 @@
+# Auto-discovered from federation
+# Finnish Tennis Federation website using tournamentsoft software. Main navigation likely includes tournaments/events section. Site structure suggests events/tournaments are accessible but specific URL requires navigation exploration. No obvious iCal or API endpoints visible on homepage.
+# Original URL: http://www.tennisassa.fi/Home
+# Event page: http://www.tennisassa.fi/Tournaments
+# Confidence: 85%
+
+id: tennisassa-fi-Tournaments
+name: TennisÄssä
+url: http://www.tennisassa.fi/Tournaments
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Finnish Tennis Federation website using tournamentsoft
+    software. Main navigation likely includes tournaments/events section. Site structure
+    suggests events/tournaments are accessible but specific URL requires navigation
+    exploration. No obvious iCal or API endpoints visible on homepage.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

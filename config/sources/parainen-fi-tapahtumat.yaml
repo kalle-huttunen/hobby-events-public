@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Found 'Tapahtumakalenteri' (Event Calendar) link pointing to /tapahtumat. This is a Finnish municipal website with a dedicated events page. No iCal or API endpoints visible in the page content.
+# Original URL: http://www.parainen.fi/
+# Event page: http://www.parainen.fi/tapahtumat
+# Confidence: 85%
+
+id: parainen-fi-tapahtumat
+name: Korppoon kuntosali
+url: http://www.parainen.fi/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found 'Tapahtumakalenteri' (Event Calendar)
+    link pointing to /tapahtumat. This is a Finnish municipal website with a dedicated
+    events page. No iCal or API endpoints visible in the page content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

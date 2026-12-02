@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Current page is about gym facilities. Found link to 'Tulevat liikuntatapahtumat' (Upcoming sports events) which is the dedicated events page for sports/fitness activities in Hausjärvi. No iCal or API endpoints detected.
+# Original URL: https://www.hausjarvi.fi/hyvinvointi-ja-terveys/liikunta/kuntosalit/
+# Event page: https://www.hausjarvi.fi/hyvinvointi-ja-terveys/liikunta/tulevat-liikunnan-ja-hyvinvoinnin-tapahtumat-hausjarvella/
+# Confidence: 85%
+
+id: hausjarvi-fi-hyvinvointi-ja-terveys-liikunt
+name: Hikiän kuntosali
+url: https://www.hausjarvi.fi/hyvinvointi-ja-terveys/liikunta/tulevat-liikunnan-ja-hyvinvoinnin-tapahtumat-hausjarvella/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Current page is about gym facilities. Found
+    link to 'Tulevat liikuntatapahtumat' (Upcoming sports events) which is the dedicated
+    events page for sports/fitness activities in Hausjärvi. No iCal or API endpoints
+    detected.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,21 @@
+# joutsa — municipal event calendar (iCal feed)
+
+id: kunta-joutsa
+name: Joutsa tapahtumat
+url: webcal://www.joutsa.fi/?post_type=tribe_events&ical=1&eventDisplay=list
+fetch:
+  method: ical
+extract:
+  method: ical
+location:
+  default_city: Joutsa
+  geocode: true
+schedule: 0 8 * * 1
+# 2026-11-30, live check through the request gate: the site no longer runs
+# The Events Calendar (the feed URL answers the front page); events are
+# announced through https://keskisuomievents.fi/, and no iCal feed was
+# found.
+enabled: false
+tags:
+- culture
+- municipality

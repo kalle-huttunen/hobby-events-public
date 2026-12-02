@@ -1,0 +1,35 @@
+# Gladiator Factory — MMA/BJJ/Wrestling gym in Kuopio.
+# Blog-style page mixes news with event announcements.
+# LLM extraction filters out non-event posts.
+
+id: gladiator-factory-events
+name: "Gladiator Factory"
+url: "https://gladiatorfactory.com/ajankohtaista/"
+
+fetch:
+  method: http
+  pagination: page_param
+  max_pages: 3
+
+extract:
+  method: llm
+  hint: >
+    Extract ONLY events: camps (leirejä), seminars (seminaareja), competitions
+    (kilpailuja), and grading tests (vyökokeet). Ignore general news posts,
+    training schedule changes, and promotional blog content.
+    The gym is located in Kuopio.
+  css_selector: "main article, .post-content, .entry-content"
+
+location:
+  default_city: "Kuopio"
+  default_lat: 62.8924
+  default_lng: 27.6782
+  geocode: true
+
+schedule: "0 8 * * 1"  # Weekly on Mondays — low-frequency source
+enabled: true
+tags:
+  - martial_arts
+  - bjj
+  - mma
+  - wrestling

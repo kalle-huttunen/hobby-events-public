@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has 'Varauskalenteri' (booking calendar) and 'ALKAVAT KURSSIT' (starting courses) sections visible in headings, suggesting event/course listings. Found dance courses link. Content likely rendered by JavaScript (booking calendar component). No direct iCal or API endpoints visible, but the main page appears to contain event information.
+# Original URL: https://www.taffii.fi/
+# Confidence: 75%
+
+id: taffii-fi
+name: Hyvinvointikeskus Taffii
+url: https://www.taffii.fi/
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Site has 'Varauskalenteri' (booking calendar)
+    and 'ALKAVAT KURSSIT' (starting courses) sections visible in headings, suggesting
+    event/course listings. Found dance courses link. Content likely rendered by JavaScript
+    (booking calendar component). No direct iCal or API endpoints visible, but the
+    main page appears to contain event information.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

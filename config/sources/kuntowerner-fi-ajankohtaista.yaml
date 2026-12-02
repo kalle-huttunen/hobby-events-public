@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Kunto-Werner is a gym/fitness center in Porvoo with 'Ajankohtaista' (Current/News) section that likely lists upcoming classes and activities. Also has 'Ryhmäliikunta' (Group Exercise) section. No direct iCal or API found. Site appears to be traditionally rendered HTML.
+# Original URL: http://www.kuntowerner.fi/
+# Event page: https://www.kuntowerner.fi/ajankohtaista/
+# Confidence: 70%
+
+id: kuntowerner-fi-ajankohtaista
+name: Kunto-Werner
+url: https://www.kuntowerner.fi/ajankohtaista/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Kunto-Werner is a gym/fitness center in Porvoo
+    with 'Ajankohtaista' (Current/News) section that likely lists upcoming classes
+    and activities. Also has 'Ryhmäliikunta' (Group Exercise) section. No direct iCal
+    or API found. Site appears to be traditionally rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

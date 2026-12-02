@@ -1,0 +1,20 @@
+services:
+  db:
+    image: garapadev/postgres-postgis-pgvector:16
+    # PostGIS + pgvector for spatial queries and embedding-based dedup
+    environment:
+      POSTGRES_DB: hobby_events
+      POSTGRES_USER: events
+      POSTGRES_PASSWORD: events_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U events -d hobby_events"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:

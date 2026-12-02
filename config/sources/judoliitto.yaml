@@ -1,0 +1,28 @@
+# Finnish Judo Association — national calendar as iCal feed.
+# Covers competitions, camps, gradings, and coaching courses nationwide.
+
+id: judoliitto-calendar
+name: "Suomen Judoliitto"
+url: "https://www.judoliitto.fi/tapahtumat/?ical=1"
+
+fetch:
+  method: ical
+
+extract:
+  method: ical
+  hint: ""
+
+location:
+  default_city: ""  # Events are nationwide; location is in iCal LOCATION field
+  geocode: true
+
+schedule: "0 6 * * *"  # Daily at 6am
+# 2026-11-30, live check through the request gate: the old host's
+# certificate is for another name; the federation now runs
+# https://judo.fi/tapahtumakalenteri/ (a JetEngine calendar) with no iCal
+# feed.
+enabled: false
+tags:
+  - martial_arts
+  - judo
+  - federation

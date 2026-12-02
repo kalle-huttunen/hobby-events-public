@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Municipal website with 'Matkailu ja tapahtumat' (Travel and Events) section. External event listing found at tapahtumat.savonlinna.fi which appears to be the regional events calendar. Main site appears to be a CMS-based municipal portal without dedicated sports/hobby events section visible.
+# Original URL: http://www.sulkava.fi/
+# Event page: https://sulkava.fi/matkailu-ja-tapahtumat/
+# Confidence: 70%
+
+id: sulkava-fi-matkailu-ja-tapahtumat
+name: Koulukeskuksen liikuntasali
+url: https://sulkava.fi/matkailu-ja-tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipal website with 'Matkailu ja tapahtumat'
+    (Travel and Events) section. External event listing found at tapahtumat.savonlinna.fi
+    which appears to be the regional events calendar. Main site appears to be a CMS-based
+    municipal portal without dedicated sports/hobby events section visible.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

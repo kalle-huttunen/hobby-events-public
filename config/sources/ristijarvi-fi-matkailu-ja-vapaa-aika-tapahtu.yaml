@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Municipality website with events page found under 'Matkailu ja vapaa-aika' section. Direct link to events page available. Also links to external event portal (tapahtumienkainuu.fi). No iCal or API endpoints visible on the homepage.
+# Original URL: http://www.ristijarvi.fi/
+# Event page: https://www.ristijarvi.fi/matkailu-ja-vapaa-aika/tapahtumat.html
+# Confidence: 85%
+
+id: ristijarvi-fi-matkailu-ja-vapaa-aika-tapahtu
+name: Monitoimikeskus Virtaalan kuntosali
+url: https://www.ristijarvi.fi/matkailu-ja-vapaa-aika/tapahtumat.html
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipality website with events page found
+    under 'Matkailu ja vapaa-aika' section. Direct link to events page available.
+    Also links to external event portal (tapahtumienkainuu.fi). No iCal or API endpoints
+    visible on the homepage.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

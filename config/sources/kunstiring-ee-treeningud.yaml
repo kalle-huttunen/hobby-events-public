@@ -1,0 +1,23 @@
+# Auto-discovered from business_register (platform: wordpress)
+# Original URL: https://www.kunstiring.ee
+# Probe: http_with_dates
+
+id: kunstiring-ee-treeningud
+name: Kunstiring MTÜ
+url: https://www.kunstiring.ee/treeningud
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: This is a art organization.
+location:
+  default_city: Haabersti
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- art
+- seed_business_register
+- estonia

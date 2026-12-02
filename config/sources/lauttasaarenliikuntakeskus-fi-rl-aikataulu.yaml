@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Ryhmäliikunta-aikataulu (group exercise schedule) is the primary events page. Site appears to be a fitness center with group classes. No visible iCal or API endpoints. JavaScript rendering likely needed for dynamic schedule content.
+# Original URL: https://www.lauttasaarenliikuntakeskus.fi
+# Event page: https://www.lauttasaarenliikuntakeskus.fi/rl-aikataulu
+# Confidence: 85%
+
+id: lauttasaarenliikuntakeskus-fi-rl-aikataulu
+name: Lauttasaaren liikuntakeskus / Kuntosali
+url: https://www.lauttasaarenliikuntakeskus.fi/rl-aikataulu
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Ryhmäliikunta-aikataulu (group exercise schedule)
+    is the primary events page. Site appears to be a fitness center with group classes.
+    No visible iCal or API endpoints. JavaScript rendering likely needed for dynamic
+    schedule content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

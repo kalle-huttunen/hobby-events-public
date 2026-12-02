@@ -1,0 +1,30 @@
+# Auto-discovered from lipas
+# Site has a 'Tapahtumakalenteri' (event calendar) section visible in navigation. The main page shows a heading for 'Tapahtumakalenteri' and a link 'Katso kaikki Tapahtumat' pointing to the events page. However, this is a municipal government website, not primarily a sports/hobby site. The calendar likely lists community events rather than sports activities. No iCal feed or API endpoint is visible on the homepage. JavaScript rendering may be required to display calendar content.
+# Original URL: https://www.utajarvi.fi
+# Event page: https://www.utajarvi.fi/fi/tapahtumakalenteri/
+# Confidence: 75%
+
+id: utajarvi-fi-fi-tapahtumakalenteri
+name: Nuoriso- ja liikuntatalon kuntosali
+url: https://www.utajarvi.fi/fi/tapahtumakalenteri/
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a 'Tapahtumakalenteri' (event calendar)
+    section visible in navigation. The main page shows a heading for 'Tapahtumakalenteri'
+    and a link 'Katso kaikki Tapahtumat' pointing to the events page. However, this
+    is a municipal government website, not primarily a sports/hobby site. The calendar
+    likely lists community events rather than sports activities. No iCal feed or API
+    endpoint is visible on the homepage. JavaScript rendering may be required to display
+    calendar content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

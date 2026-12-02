@@ -1,0 +1,26 @@
+# Auto-discovered from federation
+# Navigation menu clearly shows 'Tapahtumat' (Events) link pointing to /fi/public/events. Site is a Finnish athletics/sports campaign (Kunniakierros) that organizes events. Page contains event-related content and explicit navigation to events page.
+# Original URL: https://kunniakierros.fi/fi/public
+# Event page: https://kunniakierros.fi/fi/public/events
+# Confidence: 95%
+
+id: kunniakierros-fi-fi-public-events
+name: Kunniakierros
+url: https://kunniakierros.fi/fi/public/events
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Navigation menu clearly shows 'Tapahtumat'
+    (Events) link pointing to /fi/public/events. Site is a Finnish athletics/sports
+    campaign (Kunniakierros) that organizes events. Page contains event-related content
+    and explicit navigation to events page.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation
