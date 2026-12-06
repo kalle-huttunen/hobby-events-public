@@ -11,17 +11,17 @@ import structlog
 
 from events import config
 
-from .business_seed import WebSearchSeed
-from .classifier import FATAL_API_ERRORS, ApiUnavailable, EventPageClassifier
 from .models import (
+    URLCandidate,
     CandidateStatus,
     DiscoveryStats,
     OnboardingResult,
     SeedSource,
-    URLCandidate,
 )
-from .onboarder import SourceOnboarder
 from .seeds import get_seeds_for_country
+from .business_seed import WebSearchSeed
+from .classifier import FATAL_API_ERRORS, ApiUnavailable, EventPageClassifier
+from .onboarder import SourceOnboarder
 
 logger = structlog.get_logger()
 
@@ -43,10 +43,9 @@ class DiscoveryOrchestrator:
     ):
         self.config_dir = Path(config_dir)
         self.country_id = country_id
-        # Country-specific state file next to config_dir parent when using sources dir
+        # Country-specific state file
         if state_file is None:
-            state_dir = self.config_dir.parent if self.config_dir.name == "sources" else Path("config")
-            self.state_file = state_dir / f"discovery_state_{country_id}.json"
+            self.state_file = Path(f"config/discovery_state_{country_id}.json")
         else:
             self.state_file = Path(state_file)
         # Resolved now: SourceOnboarder treats a missing extractor_model as "no LLM validation".
@@ -98,19 +97,13 @@ class DiscoveryOrchestrator:
     ) -> int:
         """Collect seed URLs from all configured sources. Returns count of new candidates."""
         import os
-
         from events.country import load_country
 
         new_count = 0
         country = load_country(self.country_id)
 
-        # Run registered seeds for this country, honoring --no-lipas / --no-federations
+        # Run all registered seeds for this country
         for seed in get_seeds_for_country(self.country_id):
-            seed_name = type(seed).__name__.lower()
-            if not use_lipas and "lipas" in seed_name:
-                continue
-            if not use_federations and "federation" in seed_name:
-                continue
             try:
                 # Seeds have varying signatures — pass what they accept
                 if hasattr(seed, 'collect'):
@@ -159,11 +152,9 @@ class DiscoveryOrchestrator:
 
         # Web search seed (country-aware)
         if use_search:
-            key_env = country.discovery.search_api_key_env or "BRAVE_API_KEY"
-            search_api_url = country.discovery.search_api_url or "https://api.search.brave.com/res/v1/web/search"
-            api_key = os.environ.get(key_env, "")
+            api_key = os.environ.get("BRAVE_API_KEY", "")
             if not api_key:
-                logger.warning("search_skip_no_api_key", hint=f"Set {key_env} env var for web search seeds")
+                logger.warning("search_skip_no_api_key", hint="Set BRAVE_API_KEY env var for web search seeds")
             else:
                 search = WebSearchSeed()
                 # Use country config municipalities as default cities
@@ -189,7 +180,7 @@ class DiscoveryOrchestrator:
                 )
                 candidates = await search.search_with_api(
                     queries=queries,
-                    search_api_url=search_api_url,
+                    search_api_url="https://api.search.brave.com/res/v1/web/search",
                     api_key=api_key,
                 )
                 for c in candidates:
@@ -335,8 +326,7 @@ class DiscoveryOrchestrator:
         def _priority(c: URLCandidate) -> tuple:
             try:
                 cls = json.loads(c.seed_detail)
-                ical_url = cls.get("ical_url") or ""
-                is_ical = bool(cls.get("has_ical", False)) and bool(ical_url)
+                is_ical = cls.get("has_ical", False) and "ical" in cls.get("ical_url", "")
                 confidence = cls.get("confidence", 0)
                 return (0 if is_ical else 1, -confidence)
             except Exception:

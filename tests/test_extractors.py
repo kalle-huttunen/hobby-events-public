@@ -9,10 +9,11 @@ from datetime import date, timedelta
 import pytest
 from structlog.testing import capture_logs
 
-from events.extractors.ical import MAX_OCCURRENCES, RECURRENCE_WINDOW_DAYS, IcalExtractor
-from events.extractors.json_map import JsonMapExtractor
+from events.models import SourceConfig, RawEvent
 from events.fetchers.base import FetchResult
-from events.models import RawEvent, SourceConfig
+from events.extractors.json_map import JsonMapExtractor
+from events.extractors.ical import MAX_OCCURRENCES, RECURRENCE_WINDOW_DAYS, IcalExtractor
+
 
 # ---------------------------------------------------------------------------
 # Fixtures

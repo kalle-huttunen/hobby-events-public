@@ -3,17 +3,14 @@
 from __future__ import annotations
 
 import asyncio
-import random
 import time
+import random
 from pathlib import Path
 
-import structlog
 import yaml
+import structlog
 from rich.console import Console
 from rich.table import Table
-
-from events.adapter import AdapterRegistry
-from events.models import ExtractMethod
 
 # Capture smart extractor log events
 cascade_results = []
@@ -41,8 +38,11 @@ structlog.configure(
         capture_processor,
         structlog.dev.ConsoleRenderer(),
     ],
-    wrapper_class=structlog.make_filtering_bound_logger(20),  # INFO+ so capture_processor receives stage events
+    wrapper_class=structlog.make_filtering_bound_logger(30),  # WARNING+
 )
+
+from events.models import SourceConfig, ExtractMethod
+from events.adapter import AdapterRegistry
 
 console = Console()
 
@@ -70,30 +70,27 @@ async def main():
 
     # Load registry but override extract method to smart for our sample
     registry = AdapterRegistry(config_dir=str(config_dir))
-    try:
-        registry.load_configs()
+    registry.load_configs()
 
-        # Override method to smart for the sample sources
-        for sid in sample:
-            if sid in registry.sources:
-                registry.sources[sid].extract.method = ExtractMethod.SMART
+    # Override method to smart for the sample sources
+    for sid in sample:
+        if sid in registry.sources:
+            registry.sources[sid].extract.method = ExtractMethod.SMART
 
-        start = time.monotonic()
-        results = []
-        for i, sid in enumerate(sample):
-            if sid not in registry.sources:
-                continue
-            console.print(f"  [{i+1}/{len(sample)}] {sid}...", end=" ")
-            t = time.monotonic()
-            result = await registry.run_source(sid)
-            elapsed = time.monotonic() - t
-            status = "OK" if not result.errors else "ERR"
-            console.print(f"{status} {result.raw_count} events ({elapsed:.1f}s)")
-            results.append(result)
+    start = time.monotonic()
+    results = []
+    for i, sid in enumerate(sample):
+        if sid not in registry.sources:
+            continue
+        console.print(f"  [{i+1}/{len(sample)}] {sid}...", end=" ")
+        t = time.monotonic()
+        result = await registry.run_source(sid)
+        elapsed = time.monotonic() - t
+        status = "OK" if not result.errors else "ERR"
+        console.print(f"{status} {result.raw_count} events ({elapsed:.1f}s)")
+        results.append(result)
 
-        total_elapsed = time.monotonic() - start
-    finally:
-        await registry.close()
+    total_elapsed = time.monotonic() - start
 
     # Analyze cascade results
     method_counts = {}
@@ -142,8 +139,7 @@ async def main():
     table.add_row("Self-healed", str(healed), "", "", "extra retry")
 
     no_events = total_sources - sources_with_events
-    no_events_pct = f"{no_events/total_sources*100:.0f}%" if total_sources > 0 else "0%"
-    table.add_row("No events found", str(no_events), no_events_pct, "0", "")
+    table.add_row("No events found", str(no_events), f"{no_events/total_sources*100:.0f}%", "0", "")
 
     console.print(table)
 
@@ -152,17 +148,15 @@ async def main():
     free_events = method_events.get("jsonld", 0) + method_events.get("css_template", 0) + method_events.get("auto_css", 0)
     llm_sources = method_counts.get("llm", 0)
     llm_events = method_events.get("llm", 0)
-    with_events_pct = (sources_with_events / total_sources * 100) if total_sources else 0.0
-    per_source = (total_elapsed / total_sources) if total_sources else 0.0
 
-    console.print("\n[bold]Summary:[/bold]")
+    console.print(f"\n[bold]Summary:[/bold]")
     console.print(f"  Total sources: {total_sources}")
     console.print(f"  Total events: {total_events}")
-    console.print(f"  Sources with events: {sources_with_events} ({with_events_pct:.0f}%)")
+    console.print(f"  Sources with events: {sources_with_events} ({sources_with_events/total_sources*100:.0f}%)")
     console.print(f"  Free extraction won: {free_sources} sources, {free_events} events")
     console.print(f"  LLM needed: {llm_sources} sources, {llm_events} events")
     console.print(f"  Self-healed: {healed} sources")
-    console.print(f"  Wall time: {total_elapsed:.0f}s ({per_source:.1f}s/source)")
+    console.print(f"  Wall time: {total_elapsed:.0f}s ({total_elapsed/total_sources:.1f}s/source)")
 
 
 if __name__ == "__main__":

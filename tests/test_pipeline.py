@@ -1,12 +1,12 @@
 """Tests for the event pipeline — normalization, dedup, and extraction."""
 
-from datetime import datetime, timedelta
-
 import pytest
+from datetime import date, datetime, timedelta
 
-from events.models import EventCategory, NormalizedEvent, RawEvent, SourceConfig
+from events.models import RawEvent, NormalizedEvent, SourceConfig, EventCategory
+from events.pipeline.normalize import normalize_event, _parse_datetime, _parse_price
 from events.pipeline.dedup import Deduplicator
-from events.pipeline.normalize import _parse_datetime, _parse_price, normalize_event
+
 
 # ---------------------------------------------------------------------------
 # Fixtures
@@ -627,10 +627,10 @@ class TestTimeRanges:
 
     @pytest.mark.parametrize(("date_str", "expected"), [
         ("ensi kesänä", None),                                               # unreadable, as before
-        ("1.6. – 30.08", datetime(datetime.now().year, 6, 1)),               # a date range, as before
+        ("1.6. – 30.08", datetime(2026, 6, 1)),                              # a date range, as before
     ])
     def test_what_is_not_a_time_is_read_as_before(self, date_str, expected):
-        assert _parse_datetime(date_str, None) == expected
+        assert _parse_datetime(date_str, None, today=date(2026, 5, 10)) == expected
 
 
 def test_embedding_is_the_same_in_every_process():
@@ -680,3 +680,250 @@ class TestDayFirstDottedDates:
     def test_a_dotted_date_that_cannot_be_a_date_fails_as_before(self):
         assert _parse_datetime("31.2.2026", None) is None
 
+
+
+class TestNumericDatesInTheCountrysOrder:
+    """A date with slashes is read in the order of the source's country
+    (`date_order` in its country config), as a dotted date is. dateutil read
+    1/6/2026 as 6 January; Finnish and Estonian sources write d/m/yyyy."""
+
+    @pytest.mark.parametrize(("date_str", "time_str", "expected"), [
+        ("1/6/2026", None, datetime(2026, 6, 1)),
+        ("15/6/2026", None, datetime(2026, 6, 15)),
+        ("01/06/2026", "18:00", datetime(2026, 6, 1, 18, 0)),
+        ("1/6/2026 18:30", None, datetime(2026, 6, 1, 18, 30)),
+        ("1/6/2026 klo 18.30", None, datetime(2026, 6, 1, 18, 30)),
+        ("1/6/2026 10:00-12:00", None, datetime(2026, 6, 1, 10, 0)),
+        ("15.6.2026 10", None, datetime(2026, 6, 15, 10, 0)),
+        ("15/6/2026 10", None, datetime(2026, 6, 15, 10, 0)),
+        ("1.6.2026 9", None, datetime(2026, 6, 1, 9, 0)),
+        ("2026-06-01", None, datetime(2026, 6, 1)),          # ISO is untouched
+        ("2026-01-06", None, datetime(2026, 1, 6)),
+        ("2026/06/01", None, datetime(2026, 6, 1)),          # year first: no order to choose
+    ])
+    def test_read_in_the_finnish_order(self, date_str, time_str, expected):
+        assert _parse_datetime(date_str, time_str) == expected
+
+    def test_slash_date_without_a_year_is_this_year(self):
+        assert _parse_datetime("3/4", None, today=date(2026, 5, 10)) == datetime(2026, 4, 3)
+
+    def test_a_slash_date_that_cannot_be_a_date_fails(self):
+        assert _parse_datetime("31/2/2026", None) is None
+
+    @pytest.mark.parametrize(("date_str", "expected"), [
+        ("1/6/2026", datetime(2026, 1, 6)),
+        ("1.6.2026", datetime(2026, 1, 6)),
+        ("2026-06-01", datetime(2026, 6, 1)),
+    ])
+    def test_the_order_is_the_one_given(self, date_str, expected):
+        assert _parse_datetime(date_str, None, date_order="mdy") == expected
+
+    @pytest.mark.parametrize(("start_date", "local"), [
+        ("15.6.2026 10", datetime(2026, 6, 15, 10, 0)),
+        ("15/6/2026 10", datetime(2026, 6, 15, 10, 0)),
+        ("1/6/2026 18:30", datetime(2026, 6, 1, 18, 30)),
+    ])
+    def test_an_hour_after_the_date_makes_the_event_timed(self, start_date, local):
+        event = normalize_event(RawEvent(title="Alkeiskurssi", start_date=start_date), _finnish_source())
+        assert (event.starts_at, event.is_all_day) == (local, False)
+        assert event.dedup_key == _event("Alkeiskurssi", local).dedup_key
+
+    @pytest.mark.parametrize("start_date", ["1/6/2026", "1.6.2026", "2026-06-01"])
+    def test_a_date_alone_stays_all_day(self, start_date):
+        event = normalize_event(RawEvent(title="Kesäleiri", start_date=start_date), _finnish_source())
+        assert (event.starts_at, event.is_all_day) == (datetime(2026, 6, 1), True)
+
+    @pytest.mark.parametrize("country_id", ["finland", "estonia"])
+    def test_shipped_countries_write_the_day_first(self, country_id):
+        from events.country import load_country
+
+        assert load_country(country_id).date_order == "dmy"
+
+    def test_the_order_comes_from_the_country_config(self, tmp_path, monkeypatch):
+        from events import country
+        from events.pipeline import normalize
+
+        (tmp_path / "monthfirst.yaml").write_text(
+            "id: monthfirst\nname: Month first\ntimezone: UTC\ndate_order: mdy\n"
+        )
+        monkeypatch.setattr(country, "COUNTRY_DIR", tmp_path)
+        monkeypatch.setattr(country, "_cache", {})
+        monkeypatch.setattr(normalize, "_locale_cache", {})
+        config = _finnish_source().model_copy(
+            update={"location": _finnish_source().location.model_copy(update={"country": "monthfirst"})},
+        )
+        slashed = normalize_event(RawEvent(title="Kesäleiri", start_date="1/6/2026"), config)
+        dotted = normalize_event(RawEvent(title="Kesäleiri", start_date="1.6.2026"), config)
+        assert (slashed.starts_at, dotted.starts_at) == (datetime(2026, 1, 6), datetime(2026, 1, 6))
+
+
+class TestIsoDateWithAnHourAlone:
+    """An ISO date followed by an hour alone ("2026-06-15 10", "2026-06-15T10")
+    was read as 10:00 by dateutil while the event stayed all-day."""
+
+    @pytest.mark.parametrize("start_date", ["2026-06-15 10", "2026-06-15T10", "2026-06-15 klo 10"])
+    def test_an_hour_after_an_iso_date_makes_the_event_timed(self, start_date):
+        event = normalize_event(RawEvent(title="Alkeiskurssi", start_date=start_date), _finnish_source())
+        assert (event.starts_at, event.is_all_day) == (datetime(2026, 6, 15, 10, 0), False)
+        assert event.dedup_key == _event("Alkeiskurssi", datetime(2026, 6, 15, 10, 0)).dedup_key
+
+    @pytest.mark.parametrize(("start_date", "local", "all_day"), [
+        ("2026-06-15", datetime(2026, 6, 15), True),                         # a date alone stays all-day
+        ("2026-06-15T10:00", datetime(2026, 6, 15, 10, 0), False),
+        ("2026-06-15T10:00:00", datetime(2026, 6, 15, 10, 0), False),
+        ("2026-06-15 18:00", datetime(2026, 6, 15, 18, 0), False),
+        ("2026-06-15 18:00-20:00", datetime(2026, 6, 15, 18, 0), False),
+        ("2026-06-15T18:00:00+03:00", datetime(2026, 6, 15, 18, 0), False),  # zoned forms as before
+        ("2026-06-15 18:00:00Z", datetime(2026, 6, 15, 21, 0), False),
+        ("2026-06-15 18:00+03:00", datetime(2026, 6, 15, 18, 0), False),
+        ("2026-06-15T18:00-20:00", datetime(2026, 6, 16, 17, 0), False),
+    ])
+    def test_other_iso_forms_are_read_as_before(self, start_date, local, all_day):
+        event = normalize_event(RawEvent(title="Alkeiskurssi", start_date=start_date), _finnish_source())
+        assert (event.starts_at, event.is_all_day) == (local, all_day)
+
+
+def _estonian_source() -> SourceConfig:
+    source = _finnish_source()
+    return source.model_copy(update={"location": source.location.model_copy(update={"country": "estonia"})})
+
+
+class TestMonthNames:
+    """A date with a month name of the source's country (`months` in its country
+    config) is day, month name, year. Until 2026-12-06 the month names were
+    never read, so "15. kesäkuuta 2026" gave no start and the event was dropped."""
+
+    @pytest.mark.parametrize(("start_date", "local"), [
+        ("15. kesäkuuta 2026", datetime(2026, 6, 15)),       # partitive, as dates are written
+        ("15. kesäkuu 2026", datetime(2026, 6, 15)),         # nominative
+        ("15. kesä 2026", datetime(2026, 6, 15)),            # the short form the config lists
+        ("1. tammikuuta 2027", datetime(2027, 1, 1)),
+        ("31. joulukuuta 2026", datetime(2026, 12, 31)),
+        ("15. Kesäkuuta 2026", datetime(2026, 6, 15)),
+        ("15 kesäkuuta 2026", datetime(2026, 6, 15)),
+        ("15. elokuuta", datetime(2026, 8, 15)),             # without a year: upcoming this year
+    ])
+    def test_finnish_month_names_give_an_all_day_date(self, start_date, local):
+        event = normalize_event(
+            RawEvent(title="Kesäleiri", start_date=start_date), _finnish_source(), today=date(2026, 5, 10),
+        )
+        assert (event.starts_at, event.is_all_day) == (local, True)
+
+    @pytest.mark.parametrize(("start_date", "local"), [
+        ("15. juuni 2026", datetime(2026, 6, 15)),
+        ("1. jaanuar 2027", datetime(2027, 1, 1)),
+        ("3. märts 2026", datetime(2026, 3, 3)),
+        ("3. mai 2026", datetime(2026, 5, 3)),
+        ("24. detsember 2026", datetime(2026, 12, 24)),
+        ("15. sept 2026", datetime(2026, 9, 15)),            # abbreviations the config lists
+        ("15. okt. 2026", datetime(2026, 10, 15)),
+        ("1. mai", datetime(2026, 5, 1)),
+    ])
+    def test_estonian_month_names_give_an_all_day_date(self, start_date, local):
+        event = normalize_event(
+            RawEvent(title="Laager", start_date=start_date), _estonian_source(), today=date(2026, 5, 10),
+        )
+        assert (event.starts_at, event.is_all_day) == (local, True)
+
+    @pytest.mark.parametrize(("start_date", "source", "local"), [
+        ("15. kesäkuuta 2026 klo 18", _finnish_source(), datetime(2026, 6, 15, 18, 0)),
+        ("15. kesäkuuta 2026 18:00", _finnish_source(), datetime(2026, 6, 15, 18, 0)),
+        ("15. kesäkuuta 2026 klo 18.00-20.00", _finnish_source(), datetime(2026, 6, 15, 18, 0)),
+        ("15. kesäkuuta klo 18.00", _finnish_source(), datetime(2026, 6, 15, 18, 0)),
+        ("15. kesäkuuta 2026 10", _finnish_source(), datetime(2026, 6, 15, 10, 0)),
+        ("15. juuni 2026 kell 18.00", _estonian_source(), datetime(2026, 6, 15, 18, 0)),
+        ("15. juuni 2026 18:00", _estonian_source(), datetime(2026, 6, 15, 18, 0)),
+    ])
+    def test_a_time_after_a_month_name_date_makes_the_event_timed(self, start_date, source, local):
+        event = normalize_event(
+            RawEvent(title="Konsertti", start_date=start_date), source, today=date(2026, 5, 10),
+        )
+        assert (event.starts_at, event.is_all_day) == (local, False)
+        assert event.dedup_key == _event("Konsertti", local).dedup_key
+
+    def test_a_separate_time_applies_to_a_month_name_date(self):
+        event = normalize_event(
+            RawEvent(title="Konsertti", start_date="15. kesäkuuta 2026", start_time="klo 18.30"),
+            _finnish_source(),
+        )
+        assert (event.starts_at, event.is_all_day) == (datetime(2026, 6, 15, 18, 30), False)
+
+    @pytest.mark.parametrize(("start_date", "source"), [
+        ("15. juuni 2026", _finnish_source()),               # an Estonian month in a Finnish source
+        ("15. kesäkuuta 2026", _estonian_source()),
+        ("31. helmikuuta 2026", _finnish_source()),          # no such day
+        ("15. jotain 2026", _finnish_source()),               # no month
+    ])
+    def test_a_month_name_the_country_does_not_have_gives_no_start(self, start_date, source):
+        assert normalize_event(RawEvent(title="Konsertti", start_date=start_date), source) is None
+
+    @pytest.mark.parametrize(("start_date", "source", "local", "all_day"), [
+        ("1.6.2026", _finnish_source(), datetime(2026, 6, 1), True),        # numeric forms as before
+        ("1/6/2026", _finnish_source(), datetime(2026, 6, 1), True),
+        ("15.6.2026 10", _finnish_source(), datetime(2026, 6, 15, 10, 0), False),
+        ("15.06.2026 kell 10.00", _estonian_source(), datetime(2026, 6, 15, 10, 0), False),
+        ("2026-06-15", _estonian_source(), datetime(2026, 6, 15), True),
+        ("15 June 2026", _finnish_source(), datetime(2026, 6, 15), True),   # English, still dateutil's
+    ])
+    def test_other_forms_are_read_as_before(self, start_date, source, local, all_day):
+        event = normalize_event(RawEvent(title="Konsertti", start_date=start_date), source)
+        assert (event.starts_at, event.is_all_day) == (local, all_day)
+
+
+class TestYearlessDateRolloverAndLocaleIsolation:
+    """Year-less dates roll forward to next year when more than `yearless_past_days`
+    in the past, and countries without locale fields inherit no Finnish defaults."""
+
+    @pytest.mark.parametrize(("start_date", "expected"), [
+        ("3.1.", datetime(2027, 1, 3)),
+        ("3/1", datetime(2027, 1, 3)),
+        ("3. tammikuuta", datetime(2027, 1, 3)),
+        ("1.10.", datetime(2027, 10, 1)),       # 66 days in the past (> 60)
+        ("15.10.", datetime(2026, 10, 15)),     # 52 days in the past (<= 60)
+        ("20.12.", datetime(2026, 12, 20)),     # upcoming this year
+    ])
+    def test_yearless_dates_in_december_roll_to_next_year(self, start_date, expected):
+        event = normalize_event(
+            RawEvent(title="Talvileiri", start_date=start_date),
+            _finnish_source(),
+            today=date(2026, 12, 6),
+        )
+        assert event.starts_at == expected
+
+    def test_leap_day_without_year_before_leap_year_rolls_to_leap_year(self):
+        event = normalize_event(
+            RawEvent(title="Karkauspäivä", start_date="29.2."),
+            _finnish_source(),
+            today=date(2027, 12, 15),
+        )
+        assert event.starts_at == datetime(2028, 2, 29)
+
+    def test_country_without_locale_inherits_no_finnish_months_keywords_or_cities(self, tmp_path, monkeypatch):
+        from events import country
+        from events.pipeline import normalize
+
+        (tmp_path / "minimal.yaml").write_text(
+            "id: minimal\nname: Minimal\ntimezone: UTC\nyearless_past_days: 10\n"
+        )
+        monkeypatch.setattr(country, "COUNTRY_DIR", tmp_path)
+        monkeypatch.setattr(country, "_cache", {})
+        monkeypatch.setattr(normalize, "_locale_cache", {})
+        src = _finnish_source().model_copy(
+            update={
+                "tags": [],
+                "location": _finnish_source().location.model_copy(
+                    update={"country": "minimal", "default_city": "hki"}
+                ),
+            },
+        )
+        # Finnish month name is rejected when country config omits `months`
+        assert normalize_event(RawEvent(title="Test", start_date="15. kesäkuuta 2026"), src) is None
+        # Finnish keyword and city variant are not inherited
+        ev = normalize_event(
+            RawEvent(title="Kamppailulaji taaperoille", start_date="1.12.", city="hki"),
+            src,
+            today=date(2026, 12, 15),
+        )
+        assert ev.starts_at == datetime(2027, 12, 1)  # 14 days ago > custom 10-day window
+        assert ev.categories == [EventCategory.OTHER]
+        assert ev.city == "Hki"

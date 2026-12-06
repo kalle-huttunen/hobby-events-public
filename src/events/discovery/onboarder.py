@@ -6,17 +6,16 @@ import time
 from pathlib import Path
 from urllib.parse import urlparse
 
-import structlog
 import yaml
+import structlog
 
 from events.adapter import AdapterRegistry
-from events.models import ExtractMethod, FetchMethod, SourceConfig
-
+from events.models import SourceConfig, ExtractMethod, FetchMethod
 from .models import (
-    CandidateStatus,
-    ClassificationResult,
-    OnboardingResult,
     URLCandidate,
+    ClassificationResult,
+    CandidateStatus,
+    OnboardingResult,
 )
 from .prober import SiteProber
 
@@ -93,13 +92,13 @@ class SourceOnboarder:
 
                 # Validate: free methods first, LLM only as fallback
                 if probe.best_method == "ical":
-                    events_found, _errors = await self._try_ical(config_data)
-                elif probe.best_method == "wp_api" or config_data["fetch"]["method"] == "api" or probe.jsonld_count > 0:
-                    events_found, _errors = await self._try_free_pipeline(config_data)
+                    events_found, _ = await self._try_ical(config_data)
+                elif probe.jsonld_count > 0:
+                    events_found = probe.jsonld_count
                 elif date_count >= 2:
                     events_found = date_count
                 elif self.extractor_model:
-                    events_found, _errors = await self._try_llm(config_data)
+                    events_found, _ = await self._try_llm(config_data)
                 else:
                     events_found = 0
 
@@ -160,18 +159,15 @@ class SourceOnboarder:
 
     def _build_config(self, candidate: URLCandidate, probe, page_url: str) -> dict:
         """Build a source config dict from probe results."""
-        import re
-
         parsed = urlparse(page_url)
-        host = (parsed.hostname or parsed.netloc).lower().removeprefix("www.")
-        source_id = re.sub(r"[^a-z0-9-]+", "-", host).strip("-") or "source"
+        source_id = parsed.netloc.replace(".", "-").replace("www-", "")
 
-        path_hint = re.sub(r"[^a-z0-9-]+", "-", parsed.path.lower().strip("/")).strip("-")[:30]
+        path_hint = parsed.path.strip("/").replace("/", "-")[:30]
         if path_hint and path_hint not in source_id:
             source_id = f"{source_id}-{path_hint}"
         source_id = source_id.strip("-")[:60]
 
-        api_block = None
+        # Determine fetch/extract method from probe (cheapest first)
         if probe.ical_url:
             fetch_method = "ical"
             extract_method = "ical"
@@ -184,33 +180,6 @@ class SourceOnboarder:
             fetch_method = "api"
             extract_method = "json_map"
             url = probe.wp_api_endpoint
-            wp_parsed = urlparse(probe.wp_api_endpoint)
-            is_tribe_v1 = "/tribe/events/v1/" in wp_parsed.path
-            api_block = {
-                "base_url": f"{wp_parsed.scheme}://{wp_parsed.netloc}",
-                "endpoint": wp_parsed.path or "/",
-                "params": {"per_page": "50"},
-                "response_path": "events" if is_tribe_v1 else ".",
-                "field_map": (
-                    {
-                        "title": "title",
-                        "description": "description",
-                        "start_date": "start_date",
-                        "end_date": "end_date",
-                        "location_name": "venue.venue",
-                        "address": "venue.address",
-                        "city": "venue.city",
-                        "source_url": "url",
-                    }
-                    if is_tribe_v1
-                    else {
-                        "title": "title.rendered",
-                        "description": "excerpt.rendered|content.rendered",
-                        "start_date": "date",
-                        "source_url": "link",
-                    }
-                ),
-            }
         else:
             fetch_method = "http"
             extract_method = "smart"
@@ -242,9 +211,6 @@ class SourceOnboarder:
             "tags": tags,
         }
 
-        if api_block:
-            config["api"] = api_block
-
         if probe.css_selector and extract_method in ("smart", "llm"):
             config["extract"]["css_selector"] = probe.css_selector
 
@@ -257,29 +223,8 @@ class SourceOnboarder:
         tags.append(f"seed_{candidate.seed_source.value}")
         return tags
 
-    async def _try_free_pipeline(self, config_data: dict) -> tuple[int, list[str]]:
-        """Validate a free extraction source (jsonld or WP REST API) through the real pipeline."""
-        registry = None
-        try:
-            config_data["enabled"] = True
-            config_data["location"]["geocode"] = False
-            source = SourceConfig(**config_data)
-            registry = AdapterRegistry(config_dir=str(self.config_dir))
-            registry.add_source(source)
-            result = await registry.run_source(source.id)
-            events_found = result.new_count + result.duplicate_count
-            if events_found > 0:
-                config_data["location"]["geocode"] = True
-            return events_found, result.errors
-        except Exception as e:
-            return 0, [str(e)]
-        finally:
-            if registry is not None:
-                await registry.close()
-
     async def _try_ical(self, config_data: dict) -> tuple[int, list[str]]:
         """Validate an iCal source (free)."""
-        registry = None
         try:
             config_data["enabled"] = True
             config_data["location"]["geocode"] = False
@@ -295,34 +240,22 @@ class SourceOnboarder:
             return events_found, result.errors
         except Exception as e:
             return 0, [str(e)]
-        finally:
-            if registry is not None:
-                await registry.close()
 
     async def _try_llm(self, config_data: dict) -> tuple[int, list[str]]:
         """Validate with LLM (last resort, costs money)."""
-        registry = None
         try:
             config_data["enabled"] = True
             config_data["location"]["geocode"] = False
             source = SourceConfig(**config_data)
             registry = AdapterRegistry(config_dir=str(self.config_dir))
-            from events.extractors.llm import LlmExtractor
-            from events.extractors.smart import SmartExtractor
             from events.fetchers.http import HttpFetcher
+            from events.extractors.llm import LlmExtractor
             registry._fetchers[FetchMethod.HTTP] = HttpFetcher(timeout=self.prober.timeout)
-            old_llm = registry._extractors.get(ExtractMethod.LLM)
-            if old_llm is not None and hasattr(old_llm, "close"):
-                await old_llm.close()
-            llm = LlmExtractor(
+            registry._extractors[ExtractMethod.LLM] = LlmExtractor(
                 model=self.extractor_model,
                 max_tokens=2000,  # room for Haiku 5.5's thinking before the answer
                 max_html_chars=8_000,
             )
-            registry._extractors[ExtractMethod.LLM] = llm
-            smart = registry._extractors.get(ExtractMethod.SMART)
-            if isinstance(smart, SmartExtractor):
-                smart._extractors[ExtractMethod.LLM] = llm
             registry.add_source(source)
             result = await registry.run_source(source.id)
             events_found = result.new_count + result.duplicate_count
@@ -331,9 +264,6 @@ class SourceOnboarder:
             return events_found, result.errors
         except Exception as e:
             return 0, [str(e)]
-        finally:
-            if registry is not None:
-                await registry.close()
 
     def _render_yaml(self, config: dict, candidate: URLCandidate, probe) -> str:
         """Render config as YAML with header comments."""

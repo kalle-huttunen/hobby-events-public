@@ -6,19 +6,20 @@ import asyncio
 import time
 from pathlib import Path
 
-import structlog
 import yaml
+import structlog
 from rich.console import Console
 from rich.table import Table
 
-from events.extractors.css_template import CssTemplateExtractor
-from events.extractors.jsonld import JsonLdExtractor
-from events.extractors.quality import QualityGate
-from events.extractors.smart import SmartExtractor
-from events.fetchers.http import HttpFetcher
-from events.models import ExtractMethod, SourceConfig
-
 structlog.configure(processors=[structlog.dev.ConsoleRenderer()], wrapper_class=structlog.make_filtering_bound_logger(40))
+
+from events.models import SourceConfig, ExtractMethod
+from events.fetchers.http import HttpFetcher
+from events.extractors.jsonld import JsonLdExtractor
+from events.extractors.css_template import CssTemplateExtractor
+from events.extractors.smart import SmartExtractor
+from events.extractors.quality import QualityGate
+from events.fetchers.base import FetchResult
 
 console = Console()
 
@@ -144,6 +145,7 @@ async def main():
         if r["status"] == "ok":
             method_counts[m] = method_counts.get(m, 0) + 1
             real_events[m] = real_events.get(m, 0) + r.get("dated", 0)
+            style = "[green]" if r.get("dated", 0) > 0 else "[yellow]"
             table.add_row(
                 r["name"][:25], m,
                 str(r["events"]), str(r.get("dated", 0)),
@@ -159,9 +161,6 @@ async def main():
 
     # Summary
     total = len(results)
-    if total == 0:
-        console.print("\n[yellow]No sites tested.[/yellow]")
-        return
     jsonld = method_counts.get("jsonld", 0)
     auto_css = method_counts.get("auto_css", 0)
     free_total = jsonld + auto_css
@@ -173,7 +172,7 @@ async def main():
     console.print(f"\n[bold]Free extraction rate: {free_total}/{total} ({free_total/total*100:.0f}%)[/bold]")
 
     if jsonld > 0:
-        console.print("\n[bold green]JSON-LD is the high-quality win — structured data, proper dates.[/bold green]")
+        console.print(f"\n[bold green]JSON-LD is the high-quality win — structured data, proper dates.[/bold green]")
 
 
 if __name__ == "__main__":

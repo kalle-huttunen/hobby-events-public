@@ -60,7 +60,7 @@ Live whenever a database is configured (the registry creates an `Embedder`). The
 **Catches:** the same event under two titles at the same minute ("Kesäleiri Kuopio 2026" and "Lasten kesäleiri" with the same description), and a timed and an all-day listing of one day.
 **Never merges:** an occurrence on another day, or another session of the same day, however similar its text.
 
-Rows stored before 2026-12-02 have vectors from a per-process hash and match no new vector reliably; the registry embeds only events it inserts, so Stage 3 misses those rows (Stage 1 still sees their keys). A database without pgvector disables Stage 3 (`find_similar_events` returns nothing).
+Rows stored before 2026-12-01 (`ba9e7cc`) have vectors from a per-process hash and match no new vector reliably. The registry embeds only events it inserts, so Stage 3 misses those rows (Stage 1 still sees their keys) until `events recompute-embeddings` has given every stored row the vector the current `Embedder` computes from its stored title and description (`embedding_text`, the same text the pipeline embeds). Run it once after that change and again after any change to `Embedder`; when and how is in `docs/DEPLOYMENT.md`, "Recomputing stored embeddings". A database without pgvector disables Stage 3 (`find_similar_events` returns nothing).
 
 ---
 

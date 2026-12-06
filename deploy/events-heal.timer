@@ -1,8 +1,8 @@
 [Unit]
-Description=Run self-healing daily (03:30)
+Description=Run self-healing weekly (Sunday 04:00)
 
 [Timer]
-OnCalendar=*-*-* 03:30:00
+OnCalendar=Sun *-*-* 04:00:00
 RandomizedDelaySec=600
 Persistent=true
 

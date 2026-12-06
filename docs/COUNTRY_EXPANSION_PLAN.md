@@ -32,12 +32,6 @@ currency: EUR
 
 # Locale-specific patterns for discovery
 discovery:
-  # Date patterns to match on pages (for regex validation)
-  date_patterns:
-    - '\d{1,2}\.\d{1,2}\.(?:202[5-9])?'      # 15.06.2026
-    - '202[5-9]-\d{2}-\d{2}'                    # 2026-06-15
-    - '\d{1,2}\.\s*(?:jaanuar|veebruar|märts|aprill|mai|juuni|juuli|august|september|oktoober|november|detsember)'
-
   # Event page URL patterns (Estonian equivalents of /tapahtumat/)
   event_paths:
     - /sundmused

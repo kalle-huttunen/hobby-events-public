@@ -8,15 +8,15 @@ from urllib.parse import urljoin
 import structlog
 from bs4 import BeautifulSoup, Tag
 
-from events.fetchers.base import FetchResult
 from events.models import RawEvent, SourceConfig, TemplateConfig
+from events.fetchers.base import FetchResult
 
 logger = structlog.get_logger()
 
-# Default date pattern (Finnish/Estonian dd.mm.[yyyy] and ISO yyyy-mm-dd)
+# Default date pattern (Finnish dd.mm.yyyy and ISO yyyy-mm-dd)
 DEFAULT_DATE_RE = re.compile(
-    r"(?<!\d)(\d{1,2}\.\d{1,2}\.(?:20\d{2})?)(?!\d)"
-    r"|\b(20\d{2}-\d{2}-\d{2})\b"
+    r'\b(\d{1,2}\.\d{1,2}\.(?:202[4-9]|20[3-9]\d))\b'
+    r'|\b(202[4-9]-\d{2}-\d{2})\b'
 )
 
 # Attributes to check for specific field types
@@ -50,43 +50,18 @@ class CssTemplateExtractor:
 
         soup = BeautifulSoup(fetch_result.content, "lxml")
 
-        # Scope to all matches of css_selector (keeps paginated pages 2..N)
-        roots: list[BeautifulSoup | Tag] = [soup]
+        # Scope to css_selector if provided
         if config.extract.css_selector:
-            try:
-                scoped = soup.select(config.extract.css_selector)
-                if scoped:
-                    roots = scoped
-            except Exception as e:
-                logger.warning("css_template_selector_error", source=config.id, selector=config.extract.css_selector, error=str(e))
-                return []
+            scoped = soup.select_one(config.extract.css_selector)
+            if scoped:
+                soup = scoped
 
-        containers: list[Tag] = []
-        seen_containers: set[int] = set()
-        try:
-            root_ids = {id(r) for r in roots}
-            top_roots = [
-                r for r in roots
-                if not any(id(p) in root_ids for p in getattr(r, "parents", ()))
-            ]
-            for root in top_roots:
-                for c in root.select(template.container):
-                    if id(c) not in seen_containers:
-                        seen_containers.add(id(c))
-                        containers.append(c)
-        except Exception as e:
-            logger.warning("css_template_container_error", source=config.id, selector=template.container, error=str(e))
-            return []
-
+        containers = soup.select(template.container)
         if not containers:
             logger.debug("css_template_no_containers", source=config.id, selector=template.container)
             return []
 
-        try:
-            date_re = re.compile(template.date_regex) if template.date_regex else DEFAULT_DATE_RE
-        except re.error as e:
-            logger.warning("css_template_regex_error", source=config.id, regex=template.date_regex, error=str(e))
-            return []
+        date_re = re.compile(template.date_regex) if template.date_regex else DEFAULT_DATE_RE
 
         events = []
         for container in containers:
@@ -122,12 +97,16 @@ class CssTemplateExtractor:
         title = (fields.get("title") or "").strip()
         start_date = (fields.get("start_date") or "").strip()
 
-        # Skip containers without a real title (avoids blank calendar cells becoming "Untitled")
-        if not title or len(title) < 3:
+        # Skip containers with no title and no date — probably not events
+        if not title and not start_date:
+            return None
+
+        # Skip if title is too short to be real
+        if title and len(title) < 3:
             return None
 
         return RawEvent(
-            title=title,
+            title=title or "Untitled",
             description=fields.get("description"),
             start_date=start_date or None,
             end_date=fields.get("end_date"),
@@ -161,28 +140,22 @@ class CssTemplateExtractor:
             if not sel:
                 continue
 
-            try:
-                el = container.select_one(sel)
-            except Exception:
-                continue
+            el = container.select_one(sel)
             if not el:
                 continue
 
-            # URL/attribute fields must never fall back to visible link/button text
+            # Check for attribute extraction
             if field_name in ATTR_FIELDS:
                 attr = ATTR_FIELDS[field_name]
                 val = el.get(attr, "")
-                if not val and field_name == "image_url":
-                    img = el if el.name == "img" else el.find("img")
-                    val = img.get("src", "") if img else ""
-                elif not val and attr == "href":
-                    anchor = el if el.name == "a" else el.find("a", href=True)
-                    val = anchor.get("href", "") if anchor else ""
                 if val:
-                    resolved = urljoin(base_url, str(val).strip())
-                    if resolved.startswith(("http://", "https://")):
-                        return resolved
-                continue
+                    return urljoin(base_url, val) if attr == "href" else str(val)
+
+            # image_url can also come from img inside any selector
+            if field_name == "image_url":
+                img = el if el.name == "img" else el.find("img")
+                if img and img.get("src"):
+                    return str(img["src"])
 
             # time[datetime] attribute
             if el.name == "time" and el.get("datetime"):

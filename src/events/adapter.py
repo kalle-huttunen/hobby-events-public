@@ -6,37 +6,37 @@ import asyncio
 import hashlib
 import time
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
-import structlog
 import yaml
+import structlog
 
 from events.config import concurrency as configured_concurrency
-from events.db import EventDatabase
-from events.extractors.css_template import CssTemplateExtractor
 from events.extractors.html_clean import clean_html
+from events.models import (
+    SourceConfig,
+    FetchMethod,
+    ExtractMethod,
+    PipelineResult,
+    NormalizedEvent,
+    RawEvent,
+)
+from events.fetchers.http import HttpFetcher
+from events.fetchers.playwright import PlaywrightFetcher
+from events.fetchers.api import ApiFetcher
+from events.fetchers.ical import IcalFetcher
+from events.extractors.llm import LlmExtractor
 from events.extractors.ical import IcalExtractor
 from events.extractors.json_map import JsonMapExtractor
 from events.extractors.jsonld import JsonLdExtractor
-from events.extractors.llm import LlmExtractor
-from events.extractors.quality import QualityGate
+from events.extractors.css_template import CssTemplateExtractor
 from events.extractors.smart import SmartExtractor
-from events.fetchers.api import ApiFetcher
-from events.fetchers.http import HttpFetcher
-from events.fetchers.ical import IcalFetcher
-from events.fetchers.playwright import PlaywrightFetcher
-from events.models import (
-    ExtractMethod,
-    FetchMethod,
-    NormalizedEvent,
-    PipelineResult,
-    RawEvent,
-    SourceConfig,
-)
-from events.pipeline.dedup import Deduplicator, Embedder
-from events.pipeline.geocode import Geocoder
+from events.extractors.quality import QualityGate
 from events.pipeline.normalize import normalize_event
+from events.pipeline.dedup import Deduplicator, Embedder, embedding_text
+from events.pipeline.geocode import Geocoder
+from events.db import EventDatabase
 
 logger = structlog.get_logger()
 
@@ -50,7 +50,7 @@ class _Outcome:
     result: PipelineResult
     raw_events: list[RawEvent] | None = None  # None: the run ended early
     unchanged: bool = False
-    pending_hash: str | None = None  # changed page hash to persist after store succeeds
+    hash_written: bool = False  # a changed page hash was stored in this run
 
 
 class AdapterRegistry:
@@ -133,29 +133,8 @@ class AdapterRegistry:
         if self._db:
             keys = await self._db.get_dedup_keys()
             self._dedup.load_existing_keys(keys, await self._db.get_timed_dedup_keys())
-            if hasattr(self._db, "get_upcoming_events"):
-                from events.country import country_timezone
-
-                source_tzs: dict = {}
-                for sid, cfg in self.sources.items():
-                    try:
-                        source_tzs[sid] = country_timezone(cfg.location.country)
-                    except Exception:
-                        pass
-                try:
-                    upcoming = await self._db.get_upcoming_events(source_timezones=source_tzs)
-                except TypeError:
-                    upcoming = await self._db.get_upcoming_events()
-                self._dedup.load_existing_events(upcoming)
             logger.info("dedup_keys_preloaded", count=len(keys))
         self._caches_loaded = True
-
-    async def close(self) -> None:
-        """Close shared async resources (geocoder and LLM client)."""
-        await self._geocoder.close()
-        llm = self._extractors.get(ExtractMethod.LLM)
-        if llm is not None and hasattr(llm, "close"):
-            await llm.close()
 
     def _early_result(self, source_id: str) -> PipelineResult | None:
         """The answer for an unknown or disabled id; None for a source that runs."""
@@ -168,8 +147,7 @@ class AdapterRegistry:
             return None
         return PipelineResult(
             source_id=source_id,
-            fetched_at=datetime.now(UTC),
-            error_count=1,
+            fetched_at=datetime.now(timezone.utc),
             errors=[error],
         )
 
@@ -195,28 +173,10 @@ class AdapterRegistry:
         except Exception as clear_error:
             logger.error("page_hash_clear_error", source=config.id, error=str(clear_error))
 
-    @staticmethod
-    def _hash_page(html: str, config: SourceConfig) -> str:
-        """Compute change-detection hash of cleaned page content (including JSON-LD for SMART)."""
-        cleaned = clean_html(html, css_selector=config.extract.css_selector)
-        if config.extract.method == ExtractMethod.SMART and "application/ld+json" in html.lower():
-            import re
-
-            from bs4 import BeautifulSoup
-
-            soup = BeautifulSoup(html, "lxml")
-            ld_blocks = [
-                s.get_text(strip=True)
-                for s in soup.find_all("script", attrs={"type": re.compile(r"application/ld\+json", re.I)})
-            ]
-            if ld_blocks:
-                cleaned = cleaned + "\n" + "\n".join(ld_blocks)
-        return hashlib.md5(cleaned.encode(), usedforsecurity=False).hexdigest()
-
     async def _fetch_and_extract(self, config: SourceConfig) -> _Outcome:
         """Fetch, page-hash check and extraction. Never raises."""
         start_time = time.monotonic()
-        result = PipelineResult(source_id=config.id, fetched_at=datetime.now(UTC))
+        result = PipelineResult(source_id=config.id, fetched_at=datetime.now(timezone.utc))
         outcome = _Outcome(result=result)
 
         try:
@@ -229,10 +189,14 @@ class AdapterRegistry:
                 result.error_count = 1
             else:
                 # Step 1b: Change detection — skip expensive extraction if page hasn't changed.
-                # Persist changed hash only after extraction and storage succeed so failures
-                # never corrupt last_changed.
+                # Hash the cleaned + date-scoped content (not raw HTML) so that
+                # nav/footer/ad changes don't trigger unnecessary re-extraction.
                 if self._db and config.extract.method in _HASHED_METHODS:
-                    content_hash = self._hash_page(fetch_result.content, config)
+                    cleaned_for_hash = clean_html(
+                        fetch_result.content,
+                        css_selector=config.extract.css_selector,
+                    )
+                    content_hash = hashlib.md5(cleaned_for_hash.encode()).hexdigest()
                     stored_hash = await self._db.get_page_hash(config.id)
 
                     if stored_hash == content_hash:
@@ -240,7 +204,8 @@ class AdapterRegistry:
                         await self._db.update_page_hash(config.id, content_hash, changed=False)
                         outcome.unchanged = True
                     else:
-                        outcome.pending_hash = content_hash
+                        await self._db.update_page_hash(config.id, content_hash, changed=True)
+                        outcome.hash_written = True
 
                 if not outcome.unchanged:
                     # Step 2: Extract
@@ -251,15 +216,15 @@ class AdapterRegistry:
         except Exception as e:
             logger.error("pipeline_error", source=config.id, error=str(e))
             result.errors.append(str(e))
-            result.error_count += 1
             outcome.raw_events = None
-            outcome.pending_hash = None
+            if outcome.hash_written:
+                await self._forget_page_hash(config)
 
         result.duration_seconds = time.monotonic() - start_time
         return outcome
 
     async def _process(self, config: SourceConfig, outcome: _Outcome) -> PipelineResult:
-        """Normalize, dedup, geocode, store and embed; then record the run."""
+        """Normalize, geocode, dedup, store and embed; then record the run."""
         start_time = time.monotonic()
         result = outcome.result
 
@@ -273,10 +238,14 @@ class AdapterRegistry:
                     if event:
                         normalized.append(event)
                     else:
-                        result.skipped_count += 1
+                        result.error_count += 1
                 result.normalized_count = len(normalized)
 
-                # Step 4: Deduplicate (before geocoding so duplicates never hit Nominatim)
+                # Step 4: Geocode
+                for i, event in enumerate(normalized):
+                    normalized[i] = await self._geocoder.geocode_event(event, config)
+
+                # Step 5: Deduplicate
                 for event in normalized:
                     dedup_result = await self._dedup.check(event)
                     if dedup_result.is_duplicate:
@@ -291,9 +260,7 @@ class AdapterRegistry:
                         new_events.append(event)
                         self._dedup.register(event)
 
-                # Step 5: Geocode only non-duplicate events
-                for i, event in enumerate(new_events):
-                    new_events[i] = await self._geocoder.geocode_event(event, config)
+                result.new_count = len(new_events)
 
                 # Step 6: Store
                 if self._db and new_events:
@@ -307,32 +274,12 @@ class AdapterRegistry:
 
                     # Step 6b: Generate and store embeddings for new events
                     if self._embedder:
-                        pairs: list[tuple[str, list[float]]] = []
                         for event in new_events:
                             try:
-                                text = f"{event.title} {event.description or ''}"
-                                emb = await self._embedder.embed(text)
-                                if emb and any(emb):
-                                    pairs.append((event.dedup_key, emb))
+                                emb = await self._embedder.embed(embedding_text(event.title, event.description))
+                                await self._db.update_embedding(event.dedup_key, emb)
                             except Exception as e:
-                                logger.debug("embedding_compute_error", title=event.title, error=str(e))
-                        if pairs:
-                            if hasattr(self._db, "update_embeddings_batch"):
-                                await self._db.update_embeddings_batch(pairs)
-                            else:
-                                for key, emb in pairs:
-                                    try:
-                                        await self._db.update_embedding(key, emb)
-                                    except Exception as e:
-                                        logger.debug("embedding_store_error", dedup_key=key, error=str(e))
-
-                result.new_count = len(new_events)
-
-                if self._db and outcome.pending_hash is not None:
-                    try:
-                        await self._db.update_page_hash(config.id, outcome.pending_hash, changed=True)
-                    except Exception as hash_err:
-                        logger.error("page_hash_update_error", source=config.id, error=str(hash_err))
+                                logger.debug("embedding_store_error", title=event.title, error=str(e))
 
                 logger.info(
                     "pipeline_complete",
@@ -341,19 +288,19 @@ class AdapterRegistry:
                     normalized=result.normalized_count,
                     new=result.new_count,
                     dups=result.duplicate_count,
-                    skipped=result.skipped_count,
                 )
 
             except Exception as e:
                 logger.error("pipeline_error", source=config.id, error=str(e))
                 result.errors.append(str(e))
-                result.error_count += 1
-                result.new_count = 0
                 # Nothing of this source was stored (upsert_batch is one
                 # transaction), so a later source of the run must be able to
                 # store these events.
                 for event in new_events:
                     self._dedup.unregister(event)
+                if outcome.hash_written:
+                    # Extracted but not stored: the next run must not skip the page.
+                    await self._forget_page_hash(config)
 
         result.duration_seconds += time.monotonic() - start_time
 

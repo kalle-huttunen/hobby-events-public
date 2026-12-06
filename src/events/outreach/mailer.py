@@ -50,15 +50,11 @@ async def send_draft_to_user(draft: dict, user_email: str, smtp_config: dict):
     """
     import aiosmtplib
 
-    if not smtp_config.get("user"):
-        raise ValueError("OUTREACH_SMTP_USER is not configured")
-
-    source_id = re.sub(r"[\r\n]+", "", str(draft["source_id"]))
-    contact = re.sub(r"[\r\n]+", " ", str(draft.get("contact_email") or "[no contact found]"))
-    raw_subject = re.sub(r"[\r\n]+", " ", str(draft.get("subject") or "Event data request")).strip()
+    source_id = draft["source_id"]
+    contact = draft.get("contact_email") or "[no contact found]"
 
     msg = EmailMessage()
-    msg["Subject"] = f"[Outreach:{source_id}] {raw_subject}"
+    msg["Subject"] = f"[Outreach:{source_id}] {draft.get('subject', 'Event data request')}"
     msg["From"] = smtp_config["user"]
     msg["To"] = user_email
     msg["X-Outreach-Source"] = source_id
@@ -96,29 +92,12 @@ async def poll_inbox(imap_config: dict) -> list[RawReply]:
 
     imapclient is synchronous, so we wrap it in run_in_executor.
     """
-    loop = asyncio.get_running_loop()
+    loop = asyncio.get_event_loop()
     return await loop.run_in_executor(None, _poll_sync, imap_config)
 
 
-async def mark_seen(imap_config: dict, uids: list[int]) -> None:
-    """Mark processed IMAP message UIDs as \\Seen without clobbering existing flags."""
-    if not uids:
-        return
-    loop = asyncio.get_running_loop()
-    await loop.run_in_executor(None, _mark_seen_sync, imap_config, uids)
-
-
-def _mark_seen_sync(imap_config: dict, uids: list[int]) -> None:
-    from imapclient import IMAPClient
-
-    with IMAPClient(imap_config["host"], ssl=True) as client:
-        client.login(imap_config["user"], imap_config["pass"])
-        client.select_folder("INBOX")
-        client.add_flags(uids, [b"\\Seen"])
-
-
 def _poll_sync(imap_config: dict) -> list[RawReply]:
-    """Synchronous IMAP polling using BODY.PEEK[] so non-outreach mail stays unread."""
+    """Synchronous IMAP polling."""
     from imapclient import IMAPClient
 
     replies: list[RawReply] = []
@@ -133,78 +112,49 @@ def _poll_sync(imap_config: dict) -> list[RawReply]:
 
         logger.info("outreach_imap_found", count=len(message_ids))
 
-        # BODY.PEEK[] reads without automatically marking unrelated messages \Seen;
-        # callers call `mark_seen()` after `process_reply` matches and handles a reply.
-        raw_messages = client.fetch(message_ids, ["BODY.PEEK[]"])
+        raw_messages = client.fetch(message_ids, ["RFC822"])
 
         for uid, data in raw_messages.items():
             try:
-                raw_bytes = data.get(b"BODY[]") or data.get(b"RFC822")
-                if not raw_bytes:
-                    continue
+                raw_bytes = data[b"RFC822"]
                 msg = BytesParser(policy=policy.default).parsebytes(raw_bytes)
                 reply = _parse_email(msg)
                 if reply:
-                    reply.imap_uid = int(uid)
                     replies.append(reply)
+                    client.set_flags([uid], [b"\\Seen"])
             except Exception as e:
                 logger.warning("outreach_imap_parse_error", uid=uid, error=str(e))
 
     return replies
 
 
-def _decode_part(part) -> str:
-    payload = part.get_payload(decode=True)
-    if not payload:
-        return ""
-    charset = part.get_content_charset() or "utf-8"
-    try:
-        return payload.decode(charset, errors="replace")
-    except LookupError:
-        return payload.decode("utf-8", errors="replace")
-
-
 def _parse_email(msg: EmailMessage) -> RawReply | None:
-    """Parse an email message into a RawReply (plain text with HTML fallback)."""
+    """Parse an email message into a RawReply."""
     subject = msg.get("subject", "")
     from_addr = msg.get("from", "")
 
     # Extract source_id from subject: [Outreach:source-id]
     source_id = _extract_source_id(subject)
 
-    # Get plain text body (skip attachments; fall back to HTML-only emails)
+    # Get plain text body
     body = ""
-    html_body = ""
     if msg.is_multipart():
         for part in msg.walk():
-            if part.get_content_disposition() == "attachment":
-                continue
-            ctype = part.get_content_type()
-            if ctype == "text/plain" and not body:
-                body = _decode_part(part)
-            elif ctype == "text/html" and not html_body:
-                html_body = _decode_part(part)
+            if part.get_content_type() == "text/plain":
+                payload = part.get_payload(decode=True)
+                if payload:
+                    body = payload.decode("utf-8", errors="replace")
+                    break
     else:
-        ctype = msg.get_content_type()
-        if ctype == "text/html":
-            html_body = _decode_part(msg)
-        else:
-            body = _decode_part(msg)
-
-    html_hrefs: list[str] = []
-    if html_body:
-        from bs4 import BeautifulSoup
-
-        soup = BeautifulSoup(html_body, "lxml")
-        html_hrefs = [str(a["href"]).strip() for a in soup.find_all("a", href=True) if a.get("href")]
-        if not body:
-            body = soup.get_text("\n", strip=True)
+        payload = msg.get_payload(decode=True)
+        if payload:
+            body = payload.decode("utf-8", errors="replace")
 
     if not body:
         return None
 
-    # Extract URLs from plain text and explicit <a href> targets (ignoring HTML head/xmlns noise)
-    urls = _extract_urls(body + ("\n" + "\n".join(html_hrefs) if html_hrefs else ""))
+    # Extract URLs from the body
+    urls = _extract_urls(body)
 
     return RawReply(
         source_id=source_id,
@@ -219,12 +169,12 @@ def _parse_email(msg: EmailMessage) -> RawReply | None:
 # Parsing helpers
 # ---------------------------------------------------------------------------
 
-# Match [Outreach:some-source-id] with path-safe source IDs only
-_SOURCE_ID_RE = re.compile(r"\[Outreach:([^\W_][\w.@-]*)\]")
+# Match [Outreach:some-source-id] in subject line
+_SOURCE_ID_RE = re.compile(r"\[Outreach:([^\]]+)\]")
 
-# Match URLs (http, https, webcal, webcals)
+# Match URLs
 _URL_RE = re.compile(
-    r"(?:https?|webcals?)://[^\s<>\"'\)\]\}]+",
+    r"https?://[^\s<>\"'\)\]\}]+|webcal://[^\s<>\"'\)\]\}]+",
     re.IGNORECASE,
 )
 
@@ -239,12 +189,7 @@ _SKIP_URL_PATTERNS = {
 def _extract_source_id(subject: str) -> str | None:
     """Extract source_id from [Outreach:source-id] in subject."""
     match = _SOURCE_ID_RE.search(subject)
-    if not match:
-        return None
-    source_id = match.group(1)
-    if ".." in source_id:
-        return None
-    return source_id
+    return match.group(1) if match else None
 
 
 def _extract_urls(text: str) -> list[str]:

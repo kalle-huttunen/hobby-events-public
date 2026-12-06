@@ -46,3 +46,10 @@ def test_default_country_without_its_file_is_still_on_finnish_time(country_dir):
     # With "UTC" here every such time of a Finnish source would be stored two or
     # three hours early, and nothing would say so.
     assert country.get_default_country().timezone == "Europe/Helsinki"
+
+
+def test_yearless_past_days_cannot_be_negative():
+    with pytest.raises(ValidationError, match="yearless_past_days"):
+        CountryConfig(id="xx", name="X", yearless_past_days=-1)
+    assert CountryConfig(id="xx", name="X").yearless_past_days == 60
+    assert not hasattr(CountryConfig(id="xx", name="X").discovery, "date_patterns")

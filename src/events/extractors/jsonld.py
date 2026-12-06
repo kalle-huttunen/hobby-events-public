@@ -2,46 +2,16 @@
 
 from __future__ import annotations
 
-import html as html_lib
 import json
 import re
-from urllib.parse import urljoin
 
 import structlog
 from bs4 import BeautifulSoup
 
-from events.fetchers.base import FetchResult
 from events.models import RawEvent, SourceConfig
+from events.fetchers.base import FetchResult
 
 logger = structlog.get_logger()
-
-_NON_EVENT_TYPES = frozenset({"EventVenue", "EventReservation", "EventSeries"})
-_ISO_DT_RE = re.compile(
-    r"^(\d{4}-\d{2}-\d{2})[T ](\d{1,2}:\d{2})(?::\d{2}(?:\.\d+)?)?([Zz]|[+-]\d{2}:?\d{2})?$"
-)
-
-
-def _is_event_type(obj_type: object) -> bool:
-    if isinstance(obj_type, str):
-        types = [obj_type]
-    elif isinstance(obj_type, list):
-        types = [t for t in obj_type if isinstance(t, str)]
-    else:
-        return False
-    for raw_t in types:
-        name = raw_t.rsplit("/", 1)[-1].rsplit(":", 1)[-1]
-        if name in _NON_EVENT_TYPES:
-            continue
-        if name == "Event" or name.endswith("Event"):
-            return True
-    return False
-
-
-def _safe_http_url(value: object, base_url: str) -> str | None:
-    if not isinstance(value, str) or not value.strip():
-        return None
-    resolved = urljoin(base_url, value.strip())
-    return resolved if resolved.startswith(("http://", "https://")) else None
 
 
 class JsonLdExtractor:
@@ -60,18 +30,15 @@ class JsonLdExtractor:
             return []
 
         soup = BeautifulSoup(fetch_result.content, "lxml")
-        scripts = soup.find_all("script", {"type": re.compile(r"application/ld\+json", re.I)})
+        scripts = soup.find_all("script", {"type": "application/ld+json"})
 
         if not scripts:
             return []
 
         event_objects: list[dict] = []
         for script in scripts:
-            raw_json = script.get_text() or ""
-            if not raw_json.strip():
-                continue
             try:
-                data = json.loads(raw_json)
+                data = json.loads(script.string or "")
                 event_objects.extend(self._find_events(data))
             except (json.JSONDecodeError, TypeError):
                 continue
@@ -91,9 +58,9 @@ class JsonLdExtractor:
         logger.info("jsonld_extract_ok", source=config.id, events=len(events))
         return events
 
-    def _find_events(self, data: object) -> list[dict]:
+    def _find_events(self, data: dict | list) -> list[dict]:
         """Recursively find all Schema.org Event objects in JSON-LD data."""
-        results: list[dict] = []
+        results = []
 
         if isinstance(data, list):
             for item in data:
@@ -103,89 +70,65 @@ class JsonLdExtractor:
         if not isinstance(data, dict):
             return results
 
-        if _is_event_type(data.get("@type")):
-            results.append(data)
-            # Still inspect subEvent if present on an event container
-            if "subEvent" in data:
-                results.extend(self._find_events(data["subEvent"]))
-            return results
+        # Check @graph (common wrapper in WordPress/Yoast)
+        if "@graph" in data:
+            results.extend(self._find_events(data["@graph"]))
 
-        for key, value in data.items():
-            if key in ("@graph", "itemListElement", "item", "mainEntity", "subEvent", "event", "events", "hasPart"):
-                results.extend(self._find_events(value))
+        # Check if this object is an Event
+        obj_type = data.get("@type", "")
+        if isinstance(obj_type, list):
+            obj_type = " ".join(obj_type)
+        if "Event" in obj_type:
+            results.append(data)
 
         return results
 
     def _map_to_raw_event(self, obj: dict, config: SourceConfig) -> RawEvent | None:
         """Map a Schema.org Event object to a RawEvent."""
-        raw_name = obj.get("name")
-        if isinstance(raw_name, list):
-            raw_name = raw_name[0] if raw_name else ""
-        title = str(raw_name or "").strip()
+        title = obj.get("name", "").strip()
         if not title:
             return None
 
         start_date, start_time = self._split_datetime(obj.get("startDate"))
         end_date, end_time = self._split_datetime(obj.get("endDate"))
 
-        location = obj.get("location")
+        location = obj.get("location", {})
         if isinstance(location, list):
             location = location[0] if location else {}
         if isinstance(location, str):
             location = {"name": location}
-        if not isinstance(location, dict):
-            location = {}
 
-        location_name = str(location.get("name") or "").strip()
-        address_obj = location.get("address")
-        if isinstance(address_obj, list):
-            address_obj = address_obj[0] if address_obj else {}
+        location_name = location.get("name", "")
+        address_obj = location.get("address", {})
         if isinstance(address_obj, str):
-            address = address_obj.strip()
+            address = address_obj
             city = ""
-        elif isinstance(address_obj, dict):
-            address = str(address_obj.get("streetAddress") or "").strip()
-            city = str(address_obj.get("addressLocality") or "").strip()
         else:
-            address = ""
-            city = ""
+            address = address_obj.get("streetAddress", "")
+            city = address_obj.get("addressLocality", "")
 
-        # Price from offers (supports Offer, Offer[], AggregateOffer.lowPrice, priceSpecification)
+        # Price from offers
         price = ""
-        offers = obj.get("offers")
-        offer_list = offers if isinstance(offers, list) else ([offers] if isinstance(offers, dict) else [])
-        for offer in offer_list:
-            if not isinstance(offer, dict):
-                continue
-            p = offer.get("price")
-            if p is None or p == "":
-                p = offer.get("lowPrice")
-            if (p is None or p == "") and isinstance(offer.get("priceSpecification"), dict):
-                p = offer["priceSpecification"].get("price")
-            currency = str(offer.get("priceCurrency") or "").strip()
-            if p is not None and p != "" and not isinstance(p, bool):
+        offers = obj.get("offers", {})
+        if isinstance(offers, list):
+            offers = offers[0] if offers else {}
+        if isinstance(offers, dict):
+            p = offers.get("price", "")
+            currency = offers.get("priceCurrency", "")
+            if p:
                 price = f"{p}{currency}" if currency else str(p)
-                break
 
         # Image
-        image = obj.get("image")
+        image = obj.get("image", "")
         if isinstance(image, list):
             image = image[0] if image else ""
         if isinstance(image, dict):
             image = image.get("url", "")
-        image_url = _safe_http_url(image, config.url)
 
-        # Description (strip HTML tags with spacing and unescape entities)
-        raw_desc = obj.get("description")
-        if isinstance(raw_desc, list):
-            raw_desc = " ".join(str(x) for x in raw_desc if x)
-        description = str(raw_desc or "")
+        # Description
+        description = obj.get("description", "")
         if description:
-            if "<" in description and ">" in description:
-                description = BeautifulSoup(description, "lxml").get_text(" ", strip=True)
-            description = html_lib.unescape(description).strip()
-
-        source_url = _safe_http_url(obj.get("url"), config.url) or config.url
+            description = re.sub(r"<[^>]+>", "", description).strip()
 
         return RawEvent(
             title=title,
@@ -198,20 +141,20 @@ class JsonLdExtractor:
             address=address or None,
             city=city or config.location.default_city,
             price=price or None,
-            image_url=image_url,
-            source_url=source_url,
+            image_url=image or None,
+            source_url=obj.get("url", config.url),
             organizer=self._get_organizer(obj),
             raw_data={"_extract_method": "jsonld"},
         )
 
     def _get_organizer(self, obj: dict) -> str | None:
-        org = obj.get("organizer")
+        org = obj.get("organizer", {})
         if isinstance(org, list):
             org = org[0] if org else {}
         if isinstance(org, str):
-            return org.strip() or None
+            return org
         if isinstance(org, dict):
-            return str(org.get("name") or "").strip() or None
+            return org.get("name", "") or None
         return None
 
     @staticmethod
@@ -226,12 +169,10 @@ class JsonLdExtractor:
         if not dt_str:
             return None, None
         dt_str = str(dt_str).strip()
-        m = _ISO_DT_RE.match(dt_str)
-        if m:
-            date_part, hhmm, zone = m.group(1), m.group(2), m.group(3)
-            if len(hhmm.split(":")[0]) == 1:
-                hhmm = "0" + hhmm
-            if zone:
-                return dt_str, hhmm
-            return date_part, hhmm
-        return dt_str, None
+        if "T" in dt_str:
+            date_part, time_part = dt_str.split("T", 1)
+            time_clean = re.sub(r"[Z+\-].*$", "", time_part, flags=re.IGNORECASE)
+            if time_clean != time_part:
+                return dt_str, time_clean[:5]
+            return date_part, time_clean[:5]  # HH:MM
+        return dt_str[:10], None

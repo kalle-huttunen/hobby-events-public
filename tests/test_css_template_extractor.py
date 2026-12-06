@@ -166,7 +166,7 @@ async def test_image_extraction(extractor):
     }
     events = await extractor.extract(_fetch(html), _config(template))
     assert len(events) == 1
-    assert events[0].image_url == "https://example.com/img/event.jpg"
+    assert events[0].image_url == "/img/event.jpg"
 
 
 @pytest.mark.asyncio

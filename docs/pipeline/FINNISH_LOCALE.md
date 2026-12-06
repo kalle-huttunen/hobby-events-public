@@ -9,11 +9,15 @@
 
 | Pattern | Example | Handling |
 |---------|---------|---------|
-| `DD.MM.YYYY` | `15.6.2026` | Primary Finnish format |
+| `DD.MM.YYYY` | `15.6.2026` | Primary Finnish format, day first (`1.6.2026` is 1 June) |
 | `DD.MM.` | `15.6.` | Missing year → current year |
+| `DD/MM/YYYY` | `1/6/2026` | Day first like the dotted form (1 June); `1/6` is the current year |
+| `DD.MM.YYYY HH`, `DD/MM/YYYY HH` | `15.6.2026 10`, `15/6/2026 10` | An hour alone after the date is the start (10:00, a timed event) |
 | `DD.MM.YYYY-DD.MM.YYYY` | `15.6.2026-17.6.2026` | Date range → start_date / end_date |
 | `HH.MM` | `18.00` | Finnish time separator is `.` not `:` |
-| Month names | `kesäkuu`, `kesä` | Mapped in `FI_MONTHS` dict |
+| `D. kuukausi YYYY` | `15. kesäkuuta 2026`, `1. tammikuuta` | Month names from `months` in `config/countries/finland.yaml`: nominative (`kesäkuu`), partitive (`kesäkuuta`) and short form (`kesä`); day first, missing year → current year |
+
+The day-first order of the dotted and the slash form is `date_order: dmy` in `config/countries/finland.yaml` (Estonia sets the same), not a rule in the code; see `NORMALIZATION.md`, "Numeric dates".
 
 ### City Names
 

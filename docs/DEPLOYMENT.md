@@ -7,7 +7,7 @@
 bash deploy/setup.sh
 ```
 
-This installs the venv, starts PostgreSQL, initializes the schema, and enables the core systemd user timers (`events-outreach-poll.timer` is installed and can be enabled once IMAP credentials are set in `.env`; run `loginctl enable-linger $USER` so user timers persist after logout).
+This installs the venv, starts PostgreSQL, initializes the schema, and enables all systemd timers.
 
 ## Manual Setup
 
@@ -78,6 +78,19 @@ A `TZ` line in `.env` counts for the timers, which get it at start, but not for 
 The command reads every stored instant in the zone given, whatever the zone of the process that runs it. Before it writes, it checks the zone against the data: every row's key must be the old or the new form computed in that zone, and some row must show a zone three hours off (a row whose key would not come out read three hours east, such as one at 21:00 or later, and one for three hours west, such as an all-day row or one before 03:00; a row already under the new key shows both). When no row can show it (a table of midday events only), it refuses unless `--confirm-timezone` is given. The dry run prints five sample rows (the stored instant in UTC, the wall clock it reads in the zone, the title): check that the wall clocks are the times the events have at their sources before confirming. A zone less than three hours off can pass the check when no row is close enough to midnight, so read the samples in any case.
 
 The dry run reports how many rows would get the key with the start time, how many keep their key (all-day events, rows already recomputed), how many would collide and how many have a key of neither form. The real run changes every key in one transaction (pipeline writes wait for it, the API keeps reading); it changes nothing and exits 1 when a row would collide, has a key of neither form (what another zone than the pipeline's gives), or the zone is unchecked and unconfirmed. A second run changes nothing. Until the command has run, nothing is stored twice, but a stored event still holds back every other session of its title on its day in its city, as before the change. After it, an event whose start time changed at the source since it was stored is stored again at its new time beside the old row on the next run. That includes the iCal events stored before 2026-12-01 with UTC written as Finnish time: deleting the stored events of the iCal sources and running them again before the recompute avoids those pairs. The same holds for JSON-LD and JSON API (LinkedEvents) events stored before 2026-12-02 with a start in UTC or another offset, written as if it were Finnish time.
+
+### Recomputing stored embeddings
+
+Embeddings stored before 2026-12-01 (commit `ba9e7cc`) were built with Python's `hash()`, which gives other buckets in every process, so dedup Stage 3 compares new vectors with noise and misses those rows (`docs/pipeline/DEDUPLICATION.md`, Stage 3). The pipeline embeds only the events it inserts, so those rows keep their vectors until `events recompute-embeddings` has run:
+
+```bash
+.venv/bin/events recompute-embeddings --dry-run   # counts, writes nothing
+.venv/bin/events recompute-embeddings
+```
+
+**When to run it.** Once on every database that has rows stored before 2026-12-01, after every host that runs the pipeline has the code of `ba9e7cc` or later: an older pipeline still writes `hash()` vectors for the events it inserts. Run it again after any change to `Embedder` in `src/events/pipeline/dedup.py` (its algorithm, its dimensions, or the text it is given) and after rows were written outside the pipeline without an embedding. It needs no `init-db` and no stopped timer: it can run beside a pipeline run.
+
+It reads the stored events in id order, `--batch-size` rows at a time (default `EVENTS_EMBED_BATCH_SIZE`, 1000), computes each row's vector from its stored title and description with the current `Embedder`, and writes it only when the stored vector differs or is missing. Each batch is one transaction that locks its rows, so a pipeline run that updates one of them waits for the batch, and a failed batch changes nothing of its own; batches written before it stay written, and running the command again carries on. It prints the rows read, how many changed (of which how many had no embedding) and how many already had the current vector; the dry run prints how many would change. A second run changes nothing. A database without pgvector has no `embedding` column: the command says so and exits 1.
 
 ## Systemd Timers
 

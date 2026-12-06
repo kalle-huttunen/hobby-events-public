@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-import re
-from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+from typing import Literal, Optional
+from zoneinfo import ZoneInfo
 
 import structlog
 import yaml
@@ -12,8 +12,6 @@ from pydantic import BaseModel, field_validator
 from events.config import COUNTRY_DIR
 
 logger = structlog.get_logger()
-
-_SAFE_COUNTRY_ID_RE = re.compile(r"^[a-zA-Z0-9_-]+$")
 
 # The text search configurations every PostgreSQL 16 database has
 # (`select cfgname from pg_ts_config` on a fresh postgis/postgis:16-3.4).
@@ -27,6 +25,9 @@ PG16_TEXT_SEARCH_CONFIGS = frozenset({
     "romanian", "russian", "serbian", "simple", "spanish", "swedish", "tamil",
     "turkish", "yiddish",
 })
+
+
+DateOrder = Literal["dmy", "mdy"]
 
 
 class CountryConfig(BaseModel):
@@ -43,6 +44,13 @@ class CountryConfig(BaseModel):
 
     # Date parsing
     months: dict[str, int] = {}
+    # Order of a numeric date written with dots or slashes ("1.6.2026",
+    # "1/6/2026"): "dmy" is day, month, year; "mdy" is month, day, year.
+    # A year written first ("2026-06-01") is always year, month, day.
+    date_order: DateOrder = "dmy"
+    # How many days in the past a date without a year may lie before it counts
+    # as next year's ("3.1." read in December becomes 3 January of next year).
+    yearless_past_days: int = 60
 
     # City normalization
     city_variants: dict[str, list[str]] = {}
@@ -58,15 +66,6 @@ class CountryConfig(BaseModel):
     # Postgres has none for the language.
     fts_config: str = "simple"
 
-    @field_validator("timezone")
-    @classmethod
-    def _valid_timezone(cls, value: str) -> str:
-        try:
-            ZoneInfo(value)
-        except (ZoneInfoNotFoundError, ValueError, KeyError) as e:
-            raise ValueError(f"timezone {value!r} is not a valid IANA time zone name") from e
-        return value
-
     @field_validator("fts_config")
     @classmethod
     def _known_fts_config(cls, value: str) -> str:
@@ -77,6 +76,13 @@ class CountryConfig(BaseModel):
             )
         return value
 
+    @field_validator("yearless_past_days")
+    @classmethod
+    def _non_negative_past_days(cls, value: int) -> int:
+        if value < 0:
+            raise ValueError("yearless_past_days must be 0 or greater")
+        return value
+
     def model_post_init(self, __context):
         if self.discovery is None:
             self.discovery = DiscoveryConfig()
@@ -85,16 +91,12 @@ class CountryConfig(BaseModel):
 
 
 class DiscoveryConfig(BaseModel):
-    date_patterns: list[str] = [
-        r'\d{1,2}\.\d{1,2}\.(?:202[5-9])?',
-        r'202[5-9]-\d{2}-\d{2}',
-    ]
     event_paths: list[str] = ["/events", "/tapahtumat", "/calendar"]
     municipality_domains: list[str] = ["{name}.fi"]
     municipalities: list[str] = []  # Municipality names for scanning
-    business_register_api: str | None = None  # Country-specific register API URL
-    search_api_url: str | None = None  # Web search API for seed discovery
-    search_api_key_env: str | None = None  # Env var name for search API key
+    business_register_api: Optional[str] = None  # Country-specific register API URL
+    search_api_url: Optional[str] = None  # Web search API for seed discovery
+    search_api_key_env: Optional[str] = None  # Env var name for search API key
     hobby_search_terms: dict[str, list[str]] = {}  # Country-specific search terms
     curated_urls: list[str] = []  # Known event/hobby platform URLs to always include
 
@@ -111,13 +113,10 @@ class LlmConfig(BaseModel):
 _cache: dict[str, CountryConfig] = {}
 # Country files all_fts_configs found broken, so each is logged once per process.
 _reported_broken: set[str] = set()
-_fts_configs_cache: tuple[tuple, list[str]] | None = None
 
 
 def load_country(country_id: str = "finland") -> CountryConfig:
     """Load a country config from YAML. Cached after first load."""
-    if not _SAFE_COUNTRY_ID_RE.fullmatch(country_id):
-        raise ValueError(f"Invalid country_id {country_id!r}")
     if country_id in _cache:
         return _cache[country_id]
 
@@ -126,29 +125,9 @@ def load_country(country_id: str = "finland") -> CountryConfig:
         raise FileNotFoundError(f"Country config not found: {path}")
 
     data = yaml.safe_load(path.read_text())
-    if not isinstance(data, dict):
-        raise ValueError(f"Country config {path} must be a YAML mapping")
     config = CountryConfig(**data)
     _cache[country_id] = config
     return config
-
-
-def resolve_country_id(country_or_code: str | None) -> str | None:
-    """Resolve a country name or ISO code (e.g. 'FI' -> 'finland') from COUNTRY_DIR."""
-    if not country_or_code:
-        return None
-    needle = country_or_code.strip().lower()
-    if _SAFE_COUNTRY_ID_RE.fullmatch(needle) and (COUNTRY_DIR / f"{needle}.yaml").exists():
-        return needle
-    if COUNTRY_DIR.exists():
-        for path in sorted(COUNTRY_DIR.glob("*.yaml")):
-            try:
-                cfg = load_country(path.stem)
-            except (OSError, TypeError, ValueError, yaml.YAMLError):
-                continue
-            if needle == cfg.id.lower() or needle in [c.lower() for c in cfg.country_codes]:
-                return path.stem
-    return None
 
 
 def fts_config(country_id: str | None) -> str:
@@ -180,27 +159,15 @@ def all_fts_configs() -> list[str]:
     countries. Its own sources fail at normalization, and `events validate`
     refuses the file.
     """
-    global _fts_configs_cache
-    files = sorted(COUNTRY_DIR.glob("*.yaml")) if COUNTRY_DIR.exists() else []
-    cache_key = (
-        str(COUNTRY_DIR),
-        tuple((p.stem, p.stat().st_mtime_ns) for p in files),
-    )
-    if _fts_configs_cache is not None and _fts_configs_cache[0] == cache_key:
-        return list(_fts_configs_cache[1])
-
     configs = {"simple"}
-    for p in files:
-        stem = p.stem
+    for path in COUNTRY_DIR.glob("*.yaml"):
         try:
-            configs.add(load_country(stem).fts_config)
+            configs.add(load_country(path.stem).fts_config)
         except (OSError, TypeError, ValueError, yaml.YAMLError) as e:  # ValidationError is a ValueError
-            if stem not in _reported_broken:
-                _reported_broken.add(stem)
-                logger.error("country_config_error", path=str(p), error=str(e)[:300])
-    result = sorted(configs)
-    _fts_configs_cache = (cache_key, result)
-    return list(result)
+            if path.stem not in _reported_broken:
+                _reported_broken.add(path.stem)
+                logger.error("country_config_error", path=str(path), error=str(e)[:300])
+    return sorted(configs)
 
 
 def get_default_country() -> CountryConfig:
@@ -209,9 +176,5 @@ def get_default_country() -> CountryConfig:
         return load_country("finland")
     except FileNotFoundError:
         return CountryConfig(
-            id="finland",
-            name="Finland",
-            country_codes=["fi"],
-            timezone="Europe/Helsinki",
-            fts_config="finnish",
+            id="finland", name="Finland", country_codes=["fi"], timezone="Europe/Helsinki",
         )

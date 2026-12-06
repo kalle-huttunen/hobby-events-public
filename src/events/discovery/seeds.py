@@ -17,7 +17,7 @@ from bs4 import BeautifulSoup
 from events.config import user_agent
 from events.fetchers.gate import gate
 
-from .models import SeedSource, URLCandidate
+from .models import URLCandidate, SeedSource
 
 logger = structlog.get_logger()
 

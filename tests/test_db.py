@@ -577,6 +577,88 @@ async def test_embedding_stage_asks_no_event_of_the_next_day_however_close(real_
 
 
 # ---------------------------------------------------------------------------
+# events recompute-embeddings: stored vectors to the current Embedder's
+# ---------------------------------------------------------------------------
+
+def _legacy_embedding(text: str, dimensions: int = 256) -> list[float]:
+    """A vector as the Embedder built it before ba9e7cc: buckets from str
+    hash(), which changes in every process."""
+    import numpy as np
+
+    text = text.lower().strip()
+    vec = np.zeros(dimensions)
+    for i in range(len(text) - 2):
+        vec[hash(text[i:i + 3]) % dimensions] += 1.0
+    return (vec / np.linalg.norm(vec)).tolist()
+
+
+async def _store_with_legacy_embeddings(db: EventDatabase, events: list[NormalizedEvent]) -> None:
+    await db.upsert_batch(events)
+    for e in events:
+        await db.update_embedding(e.dedup_key, _legacy_embedding(f"{e.title} {e.description or ''}"))
+
+
+async def _embeddings(db: EventDatabase) -> dict[str, str | None]:
+    async with db._pool.acquire() as conn:
+        rows = await conn.fetch("SELECT title, embedding::text AS vec FROM events")
+    return {r["title"]: r["vec"] for r in rows}
+
+
+async def _stored_three_ways(db: EventDatabase) -> None:
+    """One row with the current vector, one with a pre-ba9e7cc vector, one without."""
+    await _store_with_embeddings(db, [_described("Nykyinen", datetime(2026, 7, 15, 10))])
+    await _store_with_legacy_embeddings(db, [_described("Vanha", datetime(2026, 7, 15, 11))])
+    await db.upsert_batch([_described("Tyhjä", datetime(2026, 7, 15, 12))])
+
+
+@postgres
+@pytest.mark.asyncio
+async def test_recompute_embeddings_dry_run_counts_and_writes_nothing(real_db):
+    await _stored_three_ways(real_db)
+    before = await _embeddings(real_db)
+    result = await real_db.recompute_embeddings(apply=False, batch_size=2)
+    assert (result.rows, result.changed, result.empty, result.applied) == (3, 2, 1, False)
+    assert await _embeddings(real_db) == before
+
+
+@postgres
+@pytest.mark.asyncio
+@pytest.mark.parametrize("batch_size", [1, 2, 1000])
+async def test_recompute_embeddings_writes_the_current_vectors_and_a_second_run_changes_nothing(
+    real_db, batch_size,
+):
+    await _stored_three_ways(real_db)
+    current = (await _embeddings(real_db))["Nykyinen"]
+    result = await real_db.recompute_embeddings(apply=True, batch_size=batch_size)
+    assert (result.rows, result.changed, result.empty, result.applied) == (3, 2, 1, True)
+
+    # Every row now has the vector the pipeline stores for its text.
+    expected = await real_db.recompute_embeddings(apply=False, batch_size=batch_size)
+    assert (expected.rows, expected.changed) == (3, 0)
+    stored = await _embeddings(real_db)
+    assert stored["Nykyinen"] == current
+    assert stored["Vanha"] is not None and stored["Tyhjä"] is not None
+    await _store_with_embeddings(real_db, [_described("Vanha", datetime(2026, 7, 15, 11))])
+    assert (await _embeddings(real_db))["Vanha"] == stored["Vanha"]
+
+    again = await real_db.recompute_embeddings(apply=True, batch_size=batch_size)
+    assert (again.rows, again.changed, again.empty) == (3, 0, 0)
+
+
+@postgres
+@pytest.mark.asyncio
+async def test_recomputed_embedding_lets_stage_3_catch_a_row_stored_before_the_fix(real_db):
+    # The same event under two titles at the same minute: only Stage 3 sees it.
+    await _store_with_legacy_embeddings(real_db, [_described("Kesäleiri Kuopio 2026", datetime(2026, 7, 15, 10))])
+    listing = _described("Lasten kesäleiri", datetime(2026, 7, 15, 10), source="city")
+    assert (await (await _later_run(real_db)).check(listing)).is_duplicate is False
+
+    await real_db.recompute_embeddings(apply=True, batch_size=100)
+    result = await (await _later_run(real_db)).check(listing)
+    assert (result.is_duplicate, result.stage) == (True, "embedding")
+
+
+# ---------------------------------------------------------------------------
 # A start that carried a zone, through the database and back
 # ---------------------------------------------------------------------------
 

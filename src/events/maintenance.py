@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 import httpx
@@ -13,14 +13,14 @@ import yaml
 from events.config import user_agent
 from events.db import EventDatabase
 from events.fetchers.gate import gate
-from events.fetchers.ical import _is_google_public_ical, http_url
+from events.fetchers.ical import http_url
 
 logger = structlog.get_logger()
 
 # Error category patterns — order matters (first match wins)
 _ERROR_PATTERNS: list[tuple[str, re.Pattern]] = [
     ("robots", re.compile(r"robots_disallowed")),
-    ("rate_limited", re.compile(r"\b429\b|too many requests", re.IGNORECASE)),
+    ("rate_limited", re.compile(r"\b429\b|too many requests", re.I)),
     # robots.txt was down: an outage whatever the status (a 429 matched above).
     ("http_5xx", re.compile(r"robots_unreachable")),
     # The model answered, but not with a JSON array of events: about this page
@@ -28,21 +28,21 @@ _ERROR_PATTERNS: list[tuple[str, re.Pattern]] = [
     ("llm_answer", re.compile(r"llm_error: unreadable answer")),
     # The LLM call failed (LlmError): the API or the key, not the source.
     ("llm", re.compile(r"llm_error")),
-    ("timeout", re.compile(r"timeout|timed?.?out|read.?timeout|connect.?timeout", re.IGNORECASE)),
-    ("dns", re.compile(r"\bdns\b|getaddrinfo|name.+not.+known|nodename.+not.+provided|name.?resolution|failed to resolve|could not resolve", re.IGNORECASE)),
-    ("ssl", re.compile(r"ssl|certificate|cert.+verify|tls", re.IGNORECASE)),
-    ("http_404", re.compile(r"\b404\b|not\s*found", re.IGNORECASE)),
-    ("http_403", re.compile(r"\b403\b|forbidden", re.IGNORECASE)),
-    ("http_5xx", re.compile(r"\b50[0-4]\b|server\s*error|bad\s*gateway|service\s*unavail", re.IGNORECASE)),
+    ("timeout", re.compile(r"timeout|timed?.?out|read.?timeout|connect.?timeout", re.I)),
+    ("dns", re.compile(r"dns|getaddrinfo|name.+not.+known|nodename.+not.+provided|resolve|name.?resolution", re.I)),
+    ("ssl", re.compile(r"ssl|certificate|cert.+verify|tls", re.I)),
+    ("http_404", re.compile(r"\b404\b|not\s*found", re.I)),
+    ("http_403", re.compile(r"\b403\b|forbidden", re.I)),
+    ("http_5xx", re.compile(r"\b50[0-4]\b|server\s*error|bad\s*gateway|service\s*unavail", re.I)),
     ("connection", re.compile(
         r"connect.*(refused|reset|abort)|connection.?error|broken.?pipe|connect.?error"
         r"|connection attempts failed|server disconnected|remote.?protocol.?error|read.?error",
-        re.IGNORECASE,
+        re.I,
     )),
-    ("parse", re.compile(r"json.?decode|xml.?syntax|lxml|extract|parse|beautifulsoup", re.IGNORECASE)),
+    ("parse", re.compile(r"json.?decode|xml.?syntax|lxml|extract|parse|beautifulsoup", re.I)),
 ]
 
-_URL = re.compile(r"https?://\S+", re.IGNORECASE)
+_URL = re.compile(r"https?://\S+", re.I)
 
 # Extract methods whose page hash is checked before extraction (adapter._HASHED_METHODS):
 # their run on an unchanged page records raw_count 0 without asking the page anything.
@@ -154,36 +154,18 @@ class HealthChecker:
             )
         return silent
 
-    def _config_index(self) -> dict[str, Path]:
-        """Map YAML `id` (falling back to filename stem) to its file path."""
-        index: dict[str, Path] = {}
-        if not self.config_dir.exists():
-            return index
-        for path in sorted(self.config_dir.glob("*.yaml")):
-            try:
-                data = yaml.safe_load(path.read_text())
-            except (OSError, TypeError, ValueError, yaml.YAMLError) as e:
-                logger.warning("health_config_unreadable", path=str(path), error=str(e))
-                continue
-            if not isinstance(data, dict):
-                continue
-            sid = str(data.get("id") or path.stem)
-            index[sid] = path
-        return index
-
     def _enabled_extract_methods(self) -> dict[str, str]:
         """{source id: extract method} of every enabled source config."""
         methods: dict[str, str] = {}
         for path in sorted(self.config_dir.glob("*.yaml")):
             try:
                 data = yaml.safe_load(path.read_text())
-            except (OSError, TypeError, ValueError, yaml.YAMLError) as e:
+            except yaml.YAMLError as e:
                 logger.warning("health_config_unreadable", path=str(path), error=str(e))
                 continue
             if not isinstance(data, dict) or not data.get("enabled", True):
                 continue
-            sid = str(data.get("id") or path.stem)
-            methods[sid] = str((data.get("extract") or {}).get("method", ""))
+            methods[path.stem] = str((data.get("extract") or {}).get("method", ""))
         return methods
 
     async def get_failing_sources(self) -> list[dict]:
@@ -205,7 +187,6 @@ class HealthChecker:
         summary = await self.db.get_health_summary()
         chronic = [r for r in summary if r.get("consecutive_failures", 0) >= self.max_failures]
 
-        config_index = self._config_index()
         disabled = []
         for row in chronic:
             sid = row["source_id"]
@@ -214,16 +195,12 @@ class HealthChecker:
             if category in _KEEP_ENABLED_CATEGORIES:
                 logger.info("chronic_failure_kept", source=sid, category=category)
                 continue
-            config_path = config_index.get(sid) or (self.config_dir / f"{sid}.yaml")
+            config_path = self.config_dir / f"{sid}.yaml"
             if config_path.exists():
-                try:
-                    data = yaml.safe_load(config_path.read_text())
-                except (OSError, TypeError, ValueError, yaml.YAMLError) as e:
-                    logger.warning("health_config_unreadable", path=str(config_path), error=str(e))
-                    continue
-                if isinstance(data, dict) and data.get("enabled", True):
+                data = yaml.safe_load(config_path.read_text())
+                if data.get("enabled", True):
                     data["enabled"] = False
-                    config_path.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False))
+                    config_path.write_text(yaml.dump(data, allow_unicode=True, sort_keys=False))
                     logger.warning(
                         "chronic_failure_disabled",
                         source=sid,
@@ -238,7 +215,7 @@ class HealthChecker:
         source_ids: list[str] | None = None,
         limit: int | None = None,
     ) -> list[dict]:
-        """Check URL reachability for source configs via HTTP HEAD (with GET fallback on 405).
+        """Check URL reachability for source configs via HTTP HEAD.
 
         Returns list of {source_id, url, reachable, status_code, error}.
         """
@@ -247,14 +224,10 @@ class HealthChecker:
 
         async with httpx.AsyncClient(timeout=10.0, follow_redirects=True) as client:
             for path in configs:
-                try:
-                    data = yaml.safe_load(path.read_text())
-                except (OSError, TypeError, ValueError, yaml.YAMLError) as e:
-                    logger.warning("health_config_unreadable", path=str(path), error=str(e))
+                data = yaml.safe_load(path.read_text())
+                if not data or not data.get("enabled", True):
                     continue
-                if not isinstance(data, dict) or not data.get("enabled", True):
-                    continue
-                sid = str(data.get("id") or path.stem)
+                sid = path.stem
                 if source_ids and sid not in source_ids:
                     continue
 
@@ -265,13 +238,7 @@ class HealthChecker:
                 entry = {"source_id": sid, "url": url, "reachable": False, "status_code": None, "error": None}
                 try:
                     # A webcal(s):// feed is fetched over https; check the same URL.
-                    target_url = http_url(url)
-                    fetch_method = (data.get("fetch") or {}).get("method", "")
-                    check_robots = fetch_method != "api" and not _is_google_public_ical(target_url)
-                    headers = {"User-Agent": user_agent()}
-                    resp = await gate.head(client, target_url, check_robots=check_robots, headers=headers)
-                    if resp.status_code == 405:
-                        resp = await gate.get(client, target_url, check_robots=check_robots, headers=headers)
+                    resp = await gate.head(client, http_url(url), headers={"User-Agent": user_agent()})
                     entry["status_code"] = resp.status_code
                     entry["reachable"] = resp.status_code < 400
                 except Exception as e:
@@ -318,7 +285,7 @@ class HealthChecker:
             actions.append({"action": "investigate", "sources": sources, "reason": "Timeouts — may need longer timeout or site is slow"})
 
         return {
-            "generated_at": datetime.now(UTC).isoformat(),
+            "generated_at": datetime.now(timezone.utc).isoformat(),
             "total_sources": stats.get("total_sources", 0),
             "healthy": stats.get("healthy", 0),
             "failing": stats.get("failing", 0),

@@ -390,7 +390,33 @@ Source events went stale         → No new events in 14     → "Check if sourc
 
 #### Claude Code Invocation Pattern for Healing
 
-`diagnoser.py` pre-fetches the source URL through `FetchGate` (enforcing `robots.txt`, SSRF checks, and response byte caps) and pipes the prompt over `stdin` to `claude -p --tools "" --output-format json`, returning a JSON object on `stdout` (`action`, `reason`, `config_yaml`). If `action` is `update_config`, `healer.py` validates the proposed YAML with a dry-run before writing it to disk.
+```bash
+claude -p "
+CONTEXT: You are maintaining the Hobby Events platform.
+Read README.md for project rules.
+
+PROBLEM: Source '$SOURCE_ID' has failed 3 consecutive runs.
+
+EVIDENCE:
+- Last 3 error logs: $ERROR_LOGS
+- Current config: $CONFIG_YAML
+- Last successful fetch was $DAYS_AGO days ago
+- Page hash changed: $HASH_CHANGED
+
+TASK:
+1. Diagnose the root cause
+2. If fixable: generate an updated config YAML
+3. If site is down: disable the source
+4. If ambiguous: write a one-line summary for the human digest
+
+OUTPUT: Write your action to /tmp/healing-result.json with fields:
+  action: 'update_config' | 'disable' | 'flag_human' | 'no_action'
+  config_yaml: (if update_config)
+  reason: (always)
+" --allowedTools "Read,Bash(curl *),Bash(cat *)" --output-format json
+```
+
+The orchestrator reads `/tmp/healing-result.json` and applies the action. If `action` is `update_config`, it validates the new config with a dry-run before swapping it in. If it's `flag_human`, it adds it to the daily digest.
 
 ### Level 3: Novel Problem Investigation (full Claude Code session)
 

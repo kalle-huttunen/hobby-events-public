@@ -15,10 +15,6 @@ fts_config: simple
 
 # Discovery patterns
 discovery:
-  date_patterns:
-    - '\d{1,2}\.\d{1,2}\.(?:202[5-9])?'    # 15.06.2026 or 15.6.
-    - '202[5-9]-\d{2}-\d{2}'                 # 2026-06-15
-
   event_paths:
     - /sundmused
     - /sundmused/
@@ -75,6 +71,7 @@ discovery:
     - viimsi
     - rae
     - saku
+    - saue
     - kehtna
     - kohila
     - kose
@@ -82,7 +79,7 @@ discovery:
     - luunja
     - tartu-vald
     - kastre
-    - noo
+    - nouvo
     - otepaa
     - toila
     - jogeva
@@ -130,12 +127,18 @@ discovery:
     music: [muusika, kontsert, koor, orkester, muusikakool]
     outdoor: [matk, matkamine, seiklusklubi, orienteerumine]
 
-# Date parsing — Estonian month names
+# Date parsing
+# A numeric date with dots or slashes is day, month, year: 1.6.2026 and
+# 1/6/2026 are 1 June 2026.
+date_order: dmy
+yearless_past_days: 60
+
+# Estonian month names
 months:
   jaanuar: 1
   veebruar: 2
-  märts: 3
   marts: 3
+  märts: 3
   aprill: 4
   mai: 5
   juuni: 6
@@ -223,7 +226,6 @@ category_keywords:
     - running
     - rattasõit
     - cycling
-    - ronimine
     - ronimise
     - climbing
     - crossfit

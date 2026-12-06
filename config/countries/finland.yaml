@@ -13,10 +13,6 @@ fts_config: finnish
 
 # Discovery patterns
 discovery:
-  date_patterns:
-    - '\d{1,2}\.\d{1,2}\.(?:202[5-9])?'    # 15.6.2026 or 15.6.
-    - '202[5-9]-\d{2}-\d{2}'                 # 2026-06-15
-
   event_paths:
     - /tapahtumat
     - /tapahtumat/
@@ -52,19 +48,12 @@ discovery:
     outdoor: [retkeilyseura, partio, suunnistusseura, melontaseura]
 
 # Date parsing
+# A numeric date with dots or slashes is day, month, year: 1.6.2026 and
+# 1/6/2026 are 1 June 2026.
+date_order: dmy
+yearless_past_days: 60
+
 months:
-  tammikuuta: 1
-  helmikuuta: 2
-  maaliskuuta: 3
-  huhtikuuta: 4
-  toukokuuta: 5
-  kesäkuuta: 6
-  heinäkuuta: 7
-  elokuuta: 8
-  syyskuuta: 9
-  lokakuuta: 10
-  marraskuuta: 11
-  joulukuuta: 12
   tammikuu: 1
   helmikuu: 2
   maaliskuu: 3
@@ -89,6 +78,19 @@ months:
   loka: 10
   marras: 11
   joulu: 12
+  # Partitive, the form a date is written in: "15. kesäkuuta 2026"
+  tammikuuta: 1
+  helmikuuta: 2
+  maaliskuuta: 3
+  huhtikuuta: 4
+  toukokuuta: 5
+  kesäkuuta: 6
+  heinäkuuta: 7
+  elokuuta: 8
+  syyskuuta: 9
+  lokakuuta: 10
+  marraskuuta: 11
+  joulukuuta: 12
 
 # City normalization
 city_variants:

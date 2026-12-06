@@ -2,14 +2,16 @@
 
 from __future__ import annotations
 
-from events.outreach.mailer import _extract_source_id, _extract_urls
+
 from events.outreach.models import (
-    EmailDraft,
     OutreachStatus,
     OutreachTarget,
+    EmailDraft,
     RawReply,
     ReplyResult,
 )
+from events.outreach.mailer import _extract_source_id, _extract_urls
+
 
 # ---------------------------------------------------------------------------
 # Model tests

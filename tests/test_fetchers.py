@@ -4,29 +4,27 @@ from __future__ import annotations
 
 import json
 import threading
-from datetime import date as _date
-from datetime import timedelta as _timedelta
+from datetime import date as _date, timedelta as _timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import ClassVar
 from unittest.mock import patch
-from urllib.parse import parse_qs as _parse_qs
-from urllib.parse import urlsplit as _urlsplit
-
-import httpx
+from urllib.parse import parse_qs as _parse_qs, urlsplit as _urlsplit
 import pytest
+import httpx
 from structlog.testing import capture_logs
 
 from events.config import user_agent
-from events.extractors.ical import IcalExtractor
+from events.models import SourceConfig
+from events.fetchers.http import HttpFetcher
 from events.fetchers.api import ApiFetcher
 from events.fetchers.base import FetchResult
-from events.fetchers.gate import RobotsDisallowed, gate
-from events.fetchers.http import HttpFetcher
+from events.extractors.ical import IcalExtractor
 from events.fetchers.ical import IcalFetcher
 from events.fetchers.playwright import PlaywrightFetcher
+from events.fetchers.gate import RobotsDisallowed, gate
 from events.healing.detector import HEALABLE_CATEGORIES
 from events.maintenance import categorize_error
-from events.models import SourceConfig
+
 
 # ---------------------------------------------------------------------------
 # Mock transport for httpx
@@ -720,7 +718,6 @@ class _RecordingHandler(BaseHTTPRequestHandler):
 async def test_playwright_browser_sends_the_configured_user_agent(monkeypatch):
     # Starts real Chromium: the other Playwright tests replace _render.
     monkeypatch.setenv("EVENTS_CONTACT", "ops@events.example")
-    monkeypatch.setenv("EVENTS_ALLOW_PRIVATE_URLS", "1")
     _RecordingHandler.seen = []
     server = ThreadingHTTPServer(("127.0.0.1", 0), _RecordingHandler)
     thread = threading.Thread(target=server.serve_forever, daemon=True)

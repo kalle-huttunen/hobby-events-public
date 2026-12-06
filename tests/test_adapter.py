@@ -201,9 +201,9 @@ async def test_extraction_error_is_recorded_and_page_is_retried_next_run():
     assert result.errors and "extraction exploded" in result.errors[0]
     runs = db.runs()
     assert len(runs) == 1 and runs[0]["success"] is False
-    # Changed hash is only stored after extraction and storage succeed
-    assert db.count("update_page_hash") == 0
-    assert "a" not in db.hashes
+    assert db.calls["update_page_hash"] == [(("a", page_hash(config), True), {})]
+    assert db.calls["clear_page_hash"] == [(("a",), {})]
+    assert db.hashes["a"] == ""
 
 
 @pytest.mark.asyncio
@@ -255,23 +255,20 @@ async def test_processing_error_stays_inside_the_source():
 
 
 @pytest.mark.asyncio
-async def test_storage_error_leaves_hash_unwritten_so_the_next_run_extracts_again():
+async def test_storage_error_clears_the_hash_so_the_next_run_extracts_again():
     config = make_config("a")
     db = FakeDb(upsert_fails_for={"a"})
     extractor = FakeExtractor()
     reg = make_registry([config], db=db, extractor=extractor)
     result = await reg.run_source("a")
     assert "database went away" in result.errors[0]
-    assert result.new_count == 0
-    assert result.error_count == 1
-    assert db.count("update_page_hash") == 0
-    assert "a" not in db.hashes
+    assert db.calls["clear_page_hash"] == [(("a",), {})]
+    assert db.hashes["a"] == ""
 
     db.upsert_fails_for = set()
     second = await reg.run_source("a")
     assert extractor.calls == ["a", "a"]   # not skipped as unchanged
     assert second.errors == [] and second.raw_count == 1
-    assert db.hashes["a"] == page_hash(config)
 
 
 @pytest.mark.asyncio
@@ -307,12 +304,12 @@ async def test_storage_error_keeps_the_hash_for_non_llm_methods():
 
 
 @pytest.mark.asyncio
-async def test_storage_error_does_not_stop_later_sources():
-    db = FakeDb(upsert_fails_for={"a"})
+async def test_failing_hash_clear_after_a_storage_error_is_logged_not_raised():
+    db = FakeDb(upsert_fails_for={"a"}, clear_fails=True)
     reg = make_registry([make_config("a"), make_config("b")], db=db,
                         extractor=FakeExtractor(events={"b": [raw_event("Toinen")]}))
     results = await reg.run_many(["a", "b"])
-    assert "a" not in db.hashes
+    assert db.count("clear_page_hash") == 1
     assert "database went away" in results[0].errors[0]
     assert results[1].errors == [] and results[1].new_count == 1
     assert [r["source_id"] for r in db.runs()] == ["a", "b"]
@@ -479,9 +476,10 @@ async def test_auto_disable_skips_infrastructure_failures(tmp_path):
 
 
 @pytest.mark.asyncio
-async def test_unreadable_llm_answer_fails_the_run_and_does_not_store_hash(tmp_path):
-    # An unreadable answer must not persist the new hash, so the next run
-    # extracts the page again, and three such runs in a row switch the source off.
+async def test_unreadable_llm_answer_fails_the_run_and_clears_the_hash(tmp_path):
+    # The hash is written before extraction; an unreadable answer must clear it,
+    # so the next run extracts the page again, and three such runs in a row
+    # switch the source off (it is not an API fault).
     from events.extractors.llm import LlmError
 
     class Unreadable:
@@ -494,8 +492,8 @@ async def test_unreadable_llm_answer_fails_the_run_and_does_not_store_hash(tmp_p
     result = await reg.run_source("a")
     assert result.errors == ["llm_error: unreadable answer: Expecting value"]
     assert db.runs()[0]["success"] is False
-    assert db.count("update_page_hash") == 0
-    assert "a" not in db.hashes
+    assert db.calls["clear_page_hash"] == [(("a",), {})]
+    assert db.hashes["a"] == ""
 
     (tmp_path / "a.yaml").write_text(yaml.dump({"id": "a", "enabled": True}))
     rows = [{"source_id": "a", "consecutive_failures": 3, "last_errors": result.errors}]

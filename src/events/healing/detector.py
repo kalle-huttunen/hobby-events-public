@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 import structlog
@@ -10,7 +10,6 @@ import yaml
 
 from events.db import EventDatabase
 from events.maintenance import categorize_error
-
 from .models import HealCandidate
 
 logger = structlog.get_logger()
@@ -20,21 +19,6 @@ HEALABLE_CATEGORIES = {"parse", "http_404", "http_403", "ssl", "unknown"}
 
 # Error categories that mean the site is unreachable (not fixable by config changes)
 SITE_DOWN_CATEGORIES = {"timeout", "dns", "connection", "http_5xx"}
-
-
-def _build_config_index(config_dir: Path) -> dict[str, Path]:
-    index: dict[str, Path] = {}
-    if not config_dir.exists():
-        return index
-    for path in sorted(config_dir.glob("*.yaml")):
-        try:
-            data = yaml.safe_load(path.read_text())
-        except (OSError, TypeError, ValueError, yaml.YAMLError):
-            continue
-        if isinstance(data, dict):
-            sid = str(data.get("id") or path.stem)
-            index[sid] = path
-    return index
 
 
 async def find_heal_candidates(
@@ -76,24 +60,20 @@ async def find_heal_candidates(
     # Check page hash status for these sources
     source_ids = [r["source_id"] for r in healable]
     hash_status = await db.get_page_hash_status(source_ids)
-    config_index = _build_config_index(config_dir)
 
     # Build candidates with priority scoring
-    now = datetime.now(UTC)
+    now = datetime.now(timezone.utc)
     candidates = []
     for row in healable:
         sid = row["source_id"]
-        config_path = config_index.get(sid) or (config_dir / f"{sid}.yaml")
+        config_path = config_dir / f"{sid}.yaml"
 
         # Skip if config file doesn't exist or source is disabled
         if not config_path.exists():
             continue
-        try:
-            config_yaml = config_path.read_text()
-            data = yaml.safe_load(config_yaml)
-        except (OSError, TypeError, ValueError, yaml.YAMLError):
-            continue
-        if not isinstance(data, dict) or not data.get("enabled", True):
+        config_yaml = config_path.read_text()
+        data = yaml.safe_load(config_yaml)
+        if not data or not data.get("enabled", True):
             continue
 
         # Determine if page hash changed recently

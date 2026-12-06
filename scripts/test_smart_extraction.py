@@ -4,22 +4,25 @@ from __future__ import annotations
 
 import asyncio
 import time
+import sys
 from pathlib import Path
 
-import structlog
 import yaml
+import structlog
 from rich.console import Console
 from rich.table import Table
 
-from events.extractors.css_template import CssTemplateExtractor
-from events.extractors.jsonld import JsonLdExtractor
-from events.extractors.quality import QualityGate
-from events.extractors.smart import SmartExtractor
-from events.fetchers.http import HttpFetcher
-from events.models import ExtractMethod, SourceConfig
-
 # Suppress noisy logs during testing
 structlog.configure(processors=[structlog.dev.ConsoleRenderer()], wrapper_class=structlog.make_filtering_bound_logger(40))
+
+from events.models import SourceConfig, ExtractMethod
+from events.fetchers.http import HttpFetcher
+from events.fetchers.playwright import PlaywrightFetcher
+from events.extractors.jsonld import JsonLdExtractor
+from events.extractors.css_template import CssTemplateExtractor
+from events.extractors.smart import SmartExtractor
+from events.extractors.quality import QualityGate
+from events.fetchers.base import FetchResult
 
 console = Console()
 
@@ -183,18 +186,19 @@ async def main():
     console.print(table)
 
     # Summary
-    console.print("\n[bold]Summary:[/bold]")
+    console.print(f"\n[bold]Summary:[/bold]")
     console.print(f"  Sites tested: {len(results)}")
     for status, count in sorted(status_counts.items(), key=lambda x: -x[1]):
         console.print(f"  {status}: {count}")
 
-    if method_counts and results:
-        console.print("\n[bold]Free extraction methods that worked:[/bold]")
+    if method_counts:
+        console.print(f"\n[bold]Free extraction methods that worked:[/bold]")
         for method, count in sorted(method_counts.items(), key=lambda x: -x[1]):
             pct = count / len(results) * 100
             console.print(f"  {method}: {count} sites ({pct:.0f}%)")
 
         free_methods = sum(v for k, v in method_counts.items() if k != "llm")
+        total_ok = sum(method_counts.values())
         console.print(f"\n[bold green]Free extraction success rate: {free_methods}/{len(results)} ({free_methods/len(results)*100:.0f}%)[/bold green]")
         console.print(f"[bold]Would need LLM: {len(results) - free_methods}/{len(results)} ({(len(results) - free_methods)/len(results)*100:.0f}%)[/bold]")
 

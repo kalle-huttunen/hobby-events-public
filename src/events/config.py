@@ -3,38 +3,22 @@
 from __future__ import annotations
 
 import os
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
 # .env loading (once, at import time)
 # ---------------------------------------------------------------------------
 
-def _parse_env_value(raw: str) -> str:
-    """Strip surrounding quotes and unquoted trailing `# comments` from a .env value."""
-    val = raw.strip()
-    if val and val[0] in ("'", '"'):
-        quote = val[0]
-        end = val.find(quote, 1)
-        if end != -1:
-            return val[1:end]
-    if " #" in val:
-        val = val.split(" #", 1)[0].rstrip()
-    return val
-
-
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 _env_path = _PROJECT_ROOT / ".env"
-if not _env_path.exists() and (Path.cwd() / ".env").exists():
-    _env_path = Path.cwd() / ".env"
 
 if _env_path.exists():
     for line in _env_path.read_text().splitlines():
         line = line.strip()
         if line and not line.startswith("#") and "=" in line:
             key, _, value = line.partition("=")
-            key = key.removeprefix("export ")
-            os.environ.setdefault(key.strip(), _parse_env_value(value))
+            os.environ.setdefault(key.strip(), value.strip())
 
 
 # ---------------------------------------------------------------------------
@@ -46,7 +30,7 @@ DEFAULT_DSN = "postgresql://events:events@localhost:5432/hobby_events"
 
 def get_dsn(override: str | None = None) -> str:
     """Resolve database DSN: explicit override > DATABASE_URL env > default."""
-    return override or os.environ.get("DATABASE_URL", "").strip() or DEFAULT_DSN
+    return override or os.environ.get("DATABASE_URL", DEFAULT_DSN)
 
 
 # ---------------------------------------------------------------------------
@@ -106,6 +90,14 @@ def concurrency() -> int:
 def playwright_concurrency() -> int:
     """Browsers open at the same time."""
     return env_int("EVENTS_PLAYWRIGHT_CONCURRENCY", 1)
+
+
+def embed_batch_size() -> int:
+    """Stored events `events recompute-embeddings` reads, embeds and writes in one transaction."""
+    value = env_int("EVENTS_EMBED_BATCH_SIZE", 1000)
+    if value < 1:
+        raise ValueError(f"EVENTS_EMBED_BATCH_SIZE must be 1 or more, got {value}")
+    return value
 
 
 # ---------------------------------------------------------------------------
@@ -184,19 +176,8 @@ def llm_max_tokens(model: str | None = None) -> int:
 # Paths
 # ---------------------------------------------------------------------------
 
-def _resolve_config_subdir(env_var: str, *parts: str) -> Path:
-    override = os.environ.get(env_var, "").strip()
-    if override:
-        return Path(override)
-    project_path = _PROJECT_ROOT.joinpath(*parts)
-    if project_path.exists():
-        return project_path
-    cwd_path = Path.cwd().joinpath(*parts)
-    return cwd_path if cwd_path.exists() else project_path
-
-
-CONFIG_DIR = _resolve_config_subdir("EVENTS_CONFIG_DIR", "config", "sources")
-COUNTRY_DIR = _resolve_config_subdir("EVENTS_COUNTRY_DIR", "config", "countries")
+CONFIG_DIR = _PROJECT_ROOT / "config" / "sources"
+COUNTRY_DIR = _PROJECT_ROOT / "config" / "countries"
 
 
 # ---------------------------------------------------------------------------
@@ -208,8 +189,8 @@ def time_ago(dt: datetime | None) -> str:
     if dt is None:
         return "-"
     if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=UTC)
-    delta = datetime.now(UTC) - dt
+        dt = dt.replace(tzinfo=timezone.utc)
+    delta = datetime.now(timezone.utc) - dt
     secs = int(delta.total_seconds())
     if secs < 60:
         return f"{secs}s ago"

@@ -7,14 +7,11 @@ import json
 from pathlib import Path
 from urllib.parse import urlparse
 
-import httpx
 import yaml
+import httpx
 from bs4 import BeautifulSoup
 from rich.console import Console
 from rich.table import Table
-
-from events.config import user_agent
-from events.fetchers.gate import gate
 
 console = Console()
 
@@ -22,7 +19,7 @@ console = Console()
 async def check_jsonld(client: httpx.AsyncClient, url: str, name: str) -> dict | None:
     """Check a URL for JSON-LD Event data."""
     try:
-        resp = await gate.get(client, url, headers={"User-Agent": user_agent()})
+        resp = await client.get(url)
         if resp.status_code >= 400:
             return None
 
@@ -137,10 +134,9 @@ async def main():
         console.print(table)
 
     total_events = sum(h["events"] for h in hits)
-    hit_rate = (len(hits) / checked * 100) if checked else 0.0
     console.print(f"\n[bold]Scanned:[/bold] {checked} domains")
     console.print(f"[bold green]Found JSON-LD:[/bold green] {len(hits)} sites with {total_events} events")
-    console.print(f"[bold]Hit rate:[/bold] {hit_rate:.1f}%")
+    console.print(f"[bold]Hit rate:[/bold] {len(hits)/checked*100:.1f}%")
 
 
 if __name__ == "__main__":

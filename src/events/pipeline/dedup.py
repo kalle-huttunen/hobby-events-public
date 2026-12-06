@@ -13,6 +13,12 @@ from events.models import NormalizedEvent, legacy_dedup_key
 logger = structlog.get_logger()
 
 
+def embedding_text(title: str, description: str | None) -> str:
+    """The text an event's embedding is computed from, in the pipeline and in
+    `events recompute-embeddings` alike."""
+    return f"{title} {description or ''}"
+
+
 class Deduplicator:
     """
     Multi-stage deduplication.
@@ -100,11 +106,10 @@ class Deduplicator:
         for candidate in candidates:
             if not self._can_be_same_event(event, candidate):
                 continue
-            # Check time proximity (skip when either event is all-day)
-            if not (event.is_all_day or candidate.is_all_day):
-                time_diff = abs((event.starts_at - candidate.starts_at).total_seconds())
-                if time_diff > self.time_window.total_seconds():
-                    continue
+            # Check time proximity
+            time_diff = abs((event.starts_at - candidate.starts_at).total_seconds())
+            if time_diff > self.time_window.total_seconds():
+                continue
 
             # Title similarity (Jaccard on word tokens)
             sim = self._title_similarity(event.title, candidate.title)
@@ -137,10 +142,9 @@ class Deduplicator:
         for candidate in candidates:
             if not self._can_be_same_event(event, candidate):
                 continue
-            if not (event.is_all_day or candidate.is_all_day):
-                time_diff = abs((event.starts_at - candidate.starts_at).total_seconds())
-                if time_diff > self.time_window.total_seconds():
-                    continue
+            time_diff = abs((event.starts_at - candidate.starts_at).total_seconds())
+            if time_diff > self.time_window.total_seconds():
+                continue
 
             sim = self._title_similarity(event.title, candidate.title)
             if sim >= self.fuzzy_threshold:
@@ -164,23 +168,15 @@ class Deduplicator:
         dropped as a copy of the first one stored.
         """
         try:
-            text = f"{event.title} {event.description or ''}"
-            embedding = await self._embedder.embed(text)
-            if not embedding or not any(embedding):
-                return None
+            embedding = await self._embedder.embed(embedding_text(event.title, event.description))
 
-            kwargs: dict = {
-                "embedding": embedding,
-                "city": event.city,
-                "starts_at": event.starts_at,
-                "is_all_day": event.is_all_day,
-                "threshold": self.embedding_threshold,
-            }
-            if event.timezone:
-                from zoneinfo import ZoneInfo
-
-                kwargs["tz"] = ZoneInfo(event.timezone)
-            similar = await self._db.find_similar_events(**kwargs)
+            similar = await self._db.find_similar_events(
+                embedding=embedding,
+                city=event.city,
+                starts_at=event.starts_at,
+                is_all_day=event.is_all_day,
+                threshold=self.embedding_threshold,
+            )
 
             if similar:
                 best = similar[0]
@@ -215,14 +211,15 @@ class Deduplicator:
     @staticmethod
     def _date_city_key(event: NormalizedEvent) -> str:
         """Key for fuzzy matching: date + normalized city."""
-        return f"{event.starts_at.date().isoformat()}|{event.city.strip().lower()}"
+        return f"{event.starts_at.date().isoformat()}|{event.city.lower()}"
 
     @staticmethod
     def _title_similarity(a: str, b: str) -> float:
-        """Jaccard similarity on word tokens, with Finnish/Estonian/English normalization."""
+        """Jaccard similarity on word tokens, with Finnish-aware normalization."""
         def tokenize(s: str) -> set[str]:
             s = s.lower()
-            noise = {"ja", "tai", "sekä", "või", "ning", "och", "eller", "and", "or", "the"}
+            # Remove common noise words (Finnish + English)
+            noise = {"ja", "tai", "sekä", "and", "or", "the", "-", "–", "/", "|"}
             tokens = set(re.findall(r"\w+", s))
             return tokens - noise
 

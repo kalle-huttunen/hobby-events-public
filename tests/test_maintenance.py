@@ -12,7 +12,7 @@ import yaml
 
 from events.adapter import AdapterRegistry
 from events.db import EventDatabase
-from events.maintenance import HealthChecker, categorize_error
+from events.maintenance import categorize_error, HealthChecker
 
 
 class TestCategorizeError:
@@ -121,9 +121,8 @@ class TestCheckUrls:
         # IcalFetcher fetches webcal:// and webcals:// over https, so the URL
         # check must too; httpx refuses the raw scheme and the source would be
         # reported unreachable although the pipeline fetches it fine.
-        from unittest.mock import patch
-
         import httpx
+        from unittest.mock import patch
 
         (tmp_path / "cal.yaml").write_text(
             f"id: cal\nname: Cal\nurl: {scheme}://club.example/cal.ics\n"

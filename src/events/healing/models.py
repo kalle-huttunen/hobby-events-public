@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import datetime
 from enum import Enum
 from pathlib import Path
+from typing import Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 
 class HealAction(str, Enum):
@@ -20,10 +21,10 @@ class HealCandidate(BaseModel):
     """A source that may need healing."""
     source_id: str
     consecutive_failures: int
-    last_errors: list[str] = Field(default_factory=list)
+    last_errors: list[str] = []
     error_category: str = "unknown"
     page_hash_changed: bool = False
-    last_successful_run: datetime | None = None
+    last_successful_run: Optional[datetime] = None
     config_path: Path
     config_yaml: str
     source_url: str = ""
@@ -34,12 +35,12 @@ class HealResult(BaseModel):
     source_id: str
     action: HealAction
     reason: str = ""
-    new_config_yaml: str | None = None
-    dry_run_passed: bool | None = None
-    dry_run_events: int | None = None
-    claude_output: str | None = None
+    new_config_yaml: Optional[str] = None
+    dry_run_passed: Optional[bool] = None
+    dry_run_events: Optional[int] = None
+    claude_output: Optional[str] = None
     duration_seconds: float = 0.0
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(UTC))
+    timestamp: datetime = datetime.now()
 
 
 class HealingReport(BaseModel):
@@ -47,8 +48,7 @@ class HealingReport(BaseModel):
     started_at: datetime
     completed_at: datetime
     candidates_found: int = 0
-    healed: list[HealResult] = Field(default_factory=list)
-    disabled: list[HealResult] = Field(default_factory=list)
-    failed: list[HealResult] = Field(default_factory=list)
-    skipped: list[HealResult] = Field(default_factory=list)
-    flagged: list[HealResult] = Field(default_factory=list)
+    healed: list[HealResult] = []
+    failed: list[HealResult] = []
+    skipped: list[HealResult] = []
+    flagged: list[HealResult] = []

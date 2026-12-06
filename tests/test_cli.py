@@ -120,8 +120,6 @@ class RecomputeDb:
 
 
 def _recompute(args: list[str], zone: list[str] | None = None, **found):
-    import re
-
     from typer.testing import CliRunner
 
     from events.cli import app
@@ -132,16 +130,11 @@ def _recompute(args: list[str], zone: list[str] | None = None, **found):
     RecomputeDb.calls = []
     zone = ["--timezone", "Europe/Helsinki"] if zone is None else zone
     with patch("events.db.EventDatabase", RecomputeDb):
-        res = CliRunner().invoke(
+        return CliRunner().invoke(
             app,
             ["recompute-dedup-keys", "--dsn", "postgresql://unused", *zone, *args],
             env={"NO_COLOR": "1", "TERM": "dumb"},
         )
-    # Strip any ANSI escape sequences injected when FORCE_COLOR/GITHUB_ACTIONS is set
-    res.stdout_bytes = re.sub(rb"\x1b\[[0-9;]*m", b"", res.stdout_bytes)
-    if res.stderr_bytes:
-        res.stderr_bytes = re.sub(rb"\x1b\[[0-9;]*m", b"", res.stderr_bytes)
-    return res
 
 
 def test_recompute_dedup_keys_dry_run_reports_what_would_change():
@@ -240,3 +233,65 @@ def test_recompute_dedup_keys_gives_no_delete_for_a_collision_it_cannot_explain(
     assert out.exit_code == 1
     assert "id 4 (key of neither form)" in out.output
     assert "DELETE" not in out.output
+
+
+class EmbedDb:
+    result = None
+    calls: ClassVar[list[dict]] = []
+
+    def __init__(self, dsn: str) -> None: ...
+
+    async def connect(self) -> None: ...
+
+    async def close(self) -> None: ...
+
+    async def recompute_embeddings(self, apply: bool, batch_size: int):
+        EmbedDb.calls.append({"apply": apply, "batch_size": batch_size})
+        EmbedDb.result.applied = apply
+        return EmbedDb.result
+
+
+def _recompute_embeddings(args: list[str], **found):
+    from typer.testing import CliRunner
+
+    from events.cli import app
+    from events.db import EmbeddingRecompute
+
+    EmbedDb.result = EmbeddingRecompute(**found)
+    EmbedDb.calls = []
+    with patch("events.db.EventDatabase", EmbedDb):
+        return CliRunner().invoke(app, ["recompute-embeddings", "--dsn", "postgresql://unused", *args])
+
+
+def test_recompute_embeddings_dry_run_counts_and_writes_nothing(monkeypatch):
+    monkeypatch.delenv("EVENTS_EMBED_BATCH_SIZE", raising=False)
+    out = _recompute_embeddings(["--dry-run"], rows=5, changed=3, empty=1)
+    assert out.exit_code == 0, out.output
+    assert "5 rows read: 3 would get the current embedding (1 had none), 2 already have it" in out.output
+    assert EmbedDb.calls == [{"apply": False, "batch_size": 1000}]
+
+
+def test_recompute_embeddings_real_run_reports_the_rows_it_changed(monkeypatch):
+    monkeypatch.delenv("EVENTS_EMBED_BATCH_SIZE", raising=False)
+    out = _recompute_embeddings([], rows=5, changed=3, empty=1)
+    assert out.exit_code == 0, out.output
+    assert "5 rows read: 3 changed (1 had none), 2 already have it" in out.output
+    assert EmbedDb.calls == [{"apply": True, "batch_size": 1000}]
+
+
+def test_recompute_embeddings_takes_the_batch_size_from_the_environment(monkeypatch):
+    monkeypatch.setenv("EVENTS_EMBED_BATCH_SIZE", "250")
+    assert _recompute_embeddings([], rows=0).exit_code == 0
+    assert EmbedDb.calls == [{"apply": True, "batch_size": 250}]
+
+
+def test_recompute_embeddings_batch_size_option_wins_over_the_environment(monkeypatch):
+    monkeypatch.setenv("EVENTS_EMBED_BATCH_SIZE", "250")
+    assert _recompute_embeddings(["--batch-size", "10"], rows=0).exit_code == 0
+    assert EmbedDb.calls == [{"apply": True, "batch_size": 10}]
+
+
+def test_recompute_embeddings_refuses_a_batch_size_below_one():
+    out = _recompute_embeddings(["--batch-size", "0"], rows=0)
+    assert out.exit_code == 2
+    assert EmbedDb.calls == []

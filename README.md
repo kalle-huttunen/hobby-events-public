@@ -66,9 +66,9 @@ events run -j 10                    # Fetch and extract 10 sources at once (defa
 
 ### How a run proceeds
 
-`events run` takes sources in batches of `EVENTS_CONCURRENCY` (default 5, or `--concurrency`/`-j`). The sources of a batch fetch and extract at the same time. The batch is then normalized, deduplicated, geocoded and stored one source at a time, in the order of the source list, so which source keeps a shared event never depends on timing. The next batch starts after that. Geocoding stays serial and runs only on non-duplicate events.
+`events run` takes sources in batches of `EVENTS_CONCURRENCY` (default 5, or `--concurrency`/`-j`). The sources of a batch fetch and extract at the same time. The batch is then normalized, geocoded, deduplicated and stored one source at a time, in the order of the source list, so which source keeps a shared event never depends on timing. The next batch starts after that. Geocoding stays serial.
 
-Every run of an enabled source is recorded in `source_runs`, failed fetches and failed extractions included. A page that has not changed since the last run is recorded as a successful run with zero events. `llm` and `smart` sources skip extraction when the page hash is unchanged; a new hash is persisted only after extraction and database storage succeed.
+Every run of an enabled source is recorded in `source_runs`, failed fetches and failed extractions included. A page that has not changed since the last run is recorded as a successful run with zero events. `llm` and `smart` sources skip extraction when the page hash is unchanged; when extraction or storing fails, the hash written in that run is cleared so the next run extracts the page again.
 
 The LLM extractor uses Claude Haiku 5.5 (`claude-haiku-5-5`, effort `low`) by default. `EVENTS_LLM_MODEL=claude-haiku-4-5-20251001` goes back to Haiku 4.5. A failed LLM call is an error on the source (`llm_error: ...`), never "no events".
 
@@ -80,7 +80,7 @@ The LLM extractor uses Claude Haiku 5.5 (`claude-haiku-5-5`, effort `low`) by de
 events generate-config https://example-gym.fi/events --name "Example Gym"
 ```
 
-This builds a starter YAML config from the URL (defaulting to `enabled: false`). Review and adjust it before enabling.
+This fetches the page and produces a starter YAML config. Review and adjust it.
 
 ### Option 2: Manual config
 
@@ -188,9 +188,14 @@ hobby-events/
 ├── src/events/
 │   ├── models.py             # Pydantic models (SourceConfig, RawEvent, NormalizedEvent)
 │   ├── adapter.py            # Central registry + pipeline orchestration
+│   ├── api.py                # FastAPI search and event API
 │   ├── cli.py                # Typer CLI
-│   ├── db.py                 # PostgreSQL + PostGIS operations
+│   ├── country.py            # Country config loader (locale, FTS, timezone)
+│   ├── db.py                 # PostgreSQL + PostGIS + pgvector operations
+│   ├── maintenance.py        # Source inventory and health maintenance
 │   ├── config_generator.py   # Config YAML from a page analysis
+│   ├── discovery/            # Autonomous source discovery, classification, onboarding
+│   ├── expansion/            # Municipality calendar scanner
 │   ├── healing/
 │   │   ├── detector.py       # Find sources with chronic healable failures
 │   │   ├── diagnoser.py      # Claude Code headless diagnosis
@@ -218,7 +223,7 @@ hobby-events/
 │   │   └── json_map.py       # API field mapping
 │   └── pipeline/
 │       ├── normalize.py      # Date parsing, city normalization, categorization
-│       ├── dedup.py          # Exact + fuzzy deduplication
+│       ├── dedup.py          # Exact, fuzzy, and trigram embedding deduplication
 │       └── geocode.py        # Nominatim geocoding with caching
 ├── tests/
 ├── docker-compose.yaml       # PostgreSQL + PostGIS for local dev
@@ -278,12 +283,12 @@ For a production deployment:
 1. **Scheduler**: Replace cron with a proper job queue (e.g., Celery, Temporal, or cloud-native like Cloud Run Jobs)
 2. **Monitoring**: Alert on source failures (broken HTML, API changes, 404s)
 3. **Rate limiting**: The per-host delay and the robots.txt answers live in one process. Several workers need a shared limiter (e.g., in Redis or PostgreSQL)
-4. **Embedding model**: Swap the local character trigram vectors (`Embedder`) for a learned multilingual embedding model stored in the existing pgvector column
+4. **Geocoding cache**: Move from in-memory to database-backed cache
 5. **Admin UI**: Dashboard showing source health, dedup stats, and a queue for manual review of low-confidence matches
 
 ## How it was built
 
-Built with Claude Code as the coding agent, working to project rules, plans and reviews I wrote and approved. The self-healing step (`src/events/healing/diagnoser.py`) pre-fetches pages through the request gate and invokes headless Claude without shell or file-write tools.
+Built with Claude Code as the coding agent, working to project rules, plans and reviews I wrote and approved. The prompt of the self-healing step (`src/events/healing/diagnoser.py`) points the agent to this README; the private version points to an internal rules file.
 
 ## This repository
 
