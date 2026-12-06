@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from events.extractors.quality import QualityGate, QualityReport
+from events.extractors.quality import QualityGate
 from events.models import RawEvent
 
 

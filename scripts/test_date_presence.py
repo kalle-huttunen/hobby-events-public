@@ -3,24 +3,23 @@
 from __future__ import annotations
 
 import asyncio
-import re
 from pathlib import Path
 from urllib.parse import urlparse
 
-import yaml
 import httpx
+import yaml
 from rich.console import Console
 
-console = Console()
+from events.config import user_agent
+from events.extractors.html_clean import DATE_RE as DATE_PATTERN
+from events.fetchers.gate import gate
 
-DATE_PATTERN = re.compile(
-    r'\b\d{1,2}\.\d{1,2}\.(?:202[4-9]|20[3-9]\d)?\b|\b202[4-9]-\d{2}-\d{2}\b'
-)
+console = Console()
 
 
 async def check_dates(client: httpx.AsyncClient, url: str) -> int | None:
     try:
-        resp = await client.get(url)
+        resp = await gate.get(client, url, headers={"User-Agent": user_agent()})
         if resp.status_code >= 400:
             return None
         return len(DATE_PATTERN.findall(resp.text))
@@ -78,6 +77,9 @@ async def main():
             results["3+_dates"] += 1
 
     total = len(urls)
+    if total == 0:
+        console.print("[yellow]No matching LLM sources found.[/yellow]")
+        return
     console.print(f"[bold]Results ({total} unique domains):[/bold]")
     console.print(f"  0 dates (skip LLM):     [green]{results['0_dates']}[/green] ({results['0_dates']/total*100:.0f}%)")
     console.print(f"  1-2 dates (borderline):  {results['1-2_dates']} ({results['1-2_dates']/total*100:.0f}%)")

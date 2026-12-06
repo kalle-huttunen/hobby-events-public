@@ -4,16 +4,17 @@ from __future__ import annotations
 
 import shutil
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import structlog
 import yaml
 
 from events.db import EventDatabase
-from .detector import find_heal_candidates
+
+from .detector import _build_config_index, find_heal_candidates
 from .diagnoser import diagnose
-from .models import HealAction, HealCandidate, HealResult, HealingReport
+from .models import HealAction, HealCandidate, HealingReport, HealResult
 from .validator import validate_config
 
 logger = structlog.get_logger()
@@ -50,16 +51,16 @@ class SourceHealer:
         """
         start = time.monotonic()
         report = HealingReport(
-            started_at=datetime.now(timezone.utc),
-            completed_at=datetime.now(timezone.utc),
+            started_at=datetime.now(UTC),
+            completed_at=datetime.now(UTC),
         )
 
-        # Step 1: Detect candidates
+        # Step 1: Detect candidates (don't pre-truncate when explicit source_ids are requested)
         candidates = await find_heal_candidates(
             db=self.db,
             config_dir=self.config_dir,
             min_failures=self.min_failures,
-            max_candidates=self.max_heal,
+            max_candidates=10_000 if source_ids else self.max_heal,
         )
 
         # Filter to specific source_ids if requested
@@ -77,7 +78,7 @@ class SourceHealer:
 
         if not candidates:
             logger.info("heal_no_candidates")
-            report.completed_at = datetime.now(timezone.utc)
+            report.completed_at = datetime.now(UTC)
             return report
 
         # Step 2-4: For each candidate: diagnose → validate → apply
@@ -86,6 +87,8 @@ class SourceHealer:
 
             if result.action == HealAction.UPDATE_CONFIG and result.dry_run_passed:
                 report.healed.append(result)
+            elif result.action == HealAction.DISABLE:
+                report.disabled.append(result)
             elif result.action == HealAction.FLAG_HUMAN:
                 report.flagged.append(result)
             elif result.action == HealAction.NO_ACTION:
@@ -93,12 +96,13 @@ class SourceHealer:
             else:
                 report.failed.append(result)
 
-        report.completed_at = datetime.now(timezone.utc)
+        report.completed_at = datetime.now(UTC)
         elapsed = time.monotonic() - start
         logger.info(
             "heal_complete",
             candidates=report.candidates_found,
             healed=len(report.healed),
+            disabled=len(report.disabled),
             failed=len(report.failed),
             flagged=len(report.flagged),
             skipped=len(report.skipped),
@@ -124,24 +128,28 @@ class SourceHealer:
         )
 
         # Step 3: Validate if we got an update_config action
-        if result.action == HealAction.UPDATE_CONFIG and result.new_config_yaml:
-            passed, event_count, errors = await validate_config(
-                result.new_config_yaml,
-                candidate.source_id,
-            )
-            result.dry_run_passed = passed
-            result.dry_run_events = event_count
-
-            if passed and not dry_run:
-                # Step 4: Apply the fix
-                await self._apply_config(candidate, result)
-            elif not passed:
-                result.reason += f" (validation failed: {'; '.join(errors)})"
-                logger.warning(
-                    "heal_validation_failed",
-                    source=candidate.source_id,
-                    errors=errors,
+        if result.action == HealAction.UPDATE_CONFIG:
+            if not result.new_config_yaml or not result.new_config_yaml.strip():
+                result.dry_run_passed = False
+                result.reason = (result.reason + " (missing config_yaml)").strip()
+            else:
+                passed, event_count, errors = await validate_config(
+                    result.new_config_yaml,
+                    candidate.source_id,
                 )
+                result.dry_run_passed = passed
+                result.dry_run_events = event_count
+
+                if passed and not dry_run:
+                    # Step 4: Apply the fix
+                    await self._apply_config(candidate, result)
+                elif not passed:
+                    result.reason += f" (validation failed: {'; '.join(errors)})"
+                    logger.warning(
+                        "heal_validation_failed",
+                        source=candidate.source_id,
+                        errors=errors,
+                    )
 
         elif result.action == HealAction.DISABLE and not dry_run:
             await self._disable_source(candidate, result)
@@ -180,7 +188,7 @@ class SourceHealer:
         config_path = candidate.config_path
         data = yaml.safe_load(config_path.read_text())
         data["enabled"] = False
-        config_path.write_text(yaml.dump(data, allow_unicode=True, sort_keys=False))
+        config_path.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False))
 
         logger.warning(
             "heal_disabled",
@@ -190,17 +198,21 @@ class SourceHealer:
 
     async def _build_candidate(self, source_id: str) -> HealCandidate | None:
         """Build a HealCandidate for a specific source (for forced healing)."""
-        config_path = self.config_dir / f"{source_id}.yaml"
+        config_index = _build_config_index(self.config_dir)
+        config_path = config_index.get(source_id) or (self.config_dir / f"{source_id}.yaml")
         if not config_path.exists():
             return None
 
         config_yaml = config_path.read_text()
-        data = yaml.safe_load(config_yaml)
-        if not data:
+        try:
+            data = yaml.safe_load(config_yaml)
+        except yaml.YAMLError:
+            return None
+        if not isinstance(data, dict):
             return None
 
-        # Get recent errors from DB
-        history = await self.db.get_run_history(source_id, limit=3)
+        # Get recent errors from DB (count consecutive trailing failures)
+        history = await self.db.get_run_history(source_id, limit=10)
         errors = []
         failures = 0
         for run in history:
@@ -208,6 +220,8 @@ class SourceHealer:
                 failures += 1
                 run_errors = run.get("errors") or []
                 errors.extend(run_errors)
+            else:
+                break
 
         from events.maintenance import categorize_error
         category = categorize_error(errors[0]) if errors else "unknown"

@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import hashlib
-from datetime import datetime, date
+import re
+from datetime import datetime
 from enum import Enum
-from typing import Optional
+from urllib.parse import urlparse
+from zoneinfo import ZoneInfo
 
-from pydantic import BaseModel, Field, computed_field, field_validator
+from pydantic import BaseModel, Field, computed_field, field_validator, model_validator
 
 
 class FetchMethod(str, Enum):
@@ -39,42 +41,47 @@ class PaginationType(str, Enum):
 
 class FetchConfig(BaseModel):
     method: FetchMethod
-    headers: dict[str, str] = {}
-    pagination: Optional[PaginationType] = None
+    headers: dict[str, str] = Field(default_factory=dict)
+    pagination: PaginationType | None = None
     max_pages: int = 10
-    wait_selector: Optional[str] = None  # For Playwright: wait for this CSS selector
+    wait_selector: str | None = None  # For Playwright: wait for this CSS selector
 
 
 class ApiConfig(BaseModel):
     """Extra config for API-type sources."""
     base_url: str
     endpoint: str
-    params: dict[str, str] = {}
+    params: dict[str, str] = Field(default_factory=dict)
     response_path: str = "data"  # JSONPath-ish dot notation to the events array
-    field_map: dict[str, str] = {}  # Maps source field names → our schema fields
+    field_map: dict[str, str] = Field(default_factory=dict)  # Maps source field names → our schema fields
+    price_in_cents: bool = False  # Set True when numeric API prices are in cents rather than euros
 
 
 class LocationDefaults(BaseModel):
-    default_city: Optional[str] = None
-    default_lat: Optional[float] = None
-    default_lng: Optional[float] = None
+    default_city: str | None = None
+    default_lat: float | None = None
+    default_lng: float | None = None
     geocode: bool = True
-    country: Optional[str] = None  # e.g. "finland", "estonia" — overrides geocoder default
+    country: str | None = None  # e.g. "finland", "estonia" — overrides geocoder default
 
 
 class TemplateConfig(BaseModel):
     """CSS template extraction config — selectors for event containers and fields."""
     container: str  # CSS selector for each event element
-    fields: dict[str, str] = {}  # field_name -> CSS selector within container
-    date_regex: Optional[str] = None  # Regex to extract dates from text
+    fields: dict[str, str] = Field(default_factory=dict)  # field_name -> CSS selector within container
+    date_regex: str | None = None  # Regex to extract dates from text
 
 
 class ExtractConfig(BaseModel):
     method: ExtractMethod
     hint: str = ""  # Extra instructions for LLM extraction
     schema_version: str = "event_v1"
-    css_selector: Optional[str] = None  # Pre-filter HTML to this selector before LLM
-    template: Optional[TemplateConfig] = None  # For css_template and smart methods
+    css_selector: str | None = None  # Pre-filter HTML to this selector before LLM
+    template: TemplateConfig | None = None  # For css_template and smart methods
+
+
+_SAFE_ID_RE = re.compile(r"^[^\W_][\w.@-]*$")
+_ALLOWED_SOURCE_SCHEMES = frozenset({"http", "https", "webcal", "webcals"})
 
 
 class SourceConfig(BaseModel):
@@ -84,11 +91,29 @@ class SourceConfig(BaseModel):
     url: str
     fetch: FetchConfig
     extract: ExtractConfig
-    api: Optional[ApiConfig] = None
-    location: LocationDefaults = LocationDefaults()
+    api: ApiConfig | None = None
+    location: LocationDefaults = Field(default_factory=LocationDefaults)
     schedule: str = "0 8 * * *"  # Cron expression
     enabled: bool = True
-    tags: list[str] = []  # e.g. ["martial_arts", "fitness"]
+    tags: list[str] = Field(default_factory=list)  # e.g. ["martial_arts", "fitness"]
+
+    @field_validator("id")
+    @classmethod
+    def _validate_id(cls, value: str) -> str:
+        if not _SAFE_ID_RE.fullmatch(value) or ".." in value:
+            raise ValueError(
+                f"Invalid source id {value!r}: must start with an alphanumeric character "
+                "and contain only word characters, '.', '@', or '-' without '..'"
+            )
+        return value
+
+    @field_validator("url")
+    @classmethod
+    def _validate_url(cls, value: str) -> str:
+        parsed = urlparse(value)
+        if parsed.scheme.lower() not in _ALLOWED_SOURCE_SCHEMES or not parsed.netloc:
+            raise ValueError(f"Invalid source URL {value!r}: must use http(s) or webcal(s) with a host")
+        return value
 
 
 # ---------------------------------------------------------------------------
@@ -115,56 +140,85 @@ class EventCategory(str, Enum):
 class RawEvent(BaseModel):
     """Event as extracted from a source, before normalization."""
     title: str
-    description: Optional[str] = None
-    start_date: Optional[str] = None  # Unparsed date string
-    end_date: Optional[str] = None
-    start_time: Optional[str] = None
-    end_time: Optional[str] = None
-    location_name: Optional[str] = None
-    address: Optional[str] = None
-    city: Optional[str] = None
-    price: Optional[str] = None
-    registration_url: Optional[str] = None
-    categories: list[str] = []
-    age_group: Optional[str] = None
-    organizer: Optional[str] = None
-    image_url: Optional[str] = None
-    source_url: Optional[str] = None
-    raw_data: Optional[dict] = None  # Preserve original data for debugging
+    description: str | None = None
+    start_date: str | None = None  # Unparsed date string
+    end_date: str | None = None
+    start_time: str | None = None
+    end_time: str | None = None
+    location_name: str | None = None
+    address: str | None = None
+    city: str | None = None
+    price: str | None = None
+    registration_url: str | None = None
+    categories: list[str] = Field(default_factory=list)
+    age_group: str | None = None
+    organizer: str | None = None
+    image_url: str | None = None
+    source_url: str | None = None
+    raw_data: dict | None = None  # Preserve original data for debugging
+
+    @field_validator("price", mode="before")
+    @classmethod
+    def _coerce_price_to_str(cls, value: object) -> object:
+        if value is None or isinstance(value, str):
+            return value
+        if isinstance(value, bool):
+            return None
+        if isinstance(value, (int, float)):
+            return str(value)
+        return str(value)
 
     @field_validator("categories", mode="before")
     @classmethod
     def _null_categories_are_empty(cls, value: object) -> object:
-        # Extractors (the LLM in particular) send "categories": null for "none".
-        return [] if value is None else value
+        # Extractors (the LLM in particular) send "categories": null or a single string.
+        if value is None:
+            return []
+        if isinstance(value, str):
+            return [value] if value.strip() else []
+        return value
 
 
 class NormalizedEvent(BaseModel):
     """Fully normalized event ready for database insertion."""
     title: str
-    description: Optional[str] = None
+    description: str | None = None
     starts_at: datetime
-    ends_at: Optional[datetime] = None
+    ends_at: datetime | None = None
     is_all_day: bool = False
-    location_name: Optional[str] = None
-    address: Optional[str] = None
+    location_name: str | None = None
+    address: str | None = None
     city: str
-    latitude: Optional[float] = None
-    longitude: Optional[float] = None
-    price_text: Optional[str] = None
-    price_cents: Optional[int] = None  # Lowest price in cents, for filtering
+    latitude: float | None = None
+    longitude: float | None = None
+    price_text: str | None = None
+    price_cents: int | None = None  # Lowest price in cents, for filtering
     is_free: bool = False
-    registration_url: Optional[str] = None
-    categories: list[EventCategory] = []
-    age_group: Optional[str] = None
-    organizer: Optional[str] = None
-    image_url: Optional[str] = None
+    registration_url: str | None = None
+    categories: list[EventCategory] = Field(default_factory=list)
+    age_group: str | None = None
+    organizer: str | None = None
+    image_url: str | None = None
     source_id: str  # Adapter ID
     source_url: str  # Direct link to event on source site
-    source_event_id: Optional[str] = None  # ID from the source if available
+    source_event_id: str | None = None  # ID from the source if available
     # PostgreSQL text search configuration of the source's country (`fts_config`
     # in config/countries/<country>.yaml); "simple" matches words as written.
     fts_config: str = "simple"
+    # IANA time zone of the source's country; used by EventDatabase when converting
+    # naive local wall-clock starts_at/ends_at into TIMESTAMPTZ instants.
+    timezone: str | None = None
+
+    @model_validator(mode="after")
+    def _normalize_wall_clock(self) -> NormalizedEvent:
+        """Keep `starts_at` and `ends_at` as naive local wall-clock when `timezone` is known."""
+        if self.timezone:
+            tz = ZoneInfo(self.timezone)
+            if self.starts_at.tzinfo is not None:
+                self.starts_at = self.starts_at.astimezone(tz).replace(tzinfo=None)
+            if self.ends_at is not None and self.ends_at.tzinfo is not None:
+                self.ends_at = self.ends_at.astimezone(tz).replace(tzinfo=None)
+        return self
 
     @computed_field
     @property
@@ -216,6 +270,7 @@ class PipelineResult(BaseModel):
     normalized_count: int = 0
     new_count: int = 0
     duplicate_count: int = 0
+    skipped_count: int = 0
     error_count: int = 0
-    errors: list[str] = []
+    errors: list[str] = Field(default_factory=list)
     duration_seconds: float = 0.0

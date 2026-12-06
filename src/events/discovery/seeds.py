@@ -8,8 +8,7 @@ Country-specific seed sources:
 
 from __future__ import annotations
 
-import re
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urlparse
 
 import httpx
 import structlog
@@ -18,7 +17,7 @@ from bs4 import BeautifulSoup
 from events.config import user_agent
 from events.fetchers.gate import gate
 
-from .models import URLCandidate, SeedSource
+from .models import SeedSource, URLCandidate
 
 logger = structlog.get_logger()
 

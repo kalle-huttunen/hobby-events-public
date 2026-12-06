@@ -11,10 +11,10 @@ from events.models import RawEvent
 
 logger = structlog.get_logger()
 
-# Matches Finnish (15.6.2026) and ISO (2026-06-15) dates
+# Matches Finnish/Estonian (15.6., 15.6.2026) and ISO (2026-06-15) dates
 DATE_PARSE_RE = re.compile(
-    r'\b\d{1,2}\.\d{1,2}\.(?:20\d{2})?\b'
-    r'|\b20\d{2}-\d{2}-\d{2}\b'
+    r"(?<!\d)\d{1,2}\.\d{1,2}\.(?:20\d{2})?(?!\d)"
+    r"|\b20\d{2}-\d{2}-\d{2}\b"
 )
 
 # Detects HTML tags in text (garbage indicator)
@@ -47,11 +47,12 @@ class QualityGate:
     and field completeness. No LLM calls — pure heuristic checks.
     """
 
-    def __init__(self, min_events: int = 1, min_score: float = 0.3):
+    def __init__(self, min_events: int = 1, min_score: float = 0.3, min_valid_ratio: float = 0.5):
         self.min_events = min_events
         self.min_score = min_score
+        self.min_valid_ratio = min_valid_ratio
 
-    def check(self, events: list[RawEvent]) -> QualityReport:
+    def check(self, events: list[RawEvent], *, min_score: float | None = None) -> QualityReport:
         if not events:
             return QualityReport(
                 passed=False, event_count=0, valid_count=0,
@@ -72,15 +73,26 @@ class QualityGate:
                 f"Only {len(valid_events)} valid events (minimum {self.min_events})"
             )
 
+        # Reject noisy batches where most extracted items are garbage
+        if len(events) >= 2 and (len(valid_events) / len(events)) < self.min_valid_ratio:
+            issues.append(
+                f"Too many invalid events: {len(valid_events)}/{len(events)} valid"
+            )
+
         # Check for all-duplicate titles (copy-paste error)
         titles = [e.title.strip().lower() for e in events if e.title]
         if len(titles) >= 3 and len(set(titles)) == 1:
             issues.append("All events have identical titles (likely extraction error)")
 
+        # Require at least one valid event with a start_date when checking a batch
+        if valid_events and not any(e.start_date and str(e.start_date).strip() for e in valid_events):
+            issues.append("No events have a start_date")
+
         # Compute field completeness score
+        score_threshold = self.min_score if min_score is None else min_score
         score = self._compute_score(valid_events)
-        if score < self.min_score and valid_events:
-            issues.append(f"Low field completeness score: {score:.2f} (minimum {self.min_score})")
+        if score < score_threshold and valid_events:
+            issues.append(f"Low field completeness score: {score:.2f} (minimum {score_threshold})")
 
         passed = len(valid_events) >= self.min_events and not issues
 
@@ -97,33 +109,37 @@ class QualityGate:
 
         return report
 
+    def filter_valid(self, events: list[RawEvent]) -> list[RawEvent]:
+        """Return only events that pass individual quality checks and carry a start_date."""
+        return [
+            e for e in events
+            if not self._check_event(e) and e.start_date and str(e.start_date).strip()
+        ]
+
     def _check_event(self, event: RawEvent) -> list[str]:
         """Check a single event for quality issues. Returns list of issues (empty = OK)."""
         issues = []
 
         title = (event.title or "").strip()
+        title_lower = title.lower()
 
         # Title check
         if not title:
             issues.append("Missing title")
+        elif title_lower == "untitled":
+            issues.append("Placeholder title")
         elif HTML_TAG_RE.search(title):
             issues.append("Title contains HTML tags")
         elif len(title) < 3:
             issues.append("Title too short")
         elif len(title) > 80 and CONCAT_RE.search(title):
             issues.append("Title looks like concatenated text")
-        elif title.startswith("Published:") or title.startswith("Julkaistu:"):
+        elif title_lower.startswith(("published:", "julkaistu:")):
             issues.append("Title is a publish date, not event name")
-        elif "aukeaa uuteen" in title or "avautuu uuteen" in title:
+        elif "aukeaa uuteen" in title_lower or "avautuu uuteen" in title_lower:
             issues.append("Title contains link tooltip text")
-
-        # Date check — at least start_date should be parseable
-        if event.start_date:
-            if not DATE_PARSE_RE.search(event.start_date):
-                # Not a recognized format, but might still be valid (e.g. "Monday 15 June")
-                # Don't hard-fail, just note it
-                pass
-        # No start_date is not a hard failure — normalizer may handle it
+        elif not (event.start_date and str(event.start_date).strip()):
+            issues.append("Missing start_date")
 
         return issues
 

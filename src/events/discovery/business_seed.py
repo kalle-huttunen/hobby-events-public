@@ -14,7 +14,7 @@ import structlog
 from events.config import user_agent
 from events.fetchers.gate import gate
 
-from .models import URLCandidate, SeedSource
+from .models import SeedSource, URLCandidate
 
 logger = structlog.get_logger()
 
@@ -106,12 +106,20 @@ class BusinessRegisterSeed:
                             seen.add(bid)
 
                             # PRH doesn't include website URLs.
-                            # Generate likely domain from association name.
-                            slug = (name.lower()
-                                .replace(" ry", "").replace(" r.y.", "")
-                                .replace("ä", "a").replace("ö", "o").replace("å", "a")
-                                .replace(" ", "").replace("-", "")
-                                .strip())
+                            # Generate likely domain from association name (alphanumeric only).
+                            import re as _re
+
+                            slug = (
+                                name.lower()
+                                .replace(" ry", "")
+                                .replace(" r.y.", "")
+                                .replace("ä", "a")
+                                .replace("ö", "o")
+                                .replace("å", "a")
+                            )
+                            slug = _re.sub(r"[^a-z0-9]", "", slug)
+                            if not slug:
+                                continue
                             likely_url = f"https://www.{slug}.fi"
 
                             candidates.append(URLCandidate(
@@ -345,8 +353,7 @@ def _slugify_estonian(name: str) -> str:
     for prefix in ("mittetulundusühing ", "mittetulundusuhing ", "mtü ", "mtu ",
                     "osaühing ", "osauhing ", "aktsiaselts ",
                     "tulundusühistu ", "tulundusuhistu ", "sihtasutus "):
-        if s.startswith(prefix):
-            s = s[len(prefix):]
+        s = s.removeprefix(prefix)
     # Strip quotes and punctuation
     s = re.sub(r'["\'"&.,;:!?()[\]{}/\\#@+*=]', "", s)
     # Transliterate Estonian diacritics

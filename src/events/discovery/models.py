@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from datetime import datetime
 from enum import Enum
-from typing import Optional
 
 from pydantic import BaseModel, Field
 
@@ -50,14 +49,14 @@ class URLCandidate(BaseModel):
 class ClassificationResult(BaseModel):
     """Result of LLM classifying whether a site has events."""
     has_events: bool = False
-    event_url: Optional[str] = None  # The specific URL with events (may differ from homepage)
-    page_type: Optional[str] = None  # "calendar", "blog", "list", "ical", "api"
+    event_url: str | None = None  # The specific URL with events (may differ from homepage)
+    page_type: str | None = None  # "calendar", "blog", "list", "ical", "api"
     has_ical: bool = False
-    ical_url: Optional[str] = None
+    ical_url: str | None = None
     has_api: bool = False
-    api_url: Optional[str] = None
-    fetch_method: Optional[str] = "http"  # Recommended: "http", "playwright", "ical", "api"
-    extract_method: Optional[str] = "llm"  # Recommended: "llm", "ical", "json_map"
+    api_url: str | None = None
+    fetch_method: str | None = "http"  # Recommended: "http", "playwright", "ical", "api"
+    extract_method: str | None = "llm"  # Recommended: "llm", "ical", "json_map"
     confidence: float = 0.0  # 0-1, how sure the classifier is
 
     def model_post_init(self, __context):
@@ -72,7 +71,7 @@ class OnboardingResult(BaseModel):
     """Result of attempting to auto-onboard a source."""
     candidate_url: str
     status: CandidateStatus
-    config_path: Optional[str] = None  # Path to generated YAML
+    config_path: str | None = None  # Path to generated YAML
     events_found: int = 0
     errors: list[str] = []
     duration_seconds: float = 0.0

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, date, time, timedelta
+from datetime import date, datetime, time, timedelta
 from itertools import islice
 from zoneinfo import ZoneInfo
 
@@ -12,8 +12,8 @@ from dateutil.rrule import rrulestr
 from icalendar import Calendar, vRecur
 
 from events.country import country_timezone
-from events.models import RawEvent, SourceConfig
 from events.fetchers.base import FetchResult
+from events.models import RawEvent, SourceConfig
 
 logger = structlog.get_logger()
 
@@ -62,17 +62,14 @@ def _zero_interval(component) -> bool:
 def _too_dense(components: list) -> str | None:
     """Why the rules alone show that a series is too dense, or None.
 
-    A DAILY or coarser rule gives each time of day it names (BYHOUR x BYMINUTE
-    x BYSECOND) on every day it falls on, unless BYSETPOS picks among them.
-    dateutil builds all of them for each day from DTSTART on, so a rule naming
-    more than MAX_OCCURRENCES times is refused before it is expanded.
+    A DAILY or coarser rule builds every time of day it names (BYHOUR x BYMINUTE
+    x BYSECOND) on each day before applying BYSETPOS, so rules naming more than
+    MAX_OCCURRENCES times per day are refused regardless of BYSETPOS.
     """
     for component in components:
         for rule in _rules(component):
             if {str(f).upper() for f in rule.get("FREQ", [])} & _SUB_DAILY:
                 return "repeats within a day"
-            if "BYSETPOS" in rule:
-                continue
             times = 1
             for part in ("BYHOUR", "BYMINUTE", "BYSECOND"):
                 times *= max(1, len(set(rule.get(part, []))))
@@ -108,12 +105,16 @@ def _never_matches(rule, start) -> bool:
     if first.year + cycle_years >= datetime.max.year:
         return False
     latest = datetime(datetime.max.year + 1 - cycle_years, 1, 1)  # one cycle before the end
+    if latest <= first:
+        return False
     if freq in ("DAILY", "WEEKLY"):
         period = timedelta(days=interval * (7 if freq == "WEEKLY" else 1))
         moved = first + (latest - first) // period * period
     else:
-        cycles = (latest.year - 1 - first.year) // cycle_years
+        cycles = max(0, (latest.year - 1 - first.year) // cycle_years)
         moved = first.replace(year=first.year + cycles * cycle_years)
+        if datetime.max.year - moved.year > cycle_years * 2:
+            return False
     probe = vRecur({part: value for part, value in rule.items() if part not in ("UNTIL", "COUNT")})
     return next(iter(rrulestr(probe.to_ical().decode(), dtstart=moved)), None) is None
 
@@ -201,6 +202,7 @@ class IcalExtractor:
 
         events = []
         expanded: set[str] = set()
+        anon_idx = 0
         for component in cal.walk():
             if component.name != "VEVENT":
                 continue
@@ -213,6 +215,13 @@ class IcalExtractor:
                 expanded.add(uid)
                 for occurrence in self._occurrences(series[uid], window, config, uid):
                     self._append(events, occurrence, config, zone)
+            elif not uid and "RECURRENCE-ID" not in component and ("RRULE" in component or "RDATE" in component):
+                anon_idx += 1
+                synth_uid = f"__no_uid_series_{anon_idx}__"
+                comp_copy = component.copy()
+                comp_copy["UID"] = synth_uid
+                for occurrence in self._occurrences([comp_copy], window, config, synth_uid):
+                    self._append(events, occurrence, config, zone)
             elif not _cancelled(component):
                 self._append(events, component, config, zone)
 
@@ -221,7 +230,9 @@ class IcalExtractor:
 
     def _append(self, events: list[RawEvent], component, config: SourceConfig, zone: ZoneInfo) -> None:
         try:
-            events.append(self._raw_event(component, config, zone))
+            event = self._raw_event(component, config, zone)
+            if event is not None:
+                events.append(event)
         except Exception as e:
             logger.warning(
                 "ical_event_error",
@@ -260,8 +271,27 @@ class IcalExtractor:
                     found.extend(islice(one.between(*window), MAX_OCCURRENCES + 1 - len(found)))
                 if len(found) > MAX_OCCURRENCES:
                     reason = f"more than {MAX_OCCURRENCES} occurrences in the window"
+            if reason:
+                logger.warning("ical_series_skipped", source=config.id, uid=uid, reason=reason)
+                return []
             occurrences = [o.as_component(False) for o in found]
-        except (TypeError, ValueError) as e:  # the library's errors are ValueErrors
+            # The library gives every occurrence a DTEND (the start, or the next day
+            # for a date). As for a single event, an occurrence whose own component
+            # (the override with its RECURRENCE-ID, else the recurring event) has no
+            # DTEND gets no end.
+            overrides = {c["RECURRENCE-ID"].dt: c for c in components if "RECURRENCE-ID" in c}
+            master = next(c for c in components if "RECURRENCE-ID" not in c)
+            for occurrence in occurrences:
+                if "DTEND" not in overrides.get(occurrence["RECURRENCE-ID"].dt, master):
+                    occurrence.pop("DTEND", None)
+            first = window[0]
+            return [
+                o for o in occurrences
+                if not _cancelled(o)
+                and "DTSTART" in o
+                and _day(_local(o["DTSTART"].dt, first.tzinfo)) >= first.date()
+            ]
+        except (TypeError, ValueError, KeyError, AttributeError, OverflowError, StopIteration) as e:
             logger.warning(
                 "ical_series_error",
                 source=config.id,
@@ -269,37 +299,25 @@ class IcalExtractor:
                 summary=str(components[0].get("SUMMARY", "?")),
             )
             return []
-        if reason:
-            logger.warning("ical_series_skipped", source=config.id, uid=uid, reason=reason)
-            return []
-        # The library gives every occurrence a DTEND (the start, or the next day
-        # for a date). As for a single event, an occurrence whose own component
-        # (the override with its RECURRENCE-ID, else the recurring event) has no
-        # DTEND gets no end.
-        overrides = {c["RECURRENCE-ID"].dt: c for c in components if "RECURRENCE-ID" in c}
-        master = next(c for c in components if "RECURRENCE-ID" not in c)
-        for occurrence in occurrences:
-            if "DTEND" not in overrides.get(occurrence["RECURRENCE-ID"].dt, master):
-                occurrence.pop("DTEND", None)
-        first = window[0]
-        return [
-            o for o in occurrences
-            if not _cancelled(o)
-            and _day(_local(o["DTSTART"].dt, first.tzinfo)) >= first.date()
-        ]
 
-    def _raw_event(self, component, config: SourceConfig, zone: ZoneInfo) -> RawEvent:
+    def _raw_event(self, component, config: SourceConfig, zone: ZoneInfo) -> RawEvent | None:
         dtstart = component.get("DTSTART")
+        if isinstance(dtstart, list):
+            dtstart = dtstart[0] if dtstart else None
         dtend = component.get("DTEND")
-        start = _local(dtstart.dt, zone) if dtstart else None
-        end = _local(dtend.dt, zone) if dtend else None
+        if isinstance(dtend, list):
+            dtend = dtend[0] if dtend else None
+        start = _local(dtstart.dt, zone) if dtstart and hasattr(dtstart, "dt") else None
+        end = _local(dtend.dt, zone) if dtend and hasattr(dtend, "dt") else None
 
         start_date = self._to_date_str(start)
         start_time = self._to_time_str(start)
         end_date = self._to_date_str(end)
         end_time = self._to_time_str(end)
 
-        summary = str(component.get("SUMMARY", ""))
+        summary = str(component.get("SUMMARY", "") or "").strip()
+        if not summary:
+            return None
         description = str(component.get("DESCRIPTION", "")) or None
         location = str(component.get("LOCATION", "")) or None
 
@@ -312,6 +330,15 @@ class IcalExtractor:
                 .strip()
             )
 
+        org_prop = component.get("ORGANIZER")
+        organizer: str | None = None
+        if org_prop is not None:
+            cn = getattr(org_prop, "params", {}).get("CN") if hasattr(org_prop, "params") else None
+            organizer = str(cn).strip() if cn else str(org_prop).removeprefix("mailto:").strip() or None
+
+        raw_url = str(component.get("URL", "") or "").strip()
+        source_url = raw_url if raw_url.startswith(("http://", "https://")) else config.url
+
         return RawEvent(
             title=summary,
             description=description,
@@ -321,8 +348,8 @@ class IcalExtractor:
             end_time=end_time,
             location_name=location,
             city=config.location.default_city,
-            source_url=config.url,
-            organizer=str(component.get("ORGANIZER", "")) or None,
+            source_url=source_url,
+            organizer=organizer,
         )
 
     @staticmethod

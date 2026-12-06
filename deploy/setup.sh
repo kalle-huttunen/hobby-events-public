@@ -40,11 +40,15 @@ echo "Installing package..."
 echo "Starting PostgreSQL..."
 docker compose -f "$INSTALL_DIR/docker-compose.yaml" up -d
 echo "Waiting for PostgreSQL..."
+PG_HOST="${PG_HOST:-localhost}"
+PG_PORT="${PG_PORT:-5432}"
+PG_USER="${PG_USER:-events}"
+PG_DB="${PG_DB:-hobby_events}"
 for i in $(seq 1 30); do
-    if pg_isready -q 2>/dev/null; then break; fi
+    if pg_isready -h "$PG_HOST" -p "$PG_PORT" -U "$PG_USER" -d "$PG_DB" -q 2>/dev/null; then break; fi
     sleep 1
 done
-if ! pg_isready -q 2>/dev/null; then
+if ! pg_isready -h "$PG_HOST" -p "$PG_PORT" -U "$PG_USER" -d "$PG_DB" -q 2>/dev/null; then
     echo "ERROR: PostgreSQL did not start within 30 seconds."
     exit 1
 fi
@@ -69,8 +73,12 @@ SERVICES=(
     events-scheduled.timer
     events-health.service
     events-health.timer
+    events-heal.service
+    events-heal.timer
     events-discovery.service
     events-discovery.timer
+    events-outreach-poll.service
+    events-outreach-poll.timer
     events-watchdog.service
     events-watchdog.timer
 )
@@ -81,15 +89,16 @@ done
 
 systemctl --user daemon-reload
 
-# 8. Enable and start timers
-TIMERS=(events-scheduled.timer events-health.timer events-discovery.timer events-watchdog.timer)
+# 8. Enable and start core timers (enable events-outreach-poll.timer manually if IMAP is configured)
+TIMERS=(events-scheduled.timer events-health.timer events-heal.timer events-discovery.timer events-watchdog.timer)
 for timer in "${TIMERS[@]}"; do
-    systemctl --user enable --now "$timer" 2>/dev/null
+    systemctl --user enable --now "$timer"
     echo "  Enabled: $timer"
 done
 
 # 9. Start API service
-systemctl --user enable --now events-api.service 2>/dev/null
+systemctl --user enable --now events-api.service
+echo "  Tip: run 'loginctl enable-linger $USER' so user timers keep running after logout."
 echo "  Enabled: events-api.service"
 
 echo

@@ -75,7 +75,6 @@ discovery:
     - viimsi
     - rae
     - saku
-    - saue
     - kehtna
     - kohila
     - kose
@@ -83,7 +82,7 @@ discovery:
     - luunja
     - tartu-vald
     - kastre
-    - nouvo
+    - noo
     - otepaa
     - toila
     - jogeva
@@ -135,6 +134,7 @@ discovery:
 months:
   jaanuar: 1
   veebruar: 2
+  märts: 3
   marts: 3
   aprill: 4
   mai: 5
@@ -223,6 +223,7 @@ category_keywords:
     - running
     - rattasõit
     - cycling
+    - ronimine
     - ronimise
     - climbing
     - crossfit

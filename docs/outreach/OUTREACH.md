@@ -43,13 +43,12 @@ For Gmail, use [app passwords](https://myaccount.google.com/apppasswords) (requi
 
 ## How It Works
 
-### Research (Claude Code headless)
+### Research (gated pre-fetch + tool-less Claude Code)
 
-For each target source, Claude Code:
-1. Fetches the org's website and common contact pages
-2. Finds contact email addresses (prefers technical/webmaster)
-3. Detects the CMS/platform (WordPress, Drupal, etc.)
-4. Notes any existing API endpoints or iCal feeds
+For each target source:
+1. `researcher.py` fetches the organization homepage and common contact paths through `FetchGate`
+2. Strips scripts/styles, preserves `mailto:` links, and pipes the text over `stdin` to `claude -p --tools ""`
+3. Extracts contact email addresses (preferring technical/webmaster), CMS/platform, and any visible API or iCal hints
 
 ### Email Drafts
 
@@ -81,12 +80,11 @@ The `[Outreach:source-id]` tag in the subject is how replies get matched back to
 
 When you forward an org's reply to the replies inbox:
 
-1. IMAP polling picks up the new message
-2. Extracts `source_id` from the `[Outreach:source-id]` subject tag
-3. Scans the reply body for URLs
-4. Classifies URLs as API or iCal (by pattern + probing)
-5. If a feed URL is found: updates the source config, validates with dry-run
-6. Updates the outreach_log status
+1. IMAP polling reads unseen messages with `BODY.PEEK[]` so unrelated mail stays unread
+2. Matches the reply to an existing `outreach_log` row via `[Outreach:source-id]` or parsed sender domain
+3. Validates and probes candidate URLs through `FetchGate` (blocking private/internal hosts)
+4. If an iCal or API feed validates in a dry-run, updates the source config and marks the message `\Seen`
+5. Updates `outreach_log` status (`replied` or `onboarded`)
 
 ## Database
 

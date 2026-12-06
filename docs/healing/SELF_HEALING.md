@@ -28,10 +28,10 @@ Prioritizes sources where the page hash has changed recently (within 14 days) �
 
 ### Stage 2: Diagnose (`diagnoser.py`)
 
-Invokes `claude -p` (Claude Code headless) with a structured prompt. Claude Code:
+Pre-fetches the source URL (or API endpoint) safely through `FetchGate` (enforcing `robots.txt`, SSRF checks, and response byte caps) and pipes a structured prompt over `stdin` to `claude -p --tools "" --output-format json`:
 
-1. Fetches the source URL with `curl`
-2. Compares page structure to the current YAML config
+1. Compares the pre-fetched page snippet to the current YAML config
+2. Diagnoses the failure without shell or file-write tools
 3. Proposes one of four actions:
 
 | Action | When | What happens |
@@ -41,7 +41,7 @@ Invokes `claude -p` (Claude Code headless) with a structured prompt. Claude Code
 | `flag_human` | Uncertain diagnosis | Logged for manual review |
 | `no_action` | Transient issue, should retry | No changes made |
 
-Allowed tools: `Read`, `Bash(curl *)`, `Bash(cat *)`, `Write` (to output file only).
+Tools granted to Claude Code: none (`--tools ""`).
 
 ### Stage 3: Validate (`validator.py`)
 
@@ -73,10 +73,10 @@ events heal --report               # Output JSON report to stdout
 
 ## Deployment
 
-Runs weekly via systemd timer:
+Runs daily via systemd timer:
 
-- **Timer:** `deploy/events-heal.timer` — Sunday 04:00 (with up to 10 min random delay)
-- **Service:** `deploy/events-heal.service` — runs `events heal --report`
+- **Timer:** `deploy/events-heal.timer` runs daily at 03:30 (with up to 10 min random delay)
+- **Service:** `deploy/events-heal.service` runs `events heal --report`
 - **Timeout:** 30 minutes (`TimeoutStartSec=1800`)
 
 ```bash

@@ -11,26 +11,25 @@ from __future__ import annotations
 
 import csv
 import io
-import os
 import time
 import zipfile
 from pathlib import Path
-from urllib.parse import urlparse
 
 import httpx
 import structlog
 
-from events.config import user_agent
+from events.config import CONFIG_DIR, user_agent
 from events.fetchers.gate import gate
 
-from .models import URLCandidate, SeedSource
+from .models import SeedSource, URLCandidate
 
 logger = structlog.get_logger()
 
 # Where to cache the downloaded CSV
-CACHE_DIR = Path("config/.cache")
+CACHE_DIR = (CONFIG_DIR.parent / ".cache") if CONFIG_DIR.name == "sources" else Path("config/.cache")
 CACHE_FILE = CACHE_DIR / "estonian_register.csv"
 CACHE_MAX_AGE = 86400  # 24 hours
+_MAX_ARCHIVE_BYTES = 60 * 1024 * 1024  # 60 MiB cap for bulk registry archive
 
 # Estonian business register open data — basic data CSV (18MB zipped)
 DOWNLOAD_URL = (
@@ -155,18 +154,21 @@ class OpenDataSeed:
             async with httpx.AsyncClient(timeout=self.timeout) as client:
                 resp = await gate.get(
                     client, DOWNLOAD_URL, check_robots=False,
+                    max_bytes=_MAX_ARCHIVE_BYTES,
                     headers={"User-Agent": user_agent()},
                 )
                 resp.raise_for_status()
 
-            # Unzip in memory and write CSV
+            # Unzip and stream CSV to disk to avoid holding uncompressed CSV in RAM
+            import shutil
+
             with zipfile.ZipFile(io.BytesIO(resp.content)) as zf:
                 csv_names = [n for n in zf.namelist() if n.endswith(".csv")]
                 if not csv_names:
                     logger.error("opendata_no_csv_in_zip")
                     return None
                 with zf.open(csv_names[0]) as src, open(CACHE_FILE, "wb") as dst:
-                    dst.write(src.read())
+                    shutil.copyfileobj(src, dst)
 
             logger.info("opendata_downloaded", size_mb=round(CACHE_FILE.stat().st_size / 1e6, 1))
             return CACHE_FILE
@@ -197,8 +199,7 @@ def _slugify_estonian(name: str) -> str:
     for prefix in ("mittetulundusühing ", "mittetulundusuhing ", "mtü ", "mtu ",
                     "osaühing ", "osauhing ", "aktsiaselts ",
                     "tulundusühistu ", "tulundusuhistu ", "sihtasutus "):
-        if s.startswith(prefix):
-            s = s[len(prefix):]
+        s = s.removeprefix(prefix)
     s = re.sub(r'["\'"&.,;:!?()[\]{}/\\#@+*=]', "", s)
     for old, new in [("ä", "a"), ("ö", "o"), ("ü", "u"), ("õ", "o"),
                      ("š", "s"), ("ž", "z")]:
@@ -215,7 +216,7 @@ def _extract_city(ehak_text: str) -> str:
     for part in parts:
         for suffix in (" linn", " linnaosa", " alevik", " küla"):
             if part.endswith(suffix):
-                return part.replace(suffix, "").strip()
+                return part.removesuffix(suffix).strip()
     return parts[0] if parts else ""
 
 

@@ -1,12 +1,12 @@
 """Tests for the event pipeline — normalization, dedup, and extraction."""
 
-import pytest
 from datetime import datetime, timedelta
 
-from events.models import RawEvent, NormalizedEvent, SourceConfig, EventCategory
-from events.pipeline.normalize import normalize_event, _parse_datetime, _parse_price
-from events.pipeline.dedup import Deduplicator
+import pytest
 
+from events.models import EventCategory, NormalizedEvent, RawEvent, SourceConfig
+from events.pipeline.dedup import Deduplicator
+from events.pipeline.normalize import _parse_datetime, _parse_price, normalize_event
 
 # ---------------------------------------------------------------------------
 # Fixtures

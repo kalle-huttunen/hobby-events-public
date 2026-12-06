@@ -4,16 +4,15 @@ from __future__ import annotations
 
 import re
 
-from bs4 import BeautifulSoup
-
 import structlog
+from bs4 import BeautifulSoup
 
 logger = structlog.get_logger()
 
-# Date pattern used for scoping and coverage checks
+# Date pattern used for scoping and coverage checks (supports yearless "15.6." and 20xx)
 DATE_RE = re.compile(
-    r'\b\d{1,2}\.\d{1,2}\.(?:20\d{2})?\b'
-    r'|\b20\d{2}-\d{2}-\d{2}\b'
+    r"(?<!\d)\d{1,2}\.\d{1,2}\.(?:20\d{2})?(?!\d)"
+    r"|\b20\d{2}-\d{2}-\d{2}\b"
 )
 
 # Attributes worth keeping for event extraction
@@ -43,17 +42,23 @@ def clean_html(
     """
     soup = BeautifulSoup(html, "lxml")
 
-    # Remove elements that never contain event data
+    # Remove elements that never contain event data (keep header/footer inside <article> cards)
     for tag in soup.find_all(_NOISE_TAGS):
+        if tag.name in ("header", "footer") and tag.find_parent("article") is not None:
+            continue
         tag.decompose()
 
-    # Remove hidden elements
-    for tag in soup.find_all(attrs={"style": lambda s: s and "display:none" in s.replace(" ", "")}):
+    # Remove hidden elements (case-insensitive)
+    for tag in soup.find_all(attrs={"style": lambda s: s and "display:none" in s.lower().replace(" ", "")}):
         tag.decompose()
 
     # Scope to CSS selector if specified
     if css_selector:
-        selected = soup.select(css_selector)
+        try:
+            selected = soup.select(css_selector)
+        except Exception as e:
+            logger.warning("css_selector_error", selector=css_selector, error=str(e))
+            selected = []
         if selected:
             soup = BeautifulSoup("\n".join(str(el) for el in selected), "lxml")
         else:
@@ -111,11 +116,13 @@ def _scope_to_dated_elements(root) -> str:
     if not dated_blocks:
         return str(root)
 
-    # Collect the dated blocks (preserving document order)
+    # Collect the dated blocks (preserving document order, skipping nested duplicates)
     parts = []
     seen: set[int] = set()
     for el in root.descendants:
-        if hasattr(el, 'name') and id(el) in dated_blocks and id(el) not in seen:
+        if hasattr(el, "name") and id(el) in dated_blocks and id(el) not in seen:
+            if any(id(p) in seen for p in el.parents):
+                continue
             parts.append(str(el))
             seen.add(id(el))
 

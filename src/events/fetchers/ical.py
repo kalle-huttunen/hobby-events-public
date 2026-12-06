@@ -12,8 +12,9 @@ from icalendar import Calendar
 
 from events.config import user_agent
 from events.models import SourceConfig
+
 from .base import FetchResult
-from .gate import RobotsDisallowed, RobotsUnreachable, gate
+from .gate import ResponseTooLargeError, RobotsDisallowed, RobotsUnreachable, UnsafeUrlError, gate
 
 logger = structlog.get_logger()
 
@@ -67,12 +68,23 @@ def _with_date(url: str, day: date) -> str:
 
 
 def _event_key(component) -> tuple[str, str]:
-    return str(component.get("UID", "")), str(component.get("RECURRENCE-ID", ""))
+    uid = str(component.get("UID", "") or "")
+    rec_id = str(component.get("RECURRENCE-ID", "") or "")
+    if uid:
+        return uid, rec_id
+    dtstart = component.get("DTSTART")
+    if isinstance(dtstart, list):
+        dtstart = dtstart[0] if dtstart else None
+    dt_val = str(getattr(dtstart, "dt", dtstart) or "")
+    summary = str(component.get("SUMMARY", "") or "")
+    return f"__no_uid__:{dt_val}", summary
 
 
 def _start_day(component) -> date | None:
     start = component.get("DTSTART")
-    if start is None:
+    if isinstance(start, list):
+        start = start[0] if start else None
+    if start is None or not hasattr(start, "dt"):
         return None
     value = start.dt
     return value.date() if isinstance(value, datetime) else value
@@ -90,15 +102,19 @@ class IcalFetcher:
     def __init__(self, timeout: float = 30.0):
         self.timeout = timeout
 
-    async def _get(self, client: httpx.AsyncClient, url: str) -> httpx.Response:
+    async def _get(
+        self, client: httpx.AsyncClient, url: str, extra_headers: dict[str, str] | None = None,
+    ) -> httpx.Response:
+        headers = {
+            "User-Agent": user_agent(),
+            "Accept": "text/calendar,text/plain",
+            **(extra_headers or {}),
+        }
         resp = await gate.get(
             client,
             url,
             check_robots=not _is_google_public_ical(url),
-            headers={
-                "User-Agent": user_agent(),
-                "Accept": "text/calendar,text/plain",
-            },
+            headers=headers,
         )
         resp.raise_for_status()
         return resp
@@ -107,15 +123,15 @@ class IcalFetcher:
         url = http_url(config.url)
         try:
             async with httpx.AsyncClient(timeout=self.timeout, follow_redirects=True) as client:
-                resp = await self._get(client, url)
+                resp = await self._get(client, url, config.fetch.headers)
 
-                content = resp.text
+                content = resp.text.lstrip("\ufeff")
                 if not content.strip():
                     # The Events Calendar (WordPress) answers an empty 200 body when
                     # no event is upcoming: a feed without events, not a broken one.
                     logger.info("ical_empty_feed", source=config.id)
                     return FetchResult(content="", content_type="text/calendar", url=url)
-                if not content.strip().startswith("BEGIN:VCALENDAR"):
+                if not content.lstrip().upper().startswith("BEGIN:VCALENDAR"):
                     logger.warning(
                         "ical_not_ical_data",
                         source=config.id,
@@ -125,6 +141,7 @@ class IcalFetcher:
                     return FetchResult(
                         content="",
                         url=url,
+                        status_code=resp.status_code,
                         error="ical_parse_error: response is not valid iCal data",
                     )
 
@@ -145,14 +162,15 @@ class IcalFetcher:
                     pages=pages,
                 )
 
-        except (RobotsDisallowed, RobotsUnreachable) as e:
+        except (RobotsDisallowed, RobotsUnreachable, UnsafeUrlError, ResponseTooLargeError) as e:
             logger.warning("ical_fetch_refused", source=config.id, error=str(e))
-            return FetchResult(content="", url=url, error=str(e))
+            return FetchResult(content="", url=url, status_code=0, error=str(e))
 
         except Exception as e:
             error = f"{type(e).__name__}: {e}"
             logger.error("ical_fetch_error", source=config.id, error=error)
-            return FetchResult(content="", url=url, error=error)
+            status = getattr(getattr(e, "response", None), "status_code", 0) or 0
+            return FetchResult(content="", url=url, status_code=status, error=error)
 
     async def _tec_pages(
         self, client: httpx.AsyncClient, url: str, first: str, config: SourceConfig,
@@ -173,23 +191,34 @@ class IcalFetcher:
         window: date | None = None
         while len(pages) < config.fetch.max_pages and len(page_events) >= TEC_FEED_PAGE_SIZE:
             days = [d for d in map(_start_day, page_events) if d is not None]
-            if not days or max(days) == window:
+            if not days or (window is not None and max(days) <= window):
                 break  # a full page on one day: the next window would be the same
             window = max(days)
             next_url = _with_date(url, window)
             try:
-                text = (await self._get(client, next_url)).text
+                text = (await self._get(client, next_url, config.fetch.headers)).text.lstrip("\ufeff")
                 page_events = list(Calendar.from_ical(text).walk("VEVENT")) if text.strip() else []
-            except (httpx.HTTPError, RobotsDisallowed, RobotsUnreachable, ValueError) as e:
+            except (
+                httpx.HTTPError,
+                RobotsDisallowed,
+                RobotsUnreachable,
+                UnsafeUrlError,
+                ResponseTooLargeError,
+                ValueError,
+                AttributeError,
+                TypeError,
+                KeyError,
+                IndexError,
+            ) as e:
                 logger.warning(
                     "ical_page_stopped", source=config.id, url=next_url,
                     error=f"{type(e).__name__}: {str(e)[:200]}",
                 )
                 break
-            pages.append(text)
             new = [e for e in page_events if _event_key(e) not in seen]
             if not new:
                 break
+            pages.append(text)
             for component in new:
                 seen.add(_event_key(component))
                 merged.add_component(component)

@@ -60,7 +60,7 @@
 <body>
 <div class="container">
   <h1>Harrastustapahtumat</h1>
-  <p class="subtitle">Urheilua, tanssia, musiikkia, taidetta ja paljon muuta ympäri Suomen</p>
+  <p class="subtitle">Urheilua, tanssia, musiikkia, taidetta ja paljon muuta</p>
 
   <div class="filters">
     <input type="search" id="search" placeholder="Hae tapahtumia…" aria-label="Hae tapahtumia">
@@ -221,7 +221,12 @@ function renderEvent(ev) {
   const { day, month } = badgeParts(start);
   const dateStr = DATE_LONG.format(start);
   const timeStr = ev.is_all_day ? '' : TIME.format(start);
-  const endStr = ev.ends_at && !ev.is_all_day ? TIME.format(new Date(ev.ends_at)) : '';
+  let endStr = '';
+  if (ev.ends_at && !ev.is_all_day) {
+    const end = new Date(ev.ends_at);
+    const endDateStr = DATE_LONG.format(end);
+    endStr = endDateStr !== dateStr ? `${endDateStr} klo ${TIME.format(end)}` : TIME.format(end);
+  }
 
   const city = ev.city && ev.city !== UNKNOWN_CITY ? ev.city : '';
   const loc = [ev.location_name, city].filter(Boolean).join(', ');

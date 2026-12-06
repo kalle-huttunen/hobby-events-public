@@ -120,6 +120,8 @@ class RecomputeDb:
 
 
 def _recompute(args: list[str], zone: list[str] | None = None, **found):
+    import re
+
     from typer.testing import CliRunner
 
     from events.cli import app
@@ -130,9 +132,16 @@ def _recompute(args: list[str], zone: list[str] | None = None, **found):
     RecomputeDb.calls = []
     zone = ["--timezone", "Europe/Helsinki"] if zone is None else zone
     with patch("events.db.EventDatabase", RecomputeDb):
-        return CliRunner().invoke(
-            app, ["recompute-dedup-keys", "--dsn", "postgresql://unused", *zone, *args],
+        res = CliRunner().invoke(
+            app,
+            ["recompute-dedup-keys", "--dsn", "postgresql://unused", *zone, *args],
+            env={"NO_COLOR": "1", "TERM": "dumb"},
         )
+    # Strip any ANSI escape sequences injected when FORCE_COLOR/GITHUB_ACTIONS is set
+    res.stdout_bytes = re.sub(rb"\x1b\[[0-9;]*m", b"", res.stdout_bytes)
+    if res.stderr_bytes:
+        res.stderr_bytes = re.sub(rb"\x1b\[[0-9;]*m", b"", res.stderr_bytes)
+    return res
 
 
 def test_recompute_dedup_keys_dry_run_reports_what_would_change():

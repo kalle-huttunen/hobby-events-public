@@ -13,9 +13,9 @@ The LLM extractor (`src/events/extractors/llm.py`) sends cleaned HTML to Claude 
 Raw HTML
     → Strip <script>, <style>, <nav>, <footer>, <noscript>
     → Strip display:none elements
-    → Scope to css_selector (if configured)
-    → Truncate to 100k chars (if needed)
-    → Send to Claude with SYSTEM_PROMPT + source-specific hint
+    → Scope to css_selector (if configured) and dated DOM blocks
+    → Truncate to 40k chars at a tag/line boundary (if needed)
+    → Send to Claude Haiku 5.5 with SYSTEM_PROMPT + source-specific hint
     → Parse JSON response
     → Validate each item as RawEvent
     → Return list[RawEvent]
@@ -54,23 +54,21 @@ The system prompt in `SYSTEM_PROMPT` (in `llm.py`) defines:
 | Page size | Larger pages = more input tokens | Use `css_selector` to scope |
 | Number of sources | More sources = more API calls | Use `ical` and `json_map` where possible |
 | Extraction frequency | Daily vs weekly | Set appropriate `schedule` per source |
-| Model choice | Opus vs Sonnet | Sonnet is sufficient for extraction |
-| Truncation | Pages >100k chars are truncated | Most event pages are well under this |
+| Model choice | Opus/Sonnet vs Haiku | Claude Haiku 5.5 (`effort=low`) is the default |
+| Truncation | Pages >40k cleaned chars are truncated | Most event pages are well under this |
 
 ### Cost Estimate
 
-- Average page after cleaning: ~5,000-15,000 tokens input
-- Average extraction output: ~500-2,000 tokens
-- Cost per page (Sonnet): ~$0.001-0.005
-- 500 HTML sources daily: ~$2-5/day
-- Monthly: ~$60-150
+- Average page after cleaning and date-scoping: ~2,000–8,000 tokens input
+- Average extraction output: ~500–2,000 tokens
+- Cost per page (Haiku): ~$0.003–0.01
 
 ### Reducing Costs
 
-1. **Always check for APIs first.** A 5-minute investigation can save $0.005/day per source forever.
-2. **Use `css_selector`.** Sending just the event listing instead of the full page cuts tokens by 50-80%.
-3. **Set appropriate schedules.** A small gym updating monthly doesn't need daily scrapes.
-4. **Cache unchanged pages.** If the HTML hasn't changed since last fetch, skip extraction. (Not yet implemented — good enhancement.)
+1. **Always check for APIs first.** A 5-minute investigation can save recurring LLM calls forever.
+2. **Use `smart` extraction.** Tries JSON-LD, CSS templates, and auto-CSS before calling the LLM.
+3. **Use `css_selector`.** Sending just the event listing instead of the full page cuts tokens by 50–80%.
+4. **Page-hash change detection.** Unchanged pages (`page_hashes` table) automatically skip LLM extraction.
 
 ## Error Handling
 
@@ -79,5 +77,5 @@ The system prompt in `SYSTEM_PROMPT` (in `llm.py`) defines:
 | `llm_json_error` | Claude returned non-JSON (markdown, explanation) or JSON that is not an array of objects | `LlmError` `llm_error: unreadable answer ...`: the run fails, the page hash is cleared and the page is extracted again next run. Error category `llm_answer`: three such runs in a row let `events health --auto-fix` switch the source off. Check the page, `css_selector` and `hint` |
 | `event_parse_error` | One event in the array failed validation | Logged and skipped; other events still processed |
 | `llm_extract_error` | API error (rate limit, timeout) | `LlmError`, category `llm`, never switches the source off; retried on next scheduled run |
-| `html_truncated` | Page > 100k chars | Use `css_selector` to reduce size |
+| `html_truncated` | Cleaned page > 40k chars | Use `css_selector` to reduce size |
 | Empty result `[]` | Claude found no events on the page | Check `css_selector`, check if page structure changed |

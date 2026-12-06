@@ -53,6 +53,18 @@ discovery:
 
 # Date parsing
 months:
+  tammikuuta: 1
+  helmikuuta: 2
+  maaliskuuta: 3
+  huhtikuuta: 4
+  toukokuuta: 5
+  kesäkuuta: 6
+  heinäkuuta: 7
+  elokuuta: 8
+  syyskuuta: 9
+  lokakuuta: 10
+  marraskuuta: 11
+  joulukuuta: 12
   tammikuu: 1
   helmikuu: 2
   maaliskuu: 3

@@ -2,22 +2,30 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
-# System deps for lxml, playwright
+# System deps for lxml and Playwright
 RUN apt-get update && apt-get install -y --no-install-recommends \
     gcc libxml2-dev libxslt1-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# Python deps
-COPY pyproject.toml .
-RUN pip install --no-cache-dir -e ".[dev]" 2>/dev/null || pip install --no-cache-dir .
-
-# App code
+# Copy package metadata and source before installing so setuptools discovers src/events
+COPY pyproject.toml ./
 COPY src/ src/
 COPY config/ config/
-COPY tests/ tests/
+RUN pip install --no-cache-dir .
 
-# Playwright (optional — only needed for JS-rendered sources)
-RUN playwright install chromium --with-deps 2>/dev/null || true
+ENV EVENTS_CONFIG_DIR=/app/config/sources \
+    EVENTS_COUNTRY_DIR=/app/config/countries \
+    PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright
+
+# Playwright Chromium (set INSTALL_PLAYWRIGHT=0 to skip for API-only builds)
+ARG INSTALL_PLAYWRIGHT=1
+RUN mkdir -p /opt/ms-playwright \
+    && if [ "$INSTALL_PLAYWRIGHT" = "1" ]; then playwright install chromium --with-deps && chmod -R a+rX /opt/ms-playwright; fi
+
+# Run as non-root user
+RUN useradd --create-home --shell /usr/sbin/nologin appuser \
+    && chown -R appuser:appuser /app
+USER appuser
 
 # Default: run the API server
 EXPOSE 8000

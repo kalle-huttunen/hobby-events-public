@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
+from unittest.mock import MagicMock, patch
+
 import pytest
-from unittest.mock import patch, MagicMock
 
-from events.discovery.seeds import SearchSeed
 from events.discovery.models import SeedSource
-
+from events.discovery.seeds import SearchSeed
 
 # ---------------------------------------------------------------------------
 # SearchSeed country-awareness

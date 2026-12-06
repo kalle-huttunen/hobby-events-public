@@ -6,13 +6,17 @@
 set -euo pipefail
 
 INSTALL_DIR="${INSTALL_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"
-API_URL="${API_URL:-http://localhost:8000/health}"
+API_URL="${API_URL:-http://localhost:8000/api/v1/health}"
+PG_HOST="${PG_HOST:-localhost}"
+PG_PORT="${PG_PORT:-5432}"
+PG_USER="${PG_USER:-events}"
+PG_DB="${PG_DB:-hobby_events}"
 ERRORS=0
 
 log() { echo "$(date -Iseconds) watchdog: $*" >&2; }
 
-# 1. PostgreSQL reachable
-if pg_isready -q 2>/dev/null; then
+# 1. PostgreSQL reachable (TCP against Docker container or local Postgres)
+if pg_isready -h "$PG_HOST" -p "$PG_PORT" -U "$PG_USER" -d "$PG_DB" -q 2>/dev/null; then
     log "OK postgres"
 else
     log "FAIL postgres — not responding"

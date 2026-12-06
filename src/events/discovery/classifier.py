@@ -4,18 +4,19 @@ from __future__ import annotations
 
 import json
 import re
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin
 
 import httpx
 import structlog
-from bs4 import BeautifulSoup
 from anthropic import AnthropicError, AsyncAnthropic, AuthenticationError, PermissionDeniedError
+from bs4 import BeautifulSoup
 
 from events.config import classifier_min_delay, classifier_model, classifier_stop_after, user_agent
+from events.discovery.prober import get_event_paths
 from events.extractors.llm import effort_kwargs, response_text
 from events.fetchers.gate import RobotsDisallowed, RobotsUnreachable, gate
 
-from .models import URLCandidate, ClassificationResult
+from .models import ClassificationResult, URLCandidate
 
 logger = structlog.get_logger()
 
@@ -52,9 +53,6 @@ class ApiUnavailable(Exception):
 # they stop the run at once and count against no site.
 FATAL_API_ERRORS = (AuthenticationError, PermissionDeniedError)
 
-
-# Event path patterns — loaded dynamically per country from prober
-from events.discovery.prober import get_event_paths
 
 CLASSIFY_PROMPT = """\
 You analyze websites to determine if they list upcoming events.
@@ -198,21 +196,23 @@ class EventPageClassifier:
             nav_links: list[dict] = []
             found_ical: str | None = None
 
+            _ICAL_LINK_RE = re.compile(r"(?:^|[/?&=])ical(?:endar)?(?:$|[/?&=.]|=1)", re.IGNORECASE)
+
             for link in soup.find_all("a", href=True):
                 href = link["href"]
                 text = link.get_text(strip=True)[:80]
+                href_lower = href.lower()
 
-                # Check for iCal
+                # Check for iCal (strict token match so /musical, /local, /practical don't match)
                 if (
-                    href.endswith(".ics")
-                    or "ical" in href.lower()
-                    or href.lower().startswith(("webcal://", "webcals://"))
+                    href_lower.split("?", 1)[0].endswith(".ics")
+                    or href_lower.startswith(("webcal://", "webcals://"))
+                    or _ICAL_LINK_RE.search(href_lower)
                 ):
                     abs_url = urljoin(url, href)
                     found_ical = abs_url
 
                 # Check for event-like paths
-                href_lower = href.lower()
                 is_event_link = any(p in href_lower for p in self._event_paths)
                 # Also match link text against event path keywords
                 path_keywords = [p.strip("/") for p in self._event_paths]
@@ -220,8 +220,8 @@ class EventPageClassifier:
                     abs_url = urljoin(url, href) if not href.startswith("http") else href
                     nav_links.append({"url": abs_url, "text": text})
 
-            # Also check <link> tags for iCal/RSS
-            for link_tag in soup.find_all("link", {"type": re.compile(r"text/calendar|application/rss")}):
+            # Also check <link> tags for iCal only (never RSS/Atom feeds)
+            for link_tag in soup.find_all("link", {"type": re.compile(r"text/calendar", re.IGNORECASE)}):
                 href = link_tag.get("href", "")
                 if href:
                     found_ical = urljoin(url, href)
@@ -246,7 +246,7 @@ class EventPageClassifier:
             parts.append(f"Description: {meta['content'][:200]}")
 
         # Navigation links (potential event pages)
-        nav = soup.find("nav") or soup.find(class_=re.compile(r"nav|menu", re.I))
+        nav = soup.find("nav") or soup.find(class_=re.compile(r"nav|menu", re.IGNORECASE))
         if nav:
             links = []
             for a in nav.find_all("a", href=True):
@@ -276,7 +276,7 @@ class EventPageClassifier:
         """Send condensed page content to Haiku for classification."""
         # Add discovered nav links to the content
         if nav_links:
-            links_text = "\n".join(f"  {l['text']} → {l['url']}" for l in nav_links[:10])
+            links_text = "\n".join(f"  {link['text']} → {link['url']}" for link in nav_links[:10])
             page_content += f"\n\nEvent-related links found:\n{links_text}"
 
         if candidate.category_hint:
@@ -302,7 +302,12 @@ class EventPageClassifier:
             self._failed_calls = 0
             text = response_text(response).strip()
             if text.startswith("```"):
-                text = text.split("\n", 1)[1].rsplit("```", 1)[0]
+                m = re.match(r"^```[a-zA-Z0-9_-]*\s*\n?(.*?)\s*```$", text, re.DOTALL)
+                if m:
+                    text = m.group(1).strip()
+                else:
+                    parts = text.split("\n", 1)
+                    text = parts[1].rsplit("```", 1)[0].strip() if len(parts) > 1 else text.strip("`").strip()
 
             try:
                 # model_validate also refuses JSON that is not an object
@@ -311,9 +316,11 @@ class EventPageClassifier:
                 logger.warning("classify_json_error", url=candidate.url, error=str(e)[:200])
                 raise UnreadableAnswer(candidate.url) from e
 
-            # Resolve relative event_url
+            # Resolve relative event_url and ical_url
             if result.event_url and not result.event_url.startswith("http"):
                 result.event_url = urljoin(candidate.url, result.event_url)
+            if result.ical_url and not result.ical_url.startswith(("http", "webcal")):
+                result.ical_url = urljoin(candidate.url, result.ical_url)
 
             logger.debug(
                 "classified",

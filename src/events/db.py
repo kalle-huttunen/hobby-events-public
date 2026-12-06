@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from datetime import datetime, timedelta, timezone
-from typing import Optional
+from datetime import UTC, datetime, timedelta
 from zoneinfo import ZoneInfo
 
+import asyncpg
 import structlog
 from pydantic import BaseModel
 
@@ -71,13 +71,7 @@ class DedupKeyRecompute(BaseModel):
 
 
 def stored_wall_clock(starts_at: datetime, zone: ZoneInfo) -> datetime:
-    """The naive wall clock the pipeline wrote, from a stored `starts_at`.
-
-    The pipeline writes naive wall clock times. asyncpg stores a naive datetime
-    in a TIMESTAMPTZ column as a time of the writing process's local zone (TZ,
-    else the host's zone) and reads it back as a UTC instant. Read in that same
-    zone, the instant gives the wall clock back, whatever zone this process has.
-    """
+    """The naive local wall clock the pipeline normalized, read back in `zone`."""
     return starts_at.astimezone(zone).replace(tzinfo=None)
 
 
@@ -116,7 +110,9 @@ def plan_dedup_key_recompute(
     for row in rows:
         title, city, stored = row["title"], row["city"], row["dedup_key"]
         all_day = bool(row["is_all_day"])
-        wall = stored_wall_clock(row["starts_at"], zone)
+        row_tz_name = row.get("timezone") if hasattr(row, "get") else None
+        row_zone = ZoneInfo(row_tz_name) if row_tz_name else zone
+        wall = stored_wall_clock(row["starts_at"], row_zone)
         key = dedup_key_for(title, wall, all_day, city)
         if stored == key:
             form = "new"
@@ -159,14 +155,17 @@ class EventDatabase:
         self._pool = None
 
     async def connect(self):
-        """Initialize connection pool."""
-        import asyncpg
+        """Initialize connection pool (closing any previous pool first)."""
+        if self._pool is not None:
+            await self._pool.close()
+            self._pool = None
         self._pool = await asyncpg.create_pool(self.dsn, min_size=2, max_size=10)
         logger.info("db_connected", dsn=self.dsn.split("@")[-1])  # Log without credentials
 
     async def close(self):
-        if self._pool:
+        if self._pool is not None:
             await self._pool.close()
+            self._pool = None
 
     async def init_schema(self, fts_by_source: Mapping[str, str] | None = None):
         """Create tables if they don't exist and bring an existing database up to date.
@@ -183,7 +182,10 @@ class EventDatabase:
             try:
                 await conn.execute(PGVECTOR_SQL)
                 logger.info("schema_initialized", pgvector=True)
-            except Exception:
+            except (asyncpg.UndefinedObjectError, asyncpg.UndefinedFunctionError, asyncpg.FeatureNotSupportedError):
+                logger.info("schema_initialized", pgvector=False)
+            except Exception as e:
+                logger.warning("pgvector_init_failed", error=str(e))
                 logger.info("schema_initialized", pgvector=False)
 
     @staticmethod
@@ -191,6 +193,15 @@ class EventDatabase:
         """Fill fts_config where it is NULL (rows from before the column), then
         make the column NOT NULL. A no-op on a database that has no such rows."""
         from events.country import fts_config
+
+        is_not_null = await conn.fetchval(
+            """
+            SELECT attnotnull FROM pg_attribute
+            WHERE attrelid = 'events'::regclass AND attname = 'fts_config'
+            """
+        )
+        if is_not_null:
+            return
 
         async with conn.transaction():
             if fts_by_source:
@@ -221,7 +232,15 @@ class EventDatabase:
             return await self._upsert(conn, event)
 
     @staticmethod
+    def _aware(dt: datetime | None, tz_name: str | None) -> datetime | None:
+        if dt is None or dt.tzinfo is not None or not tz_name:
+            return dt
+        return dt.replace(tzinfo=ZoneInfo(tz_name))
+
+    @staticmethod
     async def _upsert(conn, event: NormalizedEvent) -> bool:
+        starts_at = EventDatabase._aware(event.starts_at, event.timezone)
+        ends_at = EventDatabase._aware(event.ends_at, event.timezone)
         # xmax is 0 only on a freshly inserted row version; the command tag
         # reads "INSERT 0 1" for an insert and for an update alike.
         return await conn.fetchval(
@@ -231,7 +250,7 @@ class EventDatabase:
                 location_name, address, city, latitude, longitude, geom,
                 price_text, price_cents, is_free, registration_url,
                 categories, age_group, organizer, image_url,
-                source_id, source_url, source_event_id, fts_config,
+                source_id, source_url, source_event_id, fts_config, timezone,
                 updated_at
             ) VALUES (
                 $1, $2, $3, $4, $5, $6,
@@ -241,25 +260,40 @@ class EventDatabase:
                      ELSE NULL END,
                 $12, $13::int4, $14, $15,
                 $16::text[], $17, $18, $19,
-                $20, $21, $22, $23::regconfig,
+                $20, $21, $22, $23::regconfig, $24,
                 NOW()
             )
             ON CONFLICT (dedup_key) DO UPDATE SET
                 title = EXCLUDED.title,
-                description = EXCLUDED.description,
+                description = COALESCE(EXCLUDED.description, events.description),
                 starts_at = EXCLUDED.starts_at,
-                ends_at = EXCLUDED.ends_at,
-                location_name = EXCLUDED.location_name,
-                address = EXCLUDED.address,
-                latitude = EXCLUDED.latitude,
-                longitude = EXCLUDED.longitude,
-                geom = EXCLUDED.geom,
-                price_text = EXCLUDED.price_text,
-                price_cents = EXCLUDED.price_cents,
-                is_free = EXCLUDED.is_free,
-                registration_url = EXCLUDED.registration_url,
-                categories = EXCLUDED.categories,
-                image_url = EXCLUDED.image_url,
+                ends_at = COALESCE(EXCLUDED.ends_at, events.ends_at),
+                location_name = COALESCE(EXCLUDED.location_name, events.location_name),
+                address = COALESCE(EXCLUDED.address, events.address),
+                latitude = CASE WHEN EXCLUDED.geom IS NOT NULL THEN EXCLUDED.latitude ELSE events.latitude END,
+                longitude = CASE WHEN EXCLUDED.geom IS NOT NULL THEN EXCLUDED.longitude ELSE events.longitude END,
+                geom = COALESCE(EXCLUDED.geom, events.geom),
+                price_text = COALESCE(EXCLUDED.price_text, events.price_text),
+                price_cents = COALESCE(EXCLUDED.price_cents, events.price_cents),
+                is_free = CASE
+                    WHEN EXCLUDED.price_cents IS NOT NULL OR EXCLUDED.price_text IS NOT NULL
+                    THEN EXCLUDED.is_free
+                    ELSE EXCLUDED.is_free OR events.is_free
+                END,
+                registration_url = COALESCE(EXCLUDED.registration_url, events.registration_url),
+                categories = CASE
+                    WHEN cardinality(EXCLUDED.categories) > 0
+                         AND NOT (EXCLUDED.categories = ARRAY['other']::text[]
+                                  AND cardinality(events.categories) > 0
+                                  AND events.categories <> ARRAY['other']::text[])
+                    THEN EXCLUDED.categories
+                    ELSE events.categories
+                END,
+                age_group = COALESCE(EXCLUDED.age_group, events.age_group),
+                organizer = COALESCE(EXCLUDED.organizer, events.organizer),
+                image_url = COALESCE(EXCLUDED.image_url, events.image_url),
+                source_event_id = COALESCE(EXCLUDED.source_event_id, events.source_event_id),
+                timezone = COALESCE(EXCLUDED.timezone, events.timezone),
                 updated_at = NOW()
                 -- fts_config stays with source_id: the row keeps the first source's country
             RETURNING (xmax = 0)
@@ -267,8 +301,8 @@ class EventDatabase:
             event.dedup_key,
             event.title,
             event.description,
-            event.starts_at,
-            event.ends_at,
+            starts_at,
+            ends_at,
             event.is_all_day,
             event.location_name,
             event.address,
@@ -287,6 +321,7 @@ class EventDatabase:
             event.source_url,
             event.source_event_id,
             event.fts_config,
+            event.timezone,
         )
 
     async def upsert_batch(self, events: list[NormalizedEvent]) -> tuple[int, int]:
@@ -322,7 +357,7 @@ class EventDatabase:
                 # Writers wait until the transaction ends; readers (the API) do not.
                 await conn.execute("LOCK TABLE events IN SHARE ROW EXCLUSIVE MODE")
             rows = await conn.fetch(
-                "SELECT id, dedup_key, title, starts_at, is_all_day, city FROM events ORDER BY id"
+                "SELECT id, dedup_key, title, starts_at, is_all_day, city, timezone FROM events ORDER BY id"
             )
             result = plan_dedup_key_recompute(rows, zone, confirm_zone)
             if apply and not result.refused:
@@ -347,21 +382,74 @@ class EventDatabase:
             rows = await conn.fetch("SELECT dedup_key FROM events WHERE is_all_day IS NOT TRUE")
             return {row["dedup_key"] for row in rows}
 
+    async def get_upcoming_events(
+        self,
+        source_timezones: Mapping[str, ZoneInfo] | None = None,
+        default_tz: ZoneInfo | None = None,
+    ) -> list[NormalizedEvent]:
+        """Load upcoming stored events in their local timezone for Stage 2 fuzzy dedup."""
+        from events.country import country_timezone
+
+        fallback_tz = default_tz or country_timezone(None)
+        async with self._pool.acquire() as conn:
+            rows = await conn.fetch(
+                """
+                SELECT e.title, e.starts_at, e.is_all_day, e.city,
+                       e.source_id, e.source_url, e.timezone, si.country
+                FROM events e
+                LEFT JOIN source_inventory si ON si.source_id = e.source_id
+                WHERE e.starts_at >= NOW() - INTERVAL '1 day'
+                """
+            )
+        events: list[NormalizedEvent] = []
+        for row in rows:
+            tz_zone: ZoneInfo | None = None
+            if row["timezone"]:
+                try:
+                    tz_zone = ZoneInfo(row["timezone"])
+                except Exception:
+                    tz_zone = None
+            if tz_zone is None and source_timezones and row["source_id"] in source_timezones:
+                tz_zone = source_timezones[row["source_id"]]
+            if tz_zone is None and row["country"]:
+                try:
+                    tz_zone = country_timezone(row["country"])
+                except Exception:
+                    tz_zone = None
+            if tz_zone is None:
+                tz_zone = fallback_tz
+
+            starts = row["starts_at"]
+            if starts.tzinfo is not None:
+                starts = starts.astimezone(tz_zone).replace(tzinfo=None)
+            events.append(
+                NormalizedEvent(
+                    title=row["title"],
+                    starts_at=starts,
+                    is_all_day=bool(row["is_all_day"]),
+                    city=row["city"],
+                    source_id=row["source_id"],
+                    source_url=row["source_url"],
+                    timezone=tz_zone.key,
+                )
+            )
+        return events
+
     async def search_nearby(
         self,
         lat: float,
         lng: float,
         radius_km: float = 25.0,
         limit: int = 50,
-        category: Optional[str] = None,
-        from_date: Optional[datetime] = None,
+        category: str | None = None,
+        from_date: datetime | None = None,
     ) -> list[dict]:
         """Search for events near a location."""
-        from_date = from_date or datetime.now(timezone.utc)
+        from_date = from_date or datetime.now(UTC)
 
         query = """
             SELECT *,
-                   ST_Distance(geom, ST_SetSRID(ST_MakePoint($2, $1), 4326)::geography) / 1000.0 AS distance_km
+                   ST_Distance(geom::geography, ST_SetSRID(ST_MakePoint($2, $1), 4326)::geography) / 1000.0 AS distance_km
             FROM events
             WHERE starts_at >= $3
               AND geom IS NOT NULL
@@ -526,11 +614,11 @@ class EventDatabase:
         }
         parts = []
         values = []
-        for i, (key, val) in enumerate(fields.items(), start=1):
+        for key, val in fields.items():
             if key not in allowed:
                 continue
-            parts.append(f"{key} = ${i}")
             values.append(val)
+            parts.append(f"{key} = ${len(values)}")
         if not parts:
             return
         values.append(outreach_id)
@@ -552,8 +640,14 @@ class EventDatabase:
             params.append(status)
             conditions.append(f"status = ${len(params)}")
         if country_id:
-            params.append(country_id)
-            conditions.append(f"country_id = ${len(params)}")
+            from events.country import resolve_country_id
+
+            resolved = resolve_country_id(country_id) or country_id.strip().lower()
+            params.append(resolved.lower())
+            params.append(country_id.strip().lower())
+            conditions.append(
+                f"(LOWER(country_id) = ${len(params) - 1} OR LOWER(country_id) = ${len(params)})"
+            )
         if source_id:
             params.append(source_id)
             conditions.append(f"source_id = ${len(params)}")
@@ -573,21 +667,18 @@ class EventDatabase:
         limit: int = 50,
     ) -> list[dict]:
         """Find LLM/smart sources not yet in outreach_log."""
+        from events.country import resolve_country_id
+
         params: list = []
         country_filter = ""
         if country_id:
-            # Match by first two chars of source_id or by source_inventory join
-            params.append(country_id.lower())
-            country_filter = """
-                AND EXISTS (
-                    SELECT 1 FROM source_inventory si2
-                    WHERE si2.source_id = si.source_id
-                )
-            """
+            resolved = resolve_country_id(country_id) or country_id.lower()
+            params.append(resolved.lower())
+            country_filter = f"AND LOWER(COALESCE(si.country, 'finland')) = ${len(params)}"
         params.append(limit)
         sql = f"""
             SELECT si.source_id, si.name, si.url, si.extract_method,
-                   si.default_city, si.tags
+                   si.default_city, si.tags, si.country
             FROM source_inventory si
             WHERE si.enabled = TRUE
               AND si.extract_method IN ('llm', 'smart')
@@ -623,17 +714,26 @@ class EventDatabase:
         is_all_day: bool,
         threshold: float = 0.85,
         limit: int = 5,
+        tz: ZoneInfo | None = None,
     ) -> list[dict]:
         """Find stored events with similar embeddings that can be the same event:
         same city, start on the same local date, and either the same start minute
         or at least one of the two all-day (the rule of the dedup key).
-
-        `starts_at` is the naive local wall clock the pipeline writes. The day and
-        minute bounds go to asyncpg as naive values too, so they become instants
-        the way the stored starts were written (in this process's time zone).
         """
-        day = datetime.combine(starts_at.date(), datetime.min.time())
-        minute = starts_at.replace(second=0, microsecond=0)
+        if not embedding or not any(embedding):
+            return []
+        local = starts_at
+        if local.tzinfo is not None:
+            if tz is not None:
+                local = local.astimezone(tz)
+            day = datetime.combine(local.date(), datetime.min.time(), tzinfo=local.tzinfo)
+            minute = local.replace(second=0, microsecond=0)
+        elif tz is not None:
+            day = datetime.combine(local.date(), datetime.min.time(), tzinfo=tz)
+            minute = local.replace(second=0, microsecond=0, tzinfo=tz)
+        else:
+            day = datetime.combine(local.date(), datetime.min.time())
+            minute = local.replace(second=0, microsecond=0)
         try:
             async with self._pool.acquire() as conn:
                 rows = await conn.fetch(
@@ -655,19 +755,47 @@ class EventDatabase:
                     minute, minute + timedelta(minutes=1),
                 )
                 return [dict(row) for row in rows]
-        except Exception:
+        except (asyncpg.UndefinedObjectError, asyncpg.UndefinedFunctionError, asyncpg.UndefinedColumnError):
             return []  # pgvector not available
+        except Exception as e:
+            logger.warning("find_similar_events_error", error=str(e))
+            return []
 
     async def update_embedding(self, dedup_key: str, embedding: list[float]):
         """Store an embedding for an event."""
+        if not embedding or not any(embedding):
+            return
         try:
             async with self._pool.acquire() as conn:
                 await conn.execute(
                     "UPDATE events SET embedding = $1::vector WHERE dedup_key = $2",
                     str(embedding), dedup_key,
                 )
-        except Exception:
+        except (asyncpg.UndefinedObjectError, asyncpg.UndefinedFunctionError, asyncpg.UndefinedColumnError):
             pass  # pgvector not available
+        except Exception as e:
+            logger.warning("update_embedding_error", dedup_key=dedup_key, error=str(e))
+
+    async def update_embeddings_batch(self, pairs: list[tuple[str, list[float]]]) -> None:
+        """Store embeddings for multiple events in one statement."""
+        valid = [(k, str(emb)) for k, emb in pairs if emb and any(emb)]
+        if not valid:
+            return
+        try:
+            async with self._pool.acquire() as conn:
+                await conn.execute(
+                    """
+                    UPDATE events e SET embedding = m.emb::vector
+                    FROM unnest($1::text[], $2::text[]) AS m(dedup_key, emb)
+                    WHERE e.dedup_key = m.dedup_key
+                    """,
+                    [k for k, _ in valid],
+                    [v for _, v in valid],
+                )
+        except (asyncpg.UndefinedObjectError, asyncpg.UndefinedFunctionError, asyncpg.UndefinedColumnError):
+            pass  # pgvector not available
+        except Exception as e:
+            logger.warning("update_embeddings_batch_error", count=len(valid), error=str(e))
 
     # ------------------------------------------------------------------
     # Geocode cache
@@ -734,7 +862,7 @@ class EventDatabase:
                     source_id, started_at, duration_secs,
                     raw_count, new_count, error_count, success
                 FROM source_runs
-                ORDER BY source_id, started_at DESC
+                ORDER BY source_id, started_at DESC, id DESC
             """)
             return [dict(row) for row in rows]
 
@@ -750,15 +878,15 @@ class EventDatabase:
                     """
                     INSERT INTO source_inventory
                         (source_id, name, url, fetch_method, extract_method,
-                         default_city, enabled, tags, schedule, updated_at)
-                    VALUES ($1, $2, $3, $4, $5, $6, $7, $8::text[], $9, NOW())
+                         default_city, country, enabled, tags, schedule, updated_at)
+                    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::text[], $10, NOW())
                     ON CONFLICT (source_id) DO UPDATE SET
                         name = $2, url = $3, fetch_method = $4, extract_method = $5,
-                        default_city = $6, enabled = $7, tags = $8::text[],
-                        schedule = $9, updated_at = NOW()
+                        default_city = $6, country = $7, enabled = $8, tags = $9::text[],
+                        schedule = $10, updated_at = NOW()
                     """,
                     s["id"], s["name"], s["url"], s["fetch"], s["extract"],
-                    s["city"], s["enabled"], s["tags"], s["schedule"],
+                    s["city"], s.get("country"), s["enabled"], s["tags"], s["schedule"],
                 )
 
     async def get_source_dashboard(self) -> list[dict]:
@@ -785,7 +913,7 @@ class EventDatabase:
                 LEFT JOIN LATERAL (
                     SELECT * FROM source_runs
                     WHERE source_id = si.source_id
-                    ORDER BY started_at DESC LIMIT 1
+                    ORDER BY started_at DESC, id DESC LIMIT 1
                 ) sr ON true
                 LEFT JOIN LATERAL (
                     SELECT
@@ -801,11 +929,11 @@ class EventDatabase:
         self,
         city: str,
         limit: int = 50,
-        category: Optional[str] = None,
-        from_date: Optional[datetime] = None,
+        category: str | None = None,
+        from_date: datetime | None = None,
     ) -> list[dict]:
         """Search for events in a specific city."""
-        from_date = from_date or datetime.now(timezone.utc)
+        from_date = from_date or datetime.now(UTC)
 
         query = """
             SELECT * FROM events
@@ -838,7 +966,7 @@ class EventDatabase:
                        duplicate_count, error_count, errors, success
                 FROM source_runs
                 WHERE source_id = $1
-                ORDER BY started_at DESC
+                ORDER BY started_at DESC, id DESC
                 LIMIT $2
             """, source_id, limit)
             return [dict(row) for row in rows]
@@ -868,7 +996,7 @@ class EventDatabase:
                 latest AS (
                     SELECT DISTINCT ON (source_id) source_id, success
                     FROM source_runs
-                    ORDER BY source_id, started_at DESC
+                    ORDER BY source_id, started_at DESC, id DESC
                 )
                 SELECT
                     p.source_id, p.first_run, p.last_events_at, p.recent_runs,
@@ -897,7 +1025,7 @@ class EventDatabase:
                         error_count,
                         errors,
                         started_at,
-                        ROW_NUMBER() OVER (PARTITION BY source_id ORDER BY started_at DESC) AS rn
+                        ROW_NUMBER() OVER (PARTITION BY source_id ORDER BY started_at DESC, id DESC) AS rn
                     FROM source_runs
                 ),
                 stats AS (
@@ -923,12 +1051,13 @@ class EventDatabase:
                         WHERE rn <= 10
                     ) sub
                     WHERE NOT success
-                      AND rn <= (
-                          SELECT MIN(r2.rn) - 1
-                          FROM recent r2
-                          WHERE r2.source_id = sub.source_id AND r2.success
-                          UNION ALL SELECT 10
-                          LIMIT 1
+                      AND rn <= COALESCE(
+                          (
+                              SELECT MIN(r2.rn) - 1
+                              FROM recent r2
+                              WHERE r2.source_id = sub.source_id AND r2.success
+                          ),
+                          10
                       )
                     GROUP BY source_id
                 ),
@@ -992,6 +1121,7 @@ CREATE TABLE IF NOT EXISTS events (
 
     -- Full-text search: text search configuration of the source's country
     fts_config      REGCONFIG NOT NULL,
+    timezone        TEXT,
 
     -- Metadata
     created_at      TIMESTAMPTZ DEFAULT NOW(),
@@ -1003,13 +1133,15 @@ CREATE INDEX IF NOT EXISTS idx_events_starts_at ON events (starts_at);
 CREATE INDEX IF NOT EXISTS idx_events_city ON events (LOWER(city));
 CREATE INDEX IF NOT EXISTS idx_events_categories ON events USING GIN (categories);
 CREATE INDEX IF NOT EXISTS idx_events_geom ON events USING GIST (geom);
+CREATE INDEX IF NOT EXISTS idx_events_geom_geog ON events USING GIST ((geom::geography));
 CREATE INDEX IF NOT EXISTS idx_events_source ON events (source_id);
-CREATE INDEX IF NOT EXISTS idx_events_dedup ON events (dedup_key);
+DROP INDEX IF EXISTS idx_events_dedup;
 
 -- Full-text search in each event's own language. A database from before
 -- 2026-11-30 gets the column here; init_schema fills it and builds the index
 -- (FTS_INDEX_SQL) after this script. The old Finnish-only index goes.
 ALTER TABLE events ADD COLUMN IF NOT EXISTS fts_config REGCONFIG;
+ALTER TABLE events ADD COLUMN IF NOT EXISTS timezone TEXT;
 DROP INDEX IF EXISTS idx_events_fts;
 
 -- Geocoding cache (persists across pipeline runs)
@@ -1053,12 +1185,15 @@ CREATE TABLE IF NOT EXISTS source_inventory (
     fetch_method    TEXT,
     extract_method  TEXT,
     default_city    TEXT,
+    country         TEXT,
     enabled         BOOLEAN DEFAULT TRUE,
     tags            TEXT[],
     schedule        TEXT,
     created_at      TIMESTAMPTZ DEFAULT NOW(),
     updated_at      TIMESTAMPTZ DEFAULT NOW()
 );
+
+ALTER TABLE source_inventory ADD COLUMN IF NOT EXISTS country TEXT;
 
 CREATE INDEX IF NOT EXISTS idx_source_inventory_tags ON source_inventory USING GIN (tags);
 

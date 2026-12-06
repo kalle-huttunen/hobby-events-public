@@ -4,23 +4,24 @@ from __future__ import annotations
 
 import asyncio
 from itertools import pairwise
-
-import pytest
-from unittest.mock import AsyncMock, patch, MagicMock
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import httpx2
+import pytest
 from anthropic import AuthenticationError, InternalServerError, RateLimitError
 from anthropic.types import Message, TextBlock, Usage
 
 from events.discovery.classifier import EventPageClassifier
-from events.discovery.orchestrator import DiscoveryOrchestrator
-from events.discovery.prober import SiteProber, ProbeResult
-from events.discovery.onboarder import SourceOnboarder
 from events.discovery.models import (
-    URLCandidate, ClassificationResult, CandidateStatus, SeedSource,
+    CandidateStatus,
+    ClassificationResult,
+    SeedSource,
+    URLCandidate,
 )
+from events.discovery.onboarder import SourceOnboarder
+from events.discovery.orchestrator import DiscoveryOrchestrator
+from events.discovery.prober import ProbeResult, SiteProber
 from events.fetchers.gate import gate
-
 
 # ---------------------------------------------------------------------------
 # Sample HTML fixtures

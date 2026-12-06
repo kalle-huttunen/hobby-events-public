@@ -7,7 +7,7 @@
 bash deploy/setup.sh
 ```
 
-This installs the venv, starts PostgreSQL, initializes the schema, and enables all systemd timers.
+This installs the venv, starts PostgreSQL, initializes the schema, and enables the core systemd user timers (`events-outreach-poll.timer` is installed and can be enabled once IMAP credentials are set in `.env`; run `loginctl enable-linger $USER` so user timers persist after logout).
 
 ## Manual Setup
 

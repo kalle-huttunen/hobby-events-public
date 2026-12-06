@@ -9,8 +9,14 @@ import httpx
 import structlog
 
 from events.config import user_agent
-from events.country import CountryConfig, load_country
-from events.fetchers.gate import RobotsDisallowed, RobotsUnreachable, gate
+from events.country import load_country
+from events.fetchers.gate import (
+    ResponseTooLargeError,
+    RobotsDisallowed,
+    RobotsUnreachable,
+    UnsafeUrlError,
+    gate,
+)
 
 logger = structlog.get_logger()
 
@@ -89,14 +95,24 @@ class MunicipalityScanner:
 
             # First check if the domain resolves at all
             try:
-                resp = await gate.get(client, base_url)
-                if resp.status_code >= 400:
+                home_resp = await gate.get(client, base_url)
+                if home_resp.status_code >= 400:
                     continue
-            except (httpx.HTTPError, httpx.InvalidURL, RobotsDisallowed, RobotsUnreachable):
+                home_final = str(home_resp.url).rstrip("/")
+                home_len = len(home_resp.text)
+            except (
+                httpx.HTTPError,
+                httpx.InvalidURL,
+                RobotsDisallowed,
+                RobotsUnreachable,
+                UnsafeUrlError,
+                ResponseTooLargeError,
+            ):
                 continue
 
-            # Try each event path (deduplicate trailing-slash variants)
+            # Try each event path (deduplicate trailing-slash variants and post-redirect URLs)
             seen_paths = set()
+            seen_final_urls = {home_final}
             for path in self.country.discovery.event_paths:
                 canonical = path.rstrip("/")
                 if canonical in seen_paths:
@@ -106,12 +122,16 @@ class MunicipalityScanner:
                 url = f"{base_url}{canonical}"
                 try:
                     resp = await gate.get(client, url)
+                    final_url = str(resp.url).rstrip("/")
                     if resp.status_code == 200 and len(resp.text) > 500:
-                        result.urls_found.append(url)
+                        if final_url in seen_final_urls or abs(len(resp.text) - home_len) < 20 and resp.text == home_resp.text:
+                            continue
+                        seen_final_urls.add(final_url)
+                        result.urls_found.append(final_url)
                         logger.debug(
                             "event_page_found",
                             municipality=name,
-                            url=url,
+                            url=final_url,
                         )
                 except (httpx.HTTPError, httpx.InvalidURL, RobotsDisallowed, RobotsUnreachable):
                     continue

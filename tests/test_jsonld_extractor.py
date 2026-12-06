@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import json
+
 import pytest
-import pytest_asyncio
 
 from events.extractors.jsonld import JsonLdExtractor
 from events.fetchers.base import FetchResult

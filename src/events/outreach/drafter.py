@@ -3,13 +3,12 @@
 from __future__ import annotations
 
 import asyncio
-import json
 import time
-from pathlib import Path
 
 import structlog
 
 from .models import OutreachTarget
+from .researcher import _parse_json_object
 
 logger = structlog.get_logger()
 
@@ -48,13 +47,11 @@ INSTRUCTIONS:
 - If they have iCal already visible on the site, mention you found it but need the URL
 - Do NOT mention scraping or HTML extraction — just say you'd like structured data
 
-OUTPUT: Write ONLY a JSON file to {output_path}:
+OUTPUT: Return ONLY a raw JSON object (no markdown, no explanation):
 {{
   "subject": "Email subject line",
   "body": "Full email body text"
 }}
-
-Write ONLY the JSON file. Do not modify any other files.
 """
 
 
@@ -63,12 +60,10 @@ async def draft_email(
     language: str | None = None,
     timeout: int = 90,
 ) -> tuple[str, str]:
-    """Draft a personalized outreach email.
+    """Draft a personalized outreach email (tool-less Claude Code headless).
 
     Returns (subject, body).
     """
-    output_path = Path(f"/tmp/outreach-draft-{target.source_id}.json")
-    output_path.unlink(missing_ok=True)
     start = time.monotonic()
 
     # Determine language
@@ -84,27 +79,33 @@ async def draft_email(
         country_id=target.country_id,
         language_name=lang_name,
         language_code=language,
-        output_path=output_path,
     )
 
+    proc: asyncio.subprocess.Process | None = None
     try:
         proc = await asyncio.create_subprocess_exec(
-            "claude", "-p", prompt,
-            "--allowedTools", "Write",
+            "claude", "-p",
+            "--tools", "",
             "--output-format", "json",
+            stdin=asyncio.subprocess.PIPE,
             stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.PIPE,
         )
-        await asyncio.wait_for(proc.communicate(), timeout=timeout)
+        stdout, stderr = await asyncio.wait_for(
+            proc.communicate(input=prompt.encode("utf-8")),
+            timeout=timeout,
+        )
         elapsed = time.monotonic() - start
+        raw_stderr = stderr.decode("utf-8", errors="replace").strip() if stderr else ""
+        if proc.returncode not in (0, None):
+            raise RuntimeError(f"claude exited with {proc.returncode}: {raw_stderr[:200]}")
 
-        if output_path.exists():
-            raw = output_path.read_text()
-            output_path.unlink(missing_ok=True)
-            data = json.loads(raw)
+        raw_stdout = stdout.decode("utf-8", errors="replace").strip() if stdout else ""
+        if raw_stdout:
+            data = _parse_json_object(raw_stdout)
 
-            subject = data.get("subject", f"Event data request — {target.org_name}")
-            body = data.get("body", "")
+            subject = str(data.get("subject") or f"Event data request — {target.org_name}")
+            body = str(data.get("body") or "")
 
             logger.info(
                 "outreach_draft_done",
@@ -117,27 +118,32 @@ async def draft_email(
         logger.warning("outreach_draft_no_output", source=target.source_id)
         return _fallback_draft(target, language)
 
-    except asyncio.TimeoutError:
+    except TimeoutError:
         logger.warning("outreach_draft_timeout", source=target.source_id, timeout=timeout)
         return _fallback_draft(target, language)
 
     except Exception as e:
         logger.error("outreach_draft_error", source=target.source_id, error=str(e))
         return _fallback_draft(target, language)
-
     finally:
-        output_path.unlink(missing_ok=True)
+        if proc is not None and proc.returncode is None:
+            proc.kill()
+            await proc.wait()
 
 
 def _language_for_country(country_id: str) -> str:
-    """Get primary language for a country ID."""
+    """Get primary language for a country name or ISO code."""
     try:
-        from events.country import load_country
-        country = load_country(country_id.lower() if len(country_id) <= 3 else country_id)
-        return country.languages[0] if country.languages else "en"
+        from events.country import load_country, resolve_country_id
+
+        resolved = resolve_country_id(country_id)
+        if resolved:
+            country = load_country(resolved)
+            return country.languages[0] if country.languages else "en"
     except Exception:
-        mapping = {"FI": "fi", "EE": "et", "SE": "sv", "NO": "no"}
-        return mapping.get(country_id.upper(), "en")
+        pass
+    mapping = {"FI": "fi", "EE": "et", "SE": "sv", "NO": "no"}
+    return mapping.get(country_id.upper(), "en")
 
 
 def _fallback_draft(target: OutreachTarget, language: str) -> tuple[str, str]:

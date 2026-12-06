@@ -2,19 +2,15 @@
 
 from __future__ import annotations
 
-import json
-from datetime import datetime, timezone, timedelta
-from pathlib import Path
-from unittest.mock import AsyncMock, MagicMock, patch
+from datetime import UTC, datetime, timedelta
+from unittest.mock import AsyncMock, patch
 
 import pytest
-import pytest_asyncio
 
-from events.healing.models import HealAction, HealCandidate, HealResult, HealingReport
-from events.healing.detector import find_heal_candidates, HEALABLE_CATEGORIES, SITE_DOWN_CATEGORIES
-from events.healing.validator import validate_config
+from events.healing.detector import HEALABLE_CATEGORIES, SITE_DOWN_CATEGORIES, find_heal_candidates
 from events.healing.healer import SourceHealer
-
+from events.healing.models import HealAction, HealCandidate, HealingReport, HealResult
+from events.healing.validator import validate_config
 
 # ---------------------------------------------------------------------------
 # Models
@@ -56,7 +52,7 @@ class TestHealResult:
 
 class TestHealingReport:
     def test_empty_report(self):
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         report = HealingReport(started_at=now, completed_at=now)
         assert report.candidates_found == 0
         assert report.healed == []
@@ -149,7 +145,7 @@ class TestFindHealCandidates:
                 f"id: {name}\nurl: https://example.com\nenabled: true\n"
             )
 
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         db = AsyncMock()
         db.get_health_summary = AsyncMock(return_value=[
             {"source_id": "src-a", "consecutive_failures": 3, "last_errors": ["parse error"]},

@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import json
+from urllib.parse import urljoin
+
 import structlog
 
 from events.extractors.jsonld import JsonLdExtractor
-from events.models import RawEvent, SourceConfig
 from events.fetchers.base import FetchResult
+from events.models import RawEvent, SourceConfig
 
 logger = structlog.get_logger()
 
@@ -66,17 +68,17 @@ class JsonMapExtractor:
                     if value is not None:
                         mapped[our_field] = value
 
-                # Parse datetime strings into date/time components
-                if "start_date" in mapped and mapped["start_date"]:
+                # Parse datetime strings into date/time components (keep explicit start_time/end_time)
+                if mapped.get("start_date"):
                     date_part, time_part = self._split_datetime(mapped["start_date"])
                     mapped["start_date"] = date_part
                     if time_part:
-                        mapped["start_time"] = time_part
-                if "end_date" in mapped and mapped["end_date"]:
+                        mapped.setdefault("start_time", time_part)
+                if mapped.get("end_date"):
                     date_part, time_part = self._split_datetime(mapped["end_date"])
                     mapped["end_date"] = date_part
                     if time_part:
-                        mapped["end_time"] = time_part
+                        mapped.setdefault("end_time", time_part)
 
                 # Handle categories: if it's a list of objects with @id, extract IDs
                 if "categories" in mapped and isinstance(mapped["categories"], list):
@@ -90,19 +92,42 @@ class JsonMapExtractor:
                             cats.append(cat)
                     mapped["categories"] = cats
 
-                # Convert numeric price to string
-                if "price" in mapped and isinstance(mapped["price"], (int, float)):
-                    cents = int(mapped["price"])
-                    if cents == 0:
-                        mapped["price"] = "0"
-                    else:
-                        mapped["price"] = f"{cents / 100:.2f}€"
+                # Convert numeric price to string (ignore bool; scale cents only when configured or mapped)
+                if "price" in mapped:
+                    raw_price = mapped["price"]
+                    is_cents = bool(
+                        (config.api and config.api.price_in_cents)
+                        or ("cent" in field_map.get("price", "").lower())
+                    )
+                    if isinstance(raw_price, bool):
+                        mapped.pop("price", None)
+                    elif isinstance(raw_price, (int, float)):
+                        if raw_price == 0:
+                            mapped["price"] = "0"
+                        elif is_cents:
+                            mapped["price"] = f"{raw_price / 100:.2f}€"
+                        else:
+                            mapped["price"] = f"{raw_price:.2f}€"
 
-                # Apply defaults
+                # Apply defaults and resolve/sanitize URLs
                 if not mapped.get("city") and config.location.default_city:
                     mapped["city"] = config.location.default_city
 
-                mapped["source_url"] = mapped.get("source_url", config.url)
+                for url_field in ("registration_url", "image_url"):
+                    val = mapped.get(url_field)
+                    if isinstance(val, str) and val.strip():
+                        resolved = urljoin(config.url, val.strip())
+                        mapped[url_field] = resolved if resolved.startswith(("http://", "https://")) else None
+                    elif val is not None:
+                        mapped[url_field] = None
+                src_url = mapped.get("source_url")
+                if isinstance(src_url, str) and src_url.strip():
+                    resolved_src = urljoin(config.url, src_url.strip())
+                    mapped["source_url"] = (
+                        resolved_src if resolved_src.startswith(("http://", "https://")) else config.url
+                    )
+                else:
+                    mapped["source_url"] = config.url
 
                 event = RawEvent(**mapped)
                 events.append(event)
@@ -122,7 +147,7 @@ class JsonMapExtractor:
         """Resolve a dot-notation path with | fallback chains."""
         for option in path.split("|"):
             value = self._resolve_single(data, option.strip())
-            if value is not None and value != "":
+            if value is not None and value != "" and value != {} and value != []:
                 return value
         return None
 

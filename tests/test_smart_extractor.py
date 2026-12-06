@@ -7,10 +7,10 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from events.extractors.smart import SmartExtractor
 from events.extractors.quality import QualityGate
+from events.extractors.smart import SmartExtractor
 from events.fetchers.base import FetchResult
-from events.models import RawEvent, SourceConfig, ExtractMethod
+from events.models import ExtractMethod, RawEvent, SourceConfig
 
 
 def _config(template=None):

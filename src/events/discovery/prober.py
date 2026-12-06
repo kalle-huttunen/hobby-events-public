@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import re
-from urllib.parse import urlparse, urljoin
+from urllib.parse import urljoin, urlparse
 
 import httpx
 import structlog
 from bs4 import BeautifulSoup
 
 from events.config import user_agent
+from events.extractors.html_clean import DATE_RE as DATE_PATTERN
 from events.fetchers.gate import RobotsDisallowed, RobotsUnreachable, gate
 
 logger = structlog.get_logger()
@@ -32,9 +33,6 @@ def get_event_paths(country_id: str | None = None) -> list[str]:
             pass
     return DEFAULT_EVENT_PATHS
 
-DATE_PATTERN = re.compile(
-    r'\b\d{1,2}\.\d{1,2}\.(?:202[5-9])?\b|\b202[5-9]-\d{2}-\d{2}\b'
-)
 
 # Known API platforms to detect
 PLATFORM_SIGNATURES = {
@@ -88,11 +86,14 @@ class SiteProber:
                 if result.jsonld_count > 0 and not result.best_method:
                     result.best_method = "jsonld"
 
-                # 4. Check for WordPress REST API
-                wp_endpoint = await self._probe_wp_api(client, domain)
+                # 4. Check for WordPress REST API (preserve jsonld if already found)
+                parsed_final = urlparse(final_url)
+                scheme = parsed_final.scheme or "https"
+                wp_endpoint = await self._probe_wp_api(client, domain, scheme=scheme)
                 if wp_endpoint:
                     result.wp_api_endpoint = wp_endpoint
-                    result.best_method = "wp_api"
+                    if not result.best_method:
+                        result.best_method = "wp_api"
 
                 # 4. Check for date patterns on page
                 dates = DATE_PATTERN.findall(html)
@@ -164,10 +165,16 @@ class SiteProber:
             if href:
                 return urljoin(base_url, href)
 
-        # Check <a> tags for iCal links
+        # Check <a> tags for iCal links (including .ics?query and webcal(s)://)
         for a in soup.find_all("a", href=True):
-            href = a["href"]
-            if href.endswith(".ics") or "ical=1" in href:
+            href = str(a["href"]).strip()
+            href_lower = href.lower()
+            is_ical = (
+                href_lower.startswith(("webcal://", "webcals://"))
+                or re.search(r"\.ics(?:[?#]|$)", href_lower) is not None
+                or re.search(r"[?&](?:ical|format=ical)(?:[=&]|$)", href_lower) is not None
+            )
+            if is_ical:
                 abs_url = urljoin(base_url, href)
                 # Filter out RSS/comment feeds
                 if any(bad in abs_url.lower() for bad in ["/feed", "comments", "rss", "atom"]):
@@ -177,23 +184,27 @@ class SiteProber:
         return None
 
     async def _validate_ical(self, client: httpx.AsyncClient, url: str) -> bool:
+        from events.fetchers.ical import http_url
+
         try:
-            resp = await gate.get(client, url)
-            return "BEGIN:VCALENDAR" in resp.text[:500]
+            resp = await gate.get(client, http_url(url))
+            return "BEGIN:VCALENDAR" in resp.text.lstrip("\ufeff")[:500].upper()
         except Exception:
             return False
 
-    async def _probe_wp_api(self, client: httpx.AsyncClient, domain: str) -> str | None:
+    async def _probe_wp_api(self, client: httpx.AsyncClient, domain: str, *, scheme: str = "https") -> str | None:
         for endpoint in [
             "/wp-json/wp/v2/tribe_events?per_page=1",
-            "/wp-json/wp/v2/posts?per_page=1&categories=tapahtumat",
+            "/wp-json/tribe/events/v1/events?per_page=1",
         ]:
             try:
-                resp = await gate.get(client, f"https://{domain}{endpoint}")
+                resp = await gate.get(client, f"{scheme}://{domain}{endpoint}")
                 if resp.status_code == 200:
                     data = resp.json()
-                    if isinstance(data, list) and len(data) > 0:
-                        return f"https://{domain}{endpoint.split('?')[0]}"
+                    if (isinstance(data, list) and len(data) > 0) or (
+                        isinstance(data, dict) and isinstance(data.get("events"), list) and data["events"]
+                    ):
+                        return f"{scheme}://{domain}{endpoint.split('?')[0]}"
             except Exception:
                 pass
         return None
@@ -222,9 +233,9 @@ class SiteProber:
         import json
         soup = BeautifulSoup(html, "lxml")
         count = 0
-        for script in soup.find_all("script", {"type": "application/ld+json"}):
+        for script in soup.find_all("script", {"type": re.compile(r"application/ld\+json", re.I)}):
             try:
-                data = json.loads(script.string or "")
+                data = json.loads(script.get_text() or "")
                 count += self._count_events_in_jsonld(data)
             except (json.JSONDecodeError, TypeError):
                 continue

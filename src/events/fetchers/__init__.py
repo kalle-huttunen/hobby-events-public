@@ -1,8 +1,8 @@
 """Fetchers — retrieve raw content from event sources."""
 
-from .http import HttpFetcher
-from .playwright import PlaywrightFetcher
 from .api import ApiFetcher
+from .http import HttpFetcher
 from .ical import IcalFetcher
+from .playwright import PlaywrightFetcher
 
-__all__ = ["HttpFetcher", "PlaywrightFetcher", "ApiFetcher", "IcalFetcher"]
+__all__ = ["ApiFetcher", "HttpFetcher", "IcalFetcher", "PlaywrightFetcher"]

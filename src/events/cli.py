@@ -4,14 +4,20 @@ from __future__ import annotations
 
 import asyncio
 import json
+from datetime import UTC
 from pathlib import Path
 
-import typer
 import structlog
+import typer
 from rich.console import Console
 from rich.table import Table
 
-from events.config import CONFIG_DIR, COUNTRY_DIR, get_dsn, time_ago  # Shared config (loads .env on import)
+from events.config import (  # Shared config (loads .env on import)
+    CONFIG_DIR,
+    COUNTRY_DIR,
+    get_dsn,
+    time_ago,
+)
 
 structlog.configure(
     processors=[
@@ -61,6 +67,7 @@ async def _run(
 
     # Connect to DB unless dry-run
     db = None
+    registry = None
     if not dry_run:
         db = EventDatabase(dsn=get_dsn(dsn))
         await db.connect()
@@ -77,6 +84,10 @@ async def _run(
         console.print(f"Loaded [bold]{count}[/bold] source configs")
         if dry_run:
             console.print("[yellow]Dry run — events will not be saved to database[/yellow]")
+
+        if scheduled and dry_run:
+            console.print("[red]--scheduled cannot be combined with --dry-run (schedules require DB run history)[/red]")
+            raise typer.Exit(2)
 
         if source:
             if source not in registry.sources:
@@ -110,6 +121,8 @@ async def _run(
             f"{total_dups} duplicates, {total_errors} errors"
         )
     finally:
+        if registry is not None:
+            await registry.close()
         if db:
             await db.close()
 
@@ -196,26 +209,27 @@ def validate(
                 raise ValueError("timezone is missing (an IANA name such as Europe/Helsinki)")
             console.print(f"  [green]OK[/green]  countries/{path.name}")
         except (OSError, TypeError, ValueError, yaml.YAMLError) as e:  # ValidationError is a ValueError
-            console.print(f"  [red]ERR[/red] countries/{path.name}: {e}")
+            console.print(f"  ERR countries/{path.name}: {e}", style="red", markup=False)
             errors += 1
 
     for path in sorted(Path(config_dir).glob("*.yaml")):
         try:
             import yaml
+
             from events.models import SourceConfig
             with open(path) as f:
                 data = yaml.safe_load(f)
             SourceConfig(**data)
             console.print(f"  [green]OK[/green]  {path.name}")
         except Exception as e:
-            console.print(f"  [red]ERR[/red] {path.name}: {e}")
+            console.print(f"  ERR {path.name}: {e}", style="red", markup=False)
             errors += 1
 
     if errors:
         console.print(f"\n[red]{errors} config(s) have errors[/red]")
         raise typer.Exit(1)
     else:
-        console.print(f"\n[green]All configs valid[/green]")
+        console.print("\n[green]All configs valid[/green]")
 
 
 @app.command()
@@ -241,10 +255,13 @@ async def _init_db(dsn: str | None, config_dir: str = str(CONFIG_DIR)):
     # configuration. Without the source configs every such row would get the
     # default country's, so stop instead.
     registry = AdapterRegistry(config_dir=config_dir)
-    if not registry.load_configs():
-        console.print(f"[red]No source configs in {config_dir}[/red]")
-        raise typer.Exit(1)
-    fts_by_source = {sid: fts_config(c.location.country) for sid, c in registry.sources.items()}
+    try:
+        if not registry.load_configs():
+            console.print(f"[red]No source configs in {config_dir}[/red]")
+            raise typer.Exit(1)
+        fts_by_source = {sid: fts_config(c.location.country) for sid, c in registry.sources.items()}
+    finally:
+        await registry.close()
 
     db = EventDatabase(dsn=get_dsn(dsn))
     await db.connect()
@@ -431,6 +448,7 @@ def sources(
 
 async def _sources(config_dir: str, dsn: str | None):
     import yaml
+
     from events.db import EventDatabase
 
     db = EventDatabase(dsn=get_dsn(dsn))
@@ -449,6 +467,7 @@ async def _sources(config_dir: str, dsn: str | None):
                     "fetch": data.get("fetch", {}).get("method", ""),
                     "extract": data.get("extract", {}).get("method", ""),
                     "city": data.get("location", {}).get("default_city", ""),
+                    "country": data.get("location", {}).get("country") or "finland",
                     "enabled": data.get("enabled", True),
                     "tags": data.get("tags", []),
                     "schedule": data.get("schedule", ""),
@@ -466,7 +485,6 @@ async def _sources(config_dir: str, dsn: str | None):
         enabled = sum(1 for r in rows if r["enabled"])
         with_events = sum(1 for r in rows if r.get("event_count") and r["event_count"] > 0)
         total_events = sum(r.get("future_count") or 0 for r in rows)
-        has_run = sum(1 for r in rows if r.get("last_run"))
 
         console.print(f"\n[bold]Source Inventory[/bold]: {total} total, {enabled} enabled, {with_events} producing events")
         console.print(f"[bold]Events[/bold]: {total_events} future events from {with_events} sources")
@@ -519,14 +537,15 @@ async def _sources(config_dir: str, dsn: str | None):
 
 async def _get_due_sources(registry, db) -> list[str]:
     """Determine which sources are due based on cron schedule and last run time."""
-    from datetime import datetime, timezone
+    from datetime import datetime
+
     from croniter import croniter
 
     # Get last run times
     runs = await db.get_source_status()
     last_run_map = {r["source_id"]: r["started_at"] for r in runs}
 
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     due = []
 
     for source_id, config in registry.sources.items():
@@ -540,14 +559,14 @@ async def _get_due_sources(registry, db) -> list[str]:
             continue
 
         if last_run.tzinfo is None:
-            last_run = last_run.replace(tzinfo=timezone.utc)
+            last_run = last_run.replace(tzinfo=UTC)
 
         # Check if a cron tick has passed since last run
         try:
             cron = croniter(config.schedule, last_run)
             next_run = cron.get_next(datetime)
             if next_run.tzinfo is None:
-                next_run = next_run.replace(tzinfo=timezone.utc)
+                next_run = next_run.replace(tzinfo=UTC)
             if next_run <= now:
                 due.append(source_id)
         except (ValueError, KeyError):
@@ -563,59 +582,38 @@ def generate_config(
     name: str = typer.Option(None, "--name", "-n", help="Source name"),
     output: str = typer.Option(None, "--output", "-o", help="Output file path"),
 ):
-    """
-    Generate a source config YAML from a URL.
-
-    Fetches the page, analyzes its structure, and produces a starter config.
-    In the future this could use an LLM to auto-detect the best strategy.
-    """
+    """Generate a starter source config YAML from a URL."""
     from urllib.parse import urlparse
 
+    from events.config_generator import generate_config_yaml
+
     parsed = urlparse(url)
-    source_id = parsed.netloc.replace(".", "-").replace("www-", "")
-    source_name = name or parsed.netloc.replace("www.", "")
+    source_name = name or (parsed.hostname or parsed.netloc).removeprefix("www.")
 
-    # Detect likely fetch/extract method from URL patterns
     fetch_method = "http"
-    extract_method = "llm"
+    extract_method = "smart"
+    analysis: dict = {
+        "source_name": source_name,
+        "fetch_method": fetch_method,
+        "extract_method": extract_method,
+    }
 
-    if url.endswith(".ics") or "calendar" in url.lower():
-        fetch_method = "ical"
-        extract_method = "ical"
+    if url.lower().endswith(".ics") or url.lower().startswith(("webcal://", "webcals://")) or "calendar" in url.lower():
+        analysis["fetch_method"] = "ical"
+        analysis["extract_method"] = "ical"
+        analysis["ical_url"] = url
     elif "/api/" in url or url.endswith("/json") or "api." in parsed.netloc:
-        fetch_method = "api"
-        extract_method = "json_map"
+        analysis["fetch_method"] = "api"
+        analysis["extract_method"] = "json_map"
+        analysis["api_url"] = url
 
-    config_yaml = f"""# Auto-generated config for {source_name}
-# Review and adjust before using!
-
-id: {source_id}
-name: "{source_name}"
-url: "{url}"
-
-fetch:
-  method: {fetch_method}
-  max_pages: 5
-
-extract:
-  method: {extract_method}
-  hint: ""
-  # css_selector: "main .events-list"  # Uncomment and adjust to scope extraction
-
-location:
-  default_city: ""  # Set the default city
-  geocode: true
-
-schedule: "0 8 * * *"
-enabled: true
-tags: []
-"""
+    config_yaml = generate_config_yaml(url, analysis)
 
     if output:
         Path(output).write_text(config_yaml)
         console.print(f"Config written to [bold]{output}[/bold]")
     else:
-        console.print(config_yaml)
+        console.print(config_yaml, markup=False)
 
 
 # ---------------------------------------------------------------------------
@@ -810,7 +808,6 @@ def discover_add_urls(
 
 def _print_discovery_status(orch):
     """Print a status summary table."""
-    from events.discovery.orchestrator import DiscoveryOrchestrator
 
     counts = orch.get_status_counts()
     total = sum(counts.values())
@@ -975,7 +972,7 @@ async def _health(
         summary = stats["summary"]
 
         # Overall stats
-        console.print(f"\n[bold]Source Health[/bold]")
+        console.print("\n[bold]Source Health[/bold]")
         console.print(
             f"  Healthy: [green]{stats['healthy']}[/green]  "
             f"Failing: [red]{stats['failing']}[/red]  "
@@ -1097,6 +1094,7 @@ async def _heal(
                 "completed_at": healing_report.completed_at.isoformat(),
                 "candidates_found": healing_report.candidates_found,
                 "healed": [r.model_dump(mode="json") for r in healing_report.healed],
+                "disabled": [r.model_dump(mode="json") for r in healing_report.disabled],
                 "failed": [r.model_dump(mode="json") for r in healing_report.failed],
                 "flagged": [r.model_dump(mode="json") for r in healing_report.flagged],
                 "skipped": [r.model_dump(mode="json") for r in healing_report.skipped],
@@ -1105,28 +1103,33 @@ async def _heal(
             return
 
         # Rich console output
-        console.print(f"[bold]Self-Healing Report[/bold]")
+        console.print("[bold]Self-Healing Report[/bold]")
         console.print(f"  Candidates found: {healing_report.candidates_found}")
 
         if healing_report.healed:
             console.print(f"\n[green bold]Healed ({len(healing_report.healed)}):[/green bold]")
             for r in healing_report.healed:
-                console.print(f"  [green]✓[/green] {r.source_id} — {r.reason} ({r.dry_run_events} events)")
+                console.print(f"  ✓ {r.source_id} — {r.reason} ({r.dry_run_events} events)", style="green", markup=False)
+
+        if healing_report.disabled:
+            console.print(f"\n[yellow bold]Disabled ({len(healing_report.disabled)}):[/yellow bold]")
+            for r in healing_report.disabled:
+                console.print(f"  - {r.source_id} — {r.reason}", style="yellow", markup=False)
 
         if healing_report.flagged:
             console.print(f"\n[yellow bold]Flagged for human review ({len(healing_report.flagged)}):[/yellow bold]")
             for r in healing_report.flagged:
-                console.print(f"  [yellow]?[/yellow] {r.source_id} — {r.reason}")
+                console.print(f"  ? {r.source_id} — {r.reason}", style="yellow", markup=False)
 
         if healing_report.failed:
             console.print(f"\n[red bold]Failed ({len(healing_report.failed)}):[/red bold]")
             for r in healing_report.failed:
-                console.print(f"  [red]✗[/red] {r.source_id} — {r.reason}")
+                console.print(f"  ✗ {r.source_id} — {r.reason}", style="red", markup=False)
 
         if healing_report.skipped:
             console.print(f"\n[dim]Skipped ({len(healing_report.skipped)}):[/dim]")
             for r in healing_report.skipped:
-                console.print(f"  [dim]-[/dim] {r.source_id} — {r.reason}")
+                console.print(f"  - {r.source_id} — {r.reason}", style="dim", markup=False)
 
         if healing_report.candidates_found == 0:
             console.print("\n[green]No sources need healing.[/green]")
@@ -1187,9 +1190,9 @@ async def _expand_scan_municipalities(
         for r in report.results:
             all_urls.extend(r.urls_found)
 
-        orch = DiscoveryOrchestrator(config_dir=config_dir)
+        orch = DiscoveryOrchestrator(config_dir=config_dir, country_id=country_id)
         count = orch.add_urls(all_urls, source=f"municipality-scan-{country_id}")
-        console.print(f"[green]{count}[/green] new URLs added to discovery pool")
+        console.print(f"[green]{count}[/green] new URLs added to discovery pool ({country_id})")
 
 
 @expand_app.command("list-countries")
@@ -1297,8 +1300,8 @@ async def _outreach_research(
     dsn: str | None,
 ):
     from events.db import EventDatabase
-    from events.outreach.researcher import research_org
     from events.outreach.drafter import draft_email
+    from events.outreach.researcher import research_org
 
     db = EventDatabase(dsn=get_dsn(dsn))
     await db.connect()
@@ -1307,13 +1310,12 @@ async def _outreach_research(
         # Get targets
         if source_ids:
             targets = []
-            for sid in source_ids:
-                rows = await db.get_llm_sources_for_outreach(limit=1)
-                # Also try direct lookup
-                async with db._pool.acquire() as conn:
+            async with db._pool.acquire() as conn:
+                for sid in source_ids:
                     row = await conn.fetchrow(
-                        "SELECT source_id, name, url, extract_method, default_city, tags "
-                        "FROM source_inventory WHERE source_id = $1", sid,
+                        "SELECT source_id, name, url, extract_method, default_city, tags, country "
+                        "FROM source_inventory WHERE source_id = $1",
+                        sid,
                     )
                     if row:
                         targets.append(dict(row))
@@ -1328,20 +1330,25 @@ async def _outreach_research(
 
         for target in targets:
             sid = target["source_id"]
-            console.print(f"[bold]{sid}[/bold] — {target.get('name', '')}")
+            console.print(f"{sid} — {target.get('name', '')}", markup=False)
+
+            from events.country import resolve_country_id
+
+            raw_country = country or target.get("country") or "finland"
+            target_country = resolve_country_id(raw_country) or raw_country.lower()
 
             # Step 1: Research
             result = await research_org(
                 source_id=sid,
                 source_url=target.get("url", ""),
                 org_name=target.get("name", sid),
-                country_id=country or "FI",
+                country_id=target_country,
                 timeout=timeout,
             )
-            console.print(f"  Contact: {result.contact_email or '[not found]'}")
-            console.print(f"  Platform: {result.platform or '[unknown]'}")
+            console.print(f"  Contact: {result.contact_email or '(not found)'}", markup=False)
+            console.print(f"  Platform: {result.platform or '(unknown)'}", markup=False)
             if result.research_notes:
-                console.print(f"  Notes: {result.research_notes[:100]}")
+                console.print(f"  Notes: {result.research_notes[:100]}", markup=False)
 
             if dry_run:
                 console.print("  [yellow]Dry-run — skipping draft and DB write[/yellow]\n")
@@ -1352,7 +1359,7 @@ async def _outreach_research(
                 target=result,
                 timeout=timeout,
             )
-            console.print(f"  Draft: {subject}")
+            console.print(f"  Draft: {subject}", markup=False)
 
             # Step 3: Save to DB
             outreach_id = await db.record_outreach(
@@ -1398,10 +1405,10 @@ async def _outreach_drafts(country: str | None, limit: int, dsn: str | None):
             return
 
         for row in rows:
-            console.print(f"\n[bold]#{row['id']}[/bold] — {row['source_id']}")
-            console.print(f"  To: {row['contact_email'] or '[no contact]'}")
-            console.print(f"  Subject: {row['subject']}")
-            console.print(f"  Body preview: {(row['body'] or '')[:200]}...")
+            console.print(f"\n#{row['id']} — {row['source_id']}", markup=False)
+            console.print(f"  To: {row['contact_email'] or '(no contact)'}", markup=False)
+            console.print(f"  Subject: {row['subject']}", markup=False)
+            console.print(f"  Body preview: {(row['body'] or '')[:200]}...", markup=False)
     finally:
         await db.close()
 
@@ -1418,21 +1425,25 @@ def outreach_send(
 
 async def _outreach_send(source_ids: list[str] | None, limit: int, dsn: str | None):
     import os
+
     from events.db import EventDatabase
     from events.outreach.mailer import send_draft_to_user
-
-    db = EventDatabase(dsn=get_dsn(dsn))
-    await db.connect()
 
     user_email = os.environ.get("OUTREACH_USER_EMAIL")
     if not user_email:
         console.print("[red]Set OUTREACH_USER_EMAIL in .env[/red]")
         return
 
+    db = EventDatabase(dsn=get_dsn(dsn))
+    await db.connect()
+
     try:
-        rows = await db.get_outreach(status="drafted", limit=limit)
         if source_ids:
-            rows = [r for r in rows if r["source_id"] in source_ids]
+            rows = []
+            for sid in source_ids:
+                rows.extend(await db.get_outreach(status="drafted", source_id=sid, limit=limit))
+        else:
+            rows = await db.get_outreach(status="drafted", limit=limit)
 
         if not rows:
             console.print("[yellow]No drafts to send.[/yellow]")
@@ -1445,11 +1456,11 @@ async def _outreach_send(source_ids: list[str] | None, limit: int, dsn: str | No
         for row in rows:
             try:
                 await send_draft_to_user(row, user_email, smtp_config)
-                from datetime import datetime, timezone
+                from datetime import datetime
                 await db.update_outreach(
                     row["id"],
                     status="sent_to_user",
-                    sent_at=datetime.now(timezone.utc),
+                    sent_at=datetime.now(UTC),
                 )
                 console.print(f"[green]Sent[/green] #{row['id']} ({row['source_id']}) → {user_email}")
                 sent += 1
@@ -1471,18 +1482,18 @@ def outreach_check_replies(
 
 async def _outreach_check_replies(dsn: str | None):
     from events.db import EventDatabase
-    from events.outreach.mailer import poll_inbox, get_imap_config
+    from events.outreach.mailer import get_imap_config, mark_seen, poll_inbox
     from events.outreach.reply_processor import process_reply
+
+    imap_config = get_imap_config()
+    if not imap_config["user"]:
+        console.print("[red]Set OUTREACH_IMAP_USER in .env[/red]")
+        return
 
     db = EventDatabase(dsn=get_dsn(dsn))
     await db.connect()
 
     try:
-        imap_config = get_imap_config()
-        if not imap_config["user"]:
-            console.print("[red]Set OUTREACH_IMAP_USER in .env[/red]")
-            return
-
         replies = await poll_inbox(imap_config)
 
         if not replies:
@@ -1491,14 +1502,20 @@ async def _outreach_check_replies(dsn: str | None):
 
         console.print(f"Found {len(replies)} new reply(ies)\n")
 
+        seen_uids: list[int] = []
         for reply in replies:
             result = await process_reply(reply, db)
-            status = "[green]onboarded[/green]" if result.onboarded else "[yellow]replied[/yellow]"
-            console.print(f"  {status} — {result.source_id}: {result.reply_summary[:80]}")
+            if result.matched and reply.imap_uid is not None:
+                seen_uids.append(reply.imap_uid)
+            status = "onboarded" if result.onboarded else ("replied" if result.matched else "ignored")
+            console.print(f"  {status} — {result.source_id}: {result.reply_summary[:80]}", markup=False)
             if result.api_url:
-                console.print(f"    API: {result.api_url}")
+                console.print(f"    API: {result.api_url}", markup=False)
             if result.ical_url:
-                console.print(f"    iCal: {result.ical_url}")
+                console.print(f"    iCal: {result.ical_url}", markup=False)
+
+        if seen_uids:
+            await mark_seen(imap_config, seen_uids)
     finally:
         await db.close()
 
@@ -1526,7 +1543,7 @@ async def _outreach_status(dsn: str | None):
         table.add_column("Count", justify="right")
 
         table.add_row("Targets (not contacted)", str(len(total_targets)))
-        for status in ["researched", "drafted", "sent_to_user", "replied", "onboarded", "declined"]:
+        for status in ["researched", "drafted", "sent_to_user", "replied", "onboarded", "declined", "stale"]:
             count = stats.get(status, 0)
             style = "green" if status == "onboarded" else ""
             table.add_row(status.replace("_", " ").title(), f"[{style}]{count}[/{style}]" if style else str(count))
@@ -1537,14 +1554,18 @@ async def _outreach_status(dsn: str | None):
 
 
 def _country_language(country_id: str) -> str:
-    """Get primary language for a country."""
+    """Get primary language for a country name or ISO code."""
     try:
-        from events.country import load_country
-        country = load_country(country_id.lower() if len(country_id) <= 3 else country_id)
-        return country.languages[0] if country.languages else "en"
+        from events.country import load_country, resolve_country_id
+
+        resolved = resolve_country_id(country_id)
+        if resolved:
+            country = load_country(resolved)
+            return country.languages[0] if country.languages else "en"
     except Exception:
-        mapping = {"FI": "fi", "EE": "et", "SE": "sv", "NO": "no"}
-        return mapping.get(country_id.upper(), "en")
+        pass
+    mapping = {"FI": "fi", "EE": "et", "SE": "sv", "NO": "no"}
+    return mapping.get(country_id.upper(), "en")
 
 
 @app.command()

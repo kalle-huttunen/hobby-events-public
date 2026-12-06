@@ -104,25 +104,29 @@ async def run_model(
     model, effort = parse_spec(spec)
     extractor = LlmExtractor(model=model, effort=effort)
     results: dict[str, dict] = {}
-    for config in configs:
-        page = pages[config.id]
-        if "cleaned" not in page:
-            continue
-        start = time.monotonic()
-        entry: dict = {"events": [], "tokens_in": 0, "tokens_out": 0, "error": None}
-        try:
-            events, response = await extractor.call(page["cleaned"], config)
-            entry["events"] = [[e.title, e.start_date] for e in events]
-        except LlmError as e:
-            entry["error"] = str(e)
-            response = e.response  # a refusal or a cut-off answer still cost tokens
-        usage = getattr(response, "usage", None)
-        if usage is not None:
-            entry["tokens_in"] = usage.input_tokens
-            entry["tokens_out"] = usage.output_tokens
-        entry["seconds"] = round(time.monotonic() - start, 2)
-        results[config.id] = entry
-        print(f"{spec} {config.id}: {entry['error'] or str(len(entry['events'])) + ' events'}")
+    try:
+        for config in configs:
+            page = pages[config.id]
+            if "cleaned" not in page:
+                continue
+            start = time.monotonic()
+            entry: dict = {"events": [], "tokens_in": 0, "tokens_out": 0, "error": None}
+            try:
+                events, response = await extractor.call(page["cleaned"], config)
+                entry["events"] = [[e.title, e.start_date] for e in events]
+            except LlmError as e:
+                entry["error"] = str(e)
+                response = e.response  # a refusal or a cut-off answer still cost tokens
+            usage = getattr(response, "usage", None)
+            if usage is not None:
+                entry["tokens_in"] = usage.input_tokens
+                entry["tokens_out"] = usage.output_tokens
+            entry["seconds"] = round(time.monotonic() - start, 2)
+            results[config.id] = entry
+            print(f"{spec} {config.id}: {entry['error'] or str(len(entry['events'])) + ' events'}")
+    finally:
+        if hasattr(extractor, "close"):
+            await extractor.close()
     return results
 
 
