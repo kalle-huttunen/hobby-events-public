@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Page contains multiple event links pointing to keuruu.fi/tapahtumat/ subdomain. Events are listed as individual links on the page (Easter swimming, yoga classes, dances, etc.). No dedicated events calendar page found on this domain, but events exist on parent keuruu.fi domain. The current page is a swimming hall info page with event references.
+# Original URL: https://keuruunvapaa-aika.fi/uimahalli/
+# Event page: https://keuruu.fi/tapahtumat/
+# Confidence: 75%
+
+id: keuruu-fi-tapahtumat
+name: Keuruun uimahallin kuntosali
+url: https://keuruu.fi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Page contains multiple event links pointing
+    to keuruu.fi/tapahtumat/ subdomain. Events are listed as individual links on the
+    page (Easter swimming, yoga classes, dances, etc.). No dedicated events calendar
+    page found on this domain, but events exist on parent keuruu.fi domain. The current
+    page is a swimming hall info page with event references.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

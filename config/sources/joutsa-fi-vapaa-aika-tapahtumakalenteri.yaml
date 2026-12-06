@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Municipal website with 'Tapahtumakalenteri' (Event Calendar) page. Multiple event links visible on homepage, including sports/hobby activities. No iCal feed or API endpoint detected. Content appears to be server-rendered HTML.
+# Original URL: http://www.joutsa.fi/
+# Event page: https://www.joutsa.fi/vapaa-aika/tapahtumakalenteri/
+# Confidence: 85%
+
+id: joutsa-fi-vapaa-aika-tapahtumakalenteri
+name: Joutsan yhteisnäiskoulun kuntosali
+url: https://www.joutsa.fi/vapaa-aika/tapahtumakalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipal website with 'Tapahtumakalenteri'
+    (Event Calendar) page. Multiple event links visible on homepage, including sports/hobby
+    activities. No iCal feed or API endpoint detected. Content appears to be server-rendered
+    HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

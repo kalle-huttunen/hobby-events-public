@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has 'Aikataulu' (Schedule) link which is the standard Finnish term for event/class schedule. This is a CrossFit gym site with registration and login features indicating member classes and activities. Schedule page likely lists upcoming classes/sessions.
+# Original URL: https://www.crossfittehdas.fi
+# Event page: https://www.crossfittehdas.fi/aikataulu/
+# Confidence: 85%
+
+id: crossfittehdas-fi-aikataulu
+name: CrossFit Tehdas
+url: https://www.crossfittehdas.fi/aikataulu/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Site has 'Aikataulu' (Schedule) link
+    which is the standard Finnish term for event/class schedule. This is a CrossFit
+    gym site with registration and login features indicating member classes and activities.
+    Schedule page likely lists upcoming classes/sessions.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

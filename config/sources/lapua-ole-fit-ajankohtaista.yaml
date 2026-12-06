@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has 'Ajankohtaista' (News/Current) section with event-related content like 'Tutustu ilmajoogaan päivä' and 'InBody päivä ja avoimet ovet'. These appear to be announcements of activities/events rather than a structured calendar. No iCal feed or API visible. Content appears to be server-rendered HTML.
+# Original URL: https://lapua.ole.fit/
+# Event page: https://www.lapua.ole.fit/ajankohtaista
+# Confidence: 65%
+
+id: lapua-ole-fit-ajankohtaista
+name: Fit Lapua
+url: https://www.lapua.ole.fit/ajankohtaista
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has 'Ajankohtaista' (News/Current) section
+    with event-related content like 'Tutustu ilmajoogaan päivä' and 'InBody päivä
+    ja avoimet ovet'. These appear to be announcements of activities/events rather
+    than a structured calendar. No iCal feed or API visible. Content appears to be
+    server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

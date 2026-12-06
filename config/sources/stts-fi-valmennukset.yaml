@@ -1,0 +1,26 @@
+# Auto-discovered from federation
+# Tennis club website with navigation to 'Valmennukset ja leirit' (Trainings and camps) page. Also shows 'OP SALPA Savitaipale Open 2025' tournament link. Main page has 'Seurassa tapahtuu' (Events in the club) section. No iCal or API endpoints visible.
+# Original URL: https://stts.fi
+# Event page: https://stts.fi/valmennukset
+# Confidence: 85%
+
+id: stts-fi-valmennukset
+name: Savitaipaleen Tennisseura r.y.
+url: https://stts.fi/valmennukset
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Tennis club website with navigation to 'Valmennukset
+    ja leirit' (Trainings and camps) page. Also shows 'OP SALPA Savitaipale Open 2025'
+    tournament link. Main page has 'Seurassa tapahtuu' (Events in the club) section.
+    No iCal or API endpoints visible.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

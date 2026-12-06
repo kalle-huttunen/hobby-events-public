@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Ryhmäliikunta calendar page exists at /kalenteri/. Navigation shows 'Ryhmäliikunta' with calendar link. Page mentions group fitness activities. Likely requires JavaScript for calendar rendering. No visible iCal or API endpoints detected.
+# Original URL: https://www.prassi.fi
+# Event page: https://www.prassi.fi/kalenteri/
+# Confidence: 85%
+
+id: prassi-fi-kalenteri
+name: Kuntokeskus Prässi Oy
+url: https://www.prassi.fi/kalenteri/
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Ryhmäliikunta calendar page exists at /kalenteri/.
+    Navigation shows 'Ryhmäliikunta' with calendar link. Page mentions group fitness
+    activities. Likely requires JavaScript for calendar rendering. No visible iCal
+    or API endpoints detected.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

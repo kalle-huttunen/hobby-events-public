@@ -1,0 +1,28 @@
+# Auto-discovered from lipas
+# Site has guided classes (Ohjatut tunnit) and references a booking calendar at slotti.fi. The main site appears to use CMS with service pages. No native iCal or API visible, but external booking system (slotti.fi) likely has calendar functionality. Requires JavaScript rendering to access full content.
+# Original URL: https://www.hyvinkaa.ole.fit/
+# Event page: https://www.hyvinkaa.ole.fit/palvelut/ohjatut-tunnit
+# Confidence: 65%
+
+id: hyvinkaa-ole-fit-palvelut-ohjatut-tunnit
+name: Ole.fit Fit Veturi
+url: https://www.hyvinkaa.ole.fit/palvelut/ohjatut-tunnit
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Site has guided classes (Ohjatut tunnit) and
+    references a booking calendar at slotti.fi. The main site appears to use CMS with
+    service pages. No native iCal or API visible, but external booking system (slotti.fi)
+    likely has calendar functionality. Requires JavaScript rendering to access full
+    content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

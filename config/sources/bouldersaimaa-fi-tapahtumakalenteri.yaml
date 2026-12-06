@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# BoulderSaimaa (climbing gym) has a dedicated event calendar page at /tapahtumakalenteri/. Navigation shows courses (Kurssit), group schedules (Ryhmät), and news (Ajankohtaista) sections. The site clearly references 'tapahtumakalenteristamme' (our event calendar) on the homepage.
+# Original URL: https://www.bouldersaimaa.fi/
+# Event page: https://www.bouldersaimaa.fi/tapahtumakalenteri/
+# Confidence: 95%
+
+id: bouldersaimaa-fi-tapahtumakalenteri
+name: BoulderSaimaa
+url: https://www.bouldersaimaa.fi/tapahtumakalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. BoulderSaimaa (climbing gym) has a dedicated
+    event calendar page at /tapahtumakalenteri/. Navigation shows courses (Kurssit),
+    group schedules (Ryhmät), and news (Ajankohtaista) sections. The site clearly
+    references 'tapahtumakalenteristamme' (our event calendar) on the homepage.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

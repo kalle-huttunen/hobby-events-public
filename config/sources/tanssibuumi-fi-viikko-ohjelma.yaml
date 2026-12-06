@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Dance school with multiple event-related pages. 'Viikko-ohjelma' (weekly program) is the primary schedule page. Also has 'Tiiviskurssit & tehopäivät' (intensive courses) and 'Kevät 2026' (Spring 2026) sections for upcoming activities. No iCal or API endpoints visible. Content appears to be static HTML.
+# Original URL: http://tanssibuumi.fi/
+# Event page: http://tanssibuumi.fi/viikko-ohjelma/
+# Confidence: 85%
+
+id: tanssibuumi-fi-viikko-ohjelma
+name: Tanssibuumi / Tanssisali
+url: http://tanssibuumi.fi/viikko-ohjelma/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a dance organization. Dance school with multiple event-related pages.
+    'Viikko-ohjelma' (weekly program) is the primary schedule page. Also has 'Tiiviskurssit
+    & tehopäivät' (intensive courses) and 'Kevät 2026' (Spring 2026) sections for
+    upcoming activities. No iCal or API endpoints visible. Content appears to be static
+    HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_lipas

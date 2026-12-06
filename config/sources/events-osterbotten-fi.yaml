@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Jakobstad's main site displays event snippets ('Evenemangstips för april') with links to external event service (events.osterbotten.fi). The main site itself doesn't have a dedicated events page, but references an external regional events calendar. Contains sports event (FF Jaro - Veikkausliiga) and cultural events.
+# Original URL: https://www.jakobstad.fi
+# Event page: https://events.osterbotten.fi
+# Confidence: 65%
+
+id: events-osterbotten-fi
+name: Pietarsaaren lukion liikuntasali
+url: https://events.osterbotten.fi
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Jakobstad's main site displays event snippets
+    ('Evenemangstips för april') with links to external event service (events.osterbotten.fi).
+    The main site itself doesn't have a dedicated events page, but references an external
+    regional events calendar. Contains sports event (FF Jaro - Veikkausliiga) and
+    cultural events.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

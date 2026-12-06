@@ -1,0 +1,24 @@
+# Konnevesi — municipal event calendar
+# Auto-discovered: 29 date patterns found on page
+
+id: kunta-konnevesi
+name: "Konnevesi tapahtumat"
+url: "https://kalenteri.jyvaskyla.fi/?location=9245bc40-9414-4f7f-9e86-a143fdeb88b8"
+
+fetch:
+  method: http
+
+extract:
+  method: llm
+  hint: "Municipal event calendar. Extract all upcoming events with dates, venues, and descriptions."
+  css_selector: "article, .event-item, .entry-content, main, [class*='event']"
+
+location:
+  default_city: "Konnevesi"
+  geocode: true
+
+schedule: "0 8 * * 1"
+enabled: true
+tags:
+  - culture
+  - municipality

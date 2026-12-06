@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Kasnäs appears to be a resort/spa facility with event mentions (Easter 2026, Bath Day, meetings) but no dedicated events listing page visible in navigation. The site is Swedish-language resort content, not a sports/hobby organization. Events are embedded in promotional content rather than listed separately.
+# Original URL: https://www.kasnas.com
+# Confidence: 35%
+
+id: kasnas-com
+name: Kasnäsin kuntosali
+url: https://www.kasnas.com
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Kasnäs appears to be a resort/spa facility
+    with event mentions (Easter 2026, Bath Day, meetings) but no dedicated events
+    listing page visible in navigation. The site is Swedish-language resort content,
+    not a sports/hobby organization. Events are embedded in promotional content rather
+    than listed separately.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

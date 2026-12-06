@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has 'Liikuntakalenteri' (sports calendar) at /4 and 'Kurssit' (courses) at /7782. Also uses external booking system at evaraus.fi for reservations. Summer camps ('KESÄLEIRIT') are promoted on homepage. No direct iCal or API endpoints visible in navigation.
+# Original URL: http://www.fysiosportti-x.com/
+# Event page: http://www.fysiosportti-x.com/4
+# Confidence: 85%
+
+id: fysiosportti-x-com-4
+name: FysioSportti-X:n kuntosali
+url: http://www.fysiosportti-x.com/4
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has 'Liikuntakalenteri' (sports calendar)
+    at /4 and 'Kurssit' (courses) at /7782. Also uses external booking system at evaraus.fi
+    for reservations. Summer camps ('KESÄLEIRIT') are promoted on homepage. No direct
+    iCal or API endpoints visible in navigation.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

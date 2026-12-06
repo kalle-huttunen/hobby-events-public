@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Municipal website with dedicated events section. Primary events page found at /tapahtumat/ under 'Tapahtumat ja uutiset' navigation. Multiple sport/activity-related event pages identified (perhetapahtumat, kävely-ja pyöräilytapahtumat, liikunta). No iCal or API endpoints visible in navigation or links.
+# Original URL: http://www.kurikka.fi/?lang=fi&id=20094
+# Event page: https://kurikka.fi/kaupunki-ja-hallinto/tapahtumat-ja-uutiset/tapahtumat/
+# Confidence: 85%
+
+id: kurikka-fi-kaupunki-ja-hallinto-tapahtuma
+name: Kurikan uimahallin kuntosali
+url: https://kurikka.fi/kaupunki-ja-hallinto/tapahtumat-ja-uutiset/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipal website with dedicated events section.
+    Primary events page found at /tapahtumat/ under 'Tapahtumat ja uutiset' navigation.
+    Multiple sport/activity-related event pages identified (perhetapahtumat, kävely-ja
+    pyöräilytapahtumat, liikunta). No iCal or API endpoints visible in navigation
+    or links.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

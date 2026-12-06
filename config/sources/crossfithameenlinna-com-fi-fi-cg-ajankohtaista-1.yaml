@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has an 'Ajankohtaista' (News/Current Events) section listing upcoming courses and group signups. Contains links to registrations for OnRamp courses and youth group registrations for spring 2026. No dedicated calendar, iCal, or API visible. Content appears static HTML.
+# Original URL: https://crossfithameenlinna.com/
+# Event page: https://crossfithameenlinna.com/fi-fi/cg/ajankohtaista/1/
+# Confidence: 65%
+
+id: crossfithameenlinna-com-fi-fi-cg-ajankohtaista-1
+name: CrossFit Hämeenlinna
+url: https://crossfithameenlinna.com/fi-fi/cg/ajankohtaista/1/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Site has an 'Ajankohtaista' (News/Current
+    Events) section listing upcoming courses and group signups. Contains links to
+    registrations for OnRamp courses and youth group registrations for spring 2026.
+    No dedicated calendar, iCal, or API visible. Content appears static HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

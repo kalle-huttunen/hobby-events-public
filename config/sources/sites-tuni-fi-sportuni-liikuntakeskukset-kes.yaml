@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# SportUni offers courses and group exercise classes with schedules. Main event pages are 'Kurssit' (courses) and 'Aikataulut' (schedules). Room booking calendar also available at tuni.fi/sportuni/tilakalenteri/. No direct iCal feed or API endpoint visible on this page.
+# Original URL: https://sites.tuni.fi/sportuni/liikuntakeskukset/keskusta/
+# Confidence: 75%
+
+id: sites-tuni-fi-sportuni-liikuntakeskukset-kes
+name: Atalpan pieni kuntosali
+url: https://sites.tuni.fi/sportuni/liikuntakeskukset/keskusta/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. SportUni offers courses and group exercise
+    classes with schedules. Main event pages are 'Kurssit' (courses) and 'Aikataulut'
+    (schedules). Room booking calendar also available at tuni.fi/sportuni/tilakalenteri/.
+    No direct iCal feed or API endpoint visible on this page.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Aktuellt (Current/News) section likely contains upcoming events for this youth sports organization. Site appears to be static HTML without dedicated calendar interface, iCal feed, or API. May contain events mixed with news content.
+# Original URL: https://www.luf.fi/
+# Event page: https://www.luf.fi/aktuellt/
+# Confidence: 70%
+
+id: luf-fi-aktuellt
+name: Liljendalgårdenin kuntosali
+url: https://www.luf.fi/aktuellt/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Aktuellt (Current/News) section likely contains
+    upcoming events for this youth sports organization. Site appears to be static
+    HTML without dedicated calendar interface, iCal feed, or API. May contain events
+    mixed with news content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

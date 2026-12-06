@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Site offers courses and activities (virikekurssit, teemaviikonloput, aikuisopintoviikot) through multiple sections. Main event listing appears to be at /kurssitoiminta/ which lists various course types. No iCal or API detected. Site structure suggests content is likely static HTML, not JavaScript-rendered.
+# Original URL: https://www.lehtimaenopisto.fi/
+# Confidence: 75%
+
+id: lehtimaenopisto-fi
+name: Lehtimäen opiston kuntosali
+url: https://www.lehtimaenopisto.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site offers courses and activities (virikekurssit,
+    teemaviikonloput, aikuisopintoviikot) through multiple sections. Main event listing
+    appears to be at /kurssitoiminta/ which lists various course types. No iCal or
+    API detected. Site structure suggests content is likely static HTML, not JavaScript-rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

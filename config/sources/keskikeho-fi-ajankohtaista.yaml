@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Gym website with 'Ajankohtaista' (Current/News) section which typically contains event information. Group fitness classes mentioned. No visible iCal feed or API. Likely needs HTTP fetch to determine if events/classes are listed on that page.
+# Original URL: http://www.keskikeho.fi
+# Event page: http://www.keskikeho.fi/ajankohtaista/
+# Confidence: 75%
+
+id: keskikeho-fi-ajankohtaista
+name: Kuntosali Keskikeho Gym
+url: http://www.keskikeho.fi/ajankohtaista/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Gym website with 'Ajankohtaista' (Current/News)
+    section which typically contains event information. Group fitness classes mentioned.
+    No visible iCal feed or API. Likely needs HTTP fetch to determine if events/classes
+    are listed on that page.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

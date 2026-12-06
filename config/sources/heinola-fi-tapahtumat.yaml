@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Heinola city website has a dedicated events page at /tapahtumat listing upcoming events. Multiple event links found including Easter egg hunt and other activities. No iCal feed or API endpoint visible. Content appears to be server-rendered HTML. Site focuses on general city events and services rather than sports specifically.
+# Original URL: https://www.heinola.fi
+# Event page: https://www.heinola.fi/tapahtumat
+# Confidence: 85%
+
+id: heinola-fi-tapahtumat
+name: Heinolan kirkonkylän liikuntahallin kuntosali
+url: https://www.heinola.fi/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Heinola city website has a dedicated events
+    page at /tapahtumat listing upcoming events. Multiple event links found including
+    Easter egg hunt and other activities. No iCal feed or API endpoint visible. Content
+    appears to be server-rendered HTML. Site focuses on general city events and services
+    rather than sports specifically.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

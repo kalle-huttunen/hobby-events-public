@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Site has an events page accessible via 'Katso tapahtumat' link. Also has group fitness class schedules at ryhmaliikunta page. No iCal or API endpoints detected in navigation.
+# Original URL: https://fi.fitness24seven.com
+# Event page: https://fi.fitness24seven.com/tiedotteet/tapahtumat
+# Confidence: 75%
+
+id: fi-fitness24seven-com-tiedotteet-tapahtumat
+name: Fitness24Seven Kokkola
+url: https://fi.fitness24seven.com/tiedotteet/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has an events page accessible via 'Katso
+    tapahtumat' link. Also has group fitness class schedules at ryhmaliikunta page.
+    No iCal or API endpoints detected in navigation.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

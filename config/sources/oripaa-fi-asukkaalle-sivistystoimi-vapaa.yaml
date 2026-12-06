@@ -1,0 +1,22 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: https://oripaa.fi/asukkaalle/sivistystoimi/vapaa-aikatoimi/liikuntapalvelut/liikuntahalli/
+# Confidence: 95%
+
+id: oripaa-fi-asukkaalle-sivistystoimi-vapaa
+name: Oripään liikuntahalli
+url: https://oripaa.fi/asukkaalle/sivistystoimi/vapaa-aikatoimi/liikuntapalvelut/liikuntahalli/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

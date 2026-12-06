@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Municipality website has a dedicated 'tapahtumakalenteri' (event calendar) page linked from homepage. No iCal or API endpoints visible in current page source.
+# Original URL: http://www.orivesi.fi/
+# Event page: https://orivesi.fi/tapahtumakalenteri/
+# Confidence: 85%
+
+id: orivesi-fi-tapahtumakalenteri
+name: Oriveden uimahalli
+url: https://orivesi.fi/tapahtumakalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipality website has a dedicated 'tapahtumakalenteri'
+    (event calendar) page linked from homepage. No iCal or API endpoints visible in
+    current page source.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

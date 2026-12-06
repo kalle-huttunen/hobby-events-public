@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# OLOFitness is a gym within Naantali Spa & Hotel. Multiple event-related links found: 'Ryhmäliikuntakalenteri' (group fitness calendar) and 'Ohjatut liikunnat' (guided activities). The main events page appears to be at /ohjatut-liikunnat/ which lists group fitness classes/activities. No iCal or API endpoints visible.
+# Original URL: https://www.olofitness.fi/
+# Event page: https://www.naantalispa.fi/ohjatut-liikunnat/
+# Confidence: 85%
+
+id: naantalispa-fi-ohjatut-liikunnat
+name: OLOFitness Gym
+url: https://www.naantalispa.fi/ohjatut-liikunnat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: 'This is a sports organization. OLOFitness is a gym within Naantali Spa &
+    Hotel. Multiple event-related links found: ''Ryhmäliikuntakalenteri'' (group fitness
+    calendar) and ''Ohjatut liikunnat'' (guided activities). The main events page
+    appears to be at /ohjatut-liikunnat/ which lists group fitness classes/activities.
+    No iCal or API endpoints visible.'
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

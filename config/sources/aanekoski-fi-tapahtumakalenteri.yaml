@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Finnish municipal website with clear event calendar link (Tapahtumakalenteri) found in navigation. Calendar appears to be the main events listing page. No iCal or API endpoints visible in provided content. Content likely rendered server-side based on structure.
+# Original URL: https://www.aanekoski.fi
+# Event page: https://www.aanekoski.fi/tapahtumakalenteri
+# Confidence: 85%
+
+id: aanekoski-fi-tapahtumakalenteri
+name: Konginkankaan koulun kuntosali
+url: https://www.aanekoski.fi/tapahtumakalenteri
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Finnish municipal website with clear event
+    calendar link (Tapahtumakalenteri) found in navigation. Calendar appears to be
+    the main events listing page. No iCal or API endpoints visible in provided content.
+    Content likely rendered server-side based on structure.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

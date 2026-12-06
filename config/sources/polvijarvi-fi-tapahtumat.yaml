@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# The site has a dedicated 'Tapahtumat' (Events) page linked from navigation. Current page is about gym facilities (kuntosali) with information about memberships and reserved time slots, but not a calendar view. The events page should contain upcoming events for the municipality.
+# Original URL: https://www.polvijarvi.fi/kuntosali
+# Event page: https://www.polvijarvi.fi/tapahtumat
+# Confidence: 85%
+
+id: polvijarvi-fi-tapahtumat
+name: Liikuntahallin kuntosali
+url: https://www.polvijarvi.fi/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. The site has a dedicated 'Tapahtumat' (Events)
+    page linked from navigation. Current page is about gym facilities (kuntosali)
+    with information about memberships and reserved time slots, but not a calendar
+    view. The events page should contain upcoming events for the municipality.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

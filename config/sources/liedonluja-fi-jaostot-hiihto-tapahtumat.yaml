@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Sports club site with events/activities listed. Found direct link to 'Kilpailut ja tapahtumat' (Competitions and Events) page under the Hiihto (skiing) section. Multiple upcoming events visible on homepage (Hippo Hiihdot, sarjahiihdot, jumppa programs). No iCal or API endpoints detected. Content appears to be server-rendered.
+# Original URL: http://www.liedonluja.fi/
+# Event page: http://www.liedonluja.fi/jaostot/hiihto/tapahtumat/
+# Confidence: 75%
+
+id: liedonluja-fi-jaostot-hiihto-tapahtumat
+name: Metsäpirtin kuntosali
+url: http://www.liedonluja.fi/jaostot/hiihto/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Sports club site with events/activities listed.
+    Found direct link to 'Kilpailut ja tapahtumat' (Competitions and Events) page
+    under the Hiihto (skiing) section. Multiple upcoming events visible on homepage
+    (Hippo Hiihdot, sarjahiihdot, jumppa programs). No iCal or API endpoints detected.
+    Content appears to be server-rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

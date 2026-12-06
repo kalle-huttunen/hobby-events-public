@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has group fitness class schedule/timetable accessible via 'Aikataulu ja ilmoittautuminen' link. Also mentions summer camps for children. No iCal feed or API detected. Content appears to be server-rendered HTML.
+# Original URL: https://www.korsogym.fi
+# Event page: https://korsogym.fi/ryhmaliikunta-vantaa/#aikataulu
+# Confidence: 75%
+
+id: korsogym-fi-ryhmaliikunta-vantaa
+name: Korso Gym
+url: https://korsogym.fi/ryhmaliikunta-vantaa/#aikataulu
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has group fitness class schedule/timetable
+    accessible via 'Aikataulu ja ilmoittautuminen' link. Also mentions summer camps
+    for children. No iCal feed or API detected. Content appears to be server-rendered
+    HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

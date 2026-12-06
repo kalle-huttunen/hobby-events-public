@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Stadin AO is a vocational school with work-life events. Found 'Työelämätapahtumat' (work-life events) link. However, this is primarily an educational institution, not a sports/hobby site. The 'Urheiluoppilaitos' (sports institute) is a program offered, but the main site focuses on vocational training rather than hobby/sports activities.
+# Original URL: https://stadinao.fi/
+# Event page: https://stadinao.hel.fi/tyoelamalle/meet-greet-tyoelamayhteistyo/
+# Confidence: 60%
+
+id: stadinao-hel-fi-tyoelamalle-meet-greet-tyoelam
+name: Stadin ammattiopisto (Ilkantie) / Kuntosali 1
+url: https://stadinao.hel.fi/tyoelamalle/meet-greet-tyoelamayhteistyo/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Stadin AO is a vocational school with work-life
+    events. Found 'Työelämätapahtumat' (work-life events) link. However, this is primarily
+    an educational institution, not a sports/hobby site. The 'Urheiluoppilaitos' (sports
+    institute) is a program offered, but the main site focuses on vocational training
+    rather than hobby/sports activities.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

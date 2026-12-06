@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Municipal website with events section. 'Tapahtumat' (Events) heading and link visible on homepage pointing to https://kuortane.fi/ajankohtaista/tapahtumat/. Site appears to be a standard municipal website listing local events and activities. No iCal feed or API endpoints detected in navigation.
+# Original URL: http://www.kuortane.fi
+# Event page: https://kuortane.fi/ajankohtaista/tapahtumat/
+# Confidence: 85%
+
+id: kuortane-fi-ajankohtaista-tapahtumat
+name: Yhteiskoulun liikuntasali
+url: https://kuortane.fi/ajankohtaista/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipal website with events section. 'Tapahtumat'
+    (Events) heading and link visible on homepage pointing to https://kuortane.fi/ajankohtaista/tapahtumat/.
+    Site appears to be a standard municipal website listing local events and activities.
+    No iCal feed or API endpoints detected in navigation.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

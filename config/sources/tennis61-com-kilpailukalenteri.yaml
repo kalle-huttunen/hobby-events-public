@@ -1,0 +1,27 @@
+# Auto-discovered from federation
+# Tennis club website with multiple event pages: kilpailukalenteri (competition calendar), harjoituskalenteri (training calendar), tenniskurssit (courses), tennisleirit (camps), and external tapahtumakauppa link. Primary event calendar appears to be kilpailukalenteri. No iCal feed or API endpoint detected in page content.
+# Original URL: https://tennis61.com
+# Event page: https://tennis61.com/kilpailukalenteri
+# Confidence: 90%
+
+id: tennis61-com-kilpailukalenteri
+name: Tennis-61 ry
+url: https://tennis61.com/kilpailukalenteri
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: 'This is a sports organization. Tennis club website with multiple event pages:
+    kilpailukalenteri (competition calendar), harjoituskalenteri (training calendar),
+    tenniskurssit (courses), tennisleirit (camps), and external tapahtumakauppa link.
+    Primary event calendar appears to be kilpailukalenteri. No iCal feed or API endpoint
+    detected in page content.'
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_federation

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Municipal website (Tuusula) has a dedicated events page ('Tapahtumat') linked in navigation. This is a general municipal events page likely covering various categories including sports/hobbies. No iCal feed or API detected on homepage. Content appears to be server-rendered HTML.
+# Original URL: http://www.tuusula.fi/
+# Event page: http://www.tuusula.fi/etusivu/tuusula-tietoa/tapahtumat/
+# Confidence: 85%
+
+id: tuusula-fi-etusivu-tuusula-tietoa-tapahtu
+name: Kellokosken kuntosali
+url: http://www.tuusula.fi/etusivu/tuusula-tietoa/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipal website (Tuusula) has a dedicated
+    events page ('Tapahtumat') linked in navigation. This is a general municipal events
+    page likely covering various categories including sports/hobbies. No iCal feed
+    or API detected on homepage. Content appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

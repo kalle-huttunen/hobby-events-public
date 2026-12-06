@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Municipality website with dedicated event calendar (Tapahtumakalenteri) and events page (Tapahtumat) visible. No iCal or API endpoints detected in provided content. Content appears to be server-rendered HTML.
+# Original URL: http://www.sievi.fi/
+# Event page: http://www.sievi.fi/tapahtumakalenteri
+# Confidence: 85%
+
+id: sievi-fi-tapahtumakalenteri
+name: Monitoimihallin kuntosali
+url: http://www.sievi.fi/tapahtumakalenteri
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipality website with dedicated event calendar
+    (Tapahtumakalenteri) and events page (Tapahtumat) visible. No iCal or API endpoints
+    detected in provided content. Content appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

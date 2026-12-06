@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Site has multiple event-related pages. 'Kurssikalenteri' (course calendar) at /kurssit/ appears to be the main events/courses listing page. Also found 'Leirit ja kurssit' (camps and courses) and 'Ajankohtaiset tapahtumat' (current events) pages. No iCal or API endpoints detected in the provided content.
+# Original URL: https://www.kunnonlahde.fi/liikunta-ja-hyvinvointi/
+# Confidence: 85%
+
+id: kunnonlahde-fi-liikunta-ja-hyvinvointi
+name: Kunnonlähde kuntosali
+url: https://www.kunnonlahde.fi/liikunta-ja-hyvinvointi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has multiple event-related pages. 'Kurssikalenteri'
+    (course calendar) at /kurssit/ appears to be the main events/courses listing page.
+    Also found 'Leirit ja kurssit' (camps and courses) and 'Ajankohtaiset tapahtumat'
+    (current events) pages. No iCal or API endpoints detected in the provided content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

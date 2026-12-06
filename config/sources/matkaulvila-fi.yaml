@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Main site links to matkaulvila.fi for events/tourism. Local events may be listed under 'Ajankohtaista' section, but primary events destination is external tourism site.
+# Original URL: http://www.ulvila.fi/
+# Event page: https://www.matkaulvila.fi
+# Confidence: 70%
+
+id: matkaulvila-fi
+name: Kaasmarkun koulun liikuntasali
+url: https://www.matkaulvila.fi
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Main site links to matkaulvila.fi for events/tourism.
+    Local events may be listed under 'Ajankohtaista' section, but primary events destination
+    is external tourism site.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

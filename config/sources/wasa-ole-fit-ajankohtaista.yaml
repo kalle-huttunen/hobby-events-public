@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Site has an 'Ajankohtaista' (News/Current) section listing courses and events like technique courses and group training. No iCal or API feed detected. Content appears static HTML rendered on page.
+# Original URL: https://wasa.ole.fit/
+# Event page: https://www.wasa.ole.fit/ajankohtaista
+# Confidence: 75%
+
+id: wasa-ole-fit-ajankohtaista
+name: Fit Wasa
+url: https://www.wasa.ole.fit/ajankohtaista
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has an 'Ajankohtaista' (News/Current)
+    section listing courses and events like technique courses and group training.
+    No iCal or API feed detected. Content appears static HTML rendered on page.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

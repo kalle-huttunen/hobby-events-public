@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# ZoneFit is a fitness center with group exercise classes listed under /ryhmaliikunta/ (group exercise) section. No dedicated calendar/events page or iCal feed detected. Classes/activities likely listed on the group exercise page but would need to fetch that page to confirm current offerings.
+# Original URL: https://www.zonefit.fi/
+# Event page: https://www.zonefit.fi/ryhmaliikunta/
+# Confidence: 65%
+
+id: zonefit-fi-ryhmaliikunta
+name: ZoneFit
+url: https://www.zonefit.fi/ryhmaliikunta/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. ZoneFit is a fitness center with group exercise
+    classes listed under /ryhmaliikunta/ (group exercise) section. No dedicated calendar/events
+    page or iCal feed detected. Classes/activities likely listed on the group exercise
+    page but would need to fetch that page to confirm current offerings.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

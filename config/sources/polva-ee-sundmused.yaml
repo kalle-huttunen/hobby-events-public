@@ -1,0 +1,23 @@
+# Auto-discovered from manual (platform: wordpress)
+# Original URL: https://www.polva.ee/sundmused
+# Probe: http_with_dates
+
+id: polva-ee-sundmused
+name: polva municipality
+url: https://www.polva.ee/sundmused
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: ''
+  css_selector: article
+location:
+  default_city: polva
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- seed_manual
+- estonia

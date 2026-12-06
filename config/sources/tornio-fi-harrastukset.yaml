@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Page contains 'Harrastuskalenteri' (hobby calendar) link which appears to be the main events/activities listing page for the city. Multiple event-related links found including 'Tapahtumakalenteri' pointing to regional calendar. Current page (Karunginurheilutalo) appears to be about a sports facility but links to broader event calendars.
+# Original URL: https://www.tornio.fi/index.php?p=Karunginurheilutalo
+# Event page: https://www.tornio.fi/harrastukset/
+# Confidence: 75%
+
+id: tornio-fi-harrastukset
+name: Karungin urheilutalon kuntosali
+url: https://www.tornio.fi/harrastukset/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Page contains 'Harrastuskalenteri' (hobby calendar)
+    link which appears to be the main events/activities listing page for the city.
+    Multiple event-related links found including 'Tapahtumakalenteri' pointing to
+    regional calendar. Current page (Karunginurheilutalo) appears to be about a sports
+    facility but links to broader event calendars.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

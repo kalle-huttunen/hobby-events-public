@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Municipality website with dedicated events/tapahtumat section. Lists various events including cultural activities and public gatherings. No iCal feed or API visible. Website allows event submissions (ilmoita-tapahtuma). Not specifically sports-focused but includes general community events.
+# Original URL: https://hanko.fi
+# Event page: https://hanko.fi/tapahtumat/
+# Confidence: 85%
+
+id: hanko-fi-tapahtumat
+name: Keskuskoulun liikuntasali
+url: https://hanko.fi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipality website with dedicated events/tapahtumat
+    section. Lists various events including cultural activities and public gatherings.
+    No iCal feed or API visible. Website allows event submissions (ilmoita-tapahtuma).
+    Not specifically sports-focused but includes general community events.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

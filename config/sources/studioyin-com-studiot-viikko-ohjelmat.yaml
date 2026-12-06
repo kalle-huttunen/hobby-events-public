@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Studio Yin is a yoga and pilates studio with weekly schedules (viikko-ohjelmat), courses (kurssit), and retreats (joogalomat). The 'Viikko-ohjelmat' page likely lists weekly classes/activities. No iCal feed or API detected. JavaScript rendering may be needed to display full schedule details.
+# Original URL: https://www.studioyin.com
+# Event page: https://www.studioyin.com/studiot/viikko-ohjelmat/
+# Confidence: 85%
+
+id: studioyin-com-studiot-viikko-ohjelmat
+name: Studio Yin Oy / Joogasali
+url: https://www.studioyin.com/studiot/viikko-ohjelmat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a dance organization. Studio Yin is a yoga and pilates studio with
+    weekly schedules (viikko-ohjelmat), courses (kurssit), and retreats (joogalomat).
+    The 'Viikko-ohjelmat' page likely lists weekly classes/activities. No iCal feed
+    or API detected. JavaScript rendering may be needed to display full schedule details.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_lipas

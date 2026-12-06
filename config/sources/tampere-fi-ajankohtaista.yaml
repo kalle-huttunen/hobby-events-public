@@ -1,0 +1,28 @@
+# Auto-discovered from lipas
+# This is Tampere city's main homepage with links to 'Ajankohtaista' (current affairs/news) section. Contains references to events like nature walks starting 4.4. and 'Tamperelaisten illat' (Tampere evenings) but this appears to be a general municipal website, not a dedicated sports/hobby events site. The events section is mixed with general news and announcements rather than a dedicated events calendar.
+# Original URL: http://www.tampere.fi/liikuntajavapaaaika.html
+# Event page: http://www.tampere.fi/ajankohtaista
+# Confidence: 60%
+
+id: tampere-fi-ajankohtaista
+name: Hervannan ammattikoulun kuntosali
+url: http://www.tampere.fi/ajankohtaista
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. This is Tampere city's main homepage with links
+    to 'Ajankohtaista' (current affairs/news) section. Contains references to events
+    like nature walks starting 4.4. and 'Tamperelaisten illat' (Tampere evenings)
+    but this appears to be a general municipal website, not a dedicated sports/hobby
+    events site. The events section is mixed with general news and announcements rather
+    than a dedicated events calendar.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

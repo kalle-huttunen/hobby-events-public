@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Main Laukaa municipality site has navigation link to 'Matkailu ja tapahtumat' (Tourism and Events) which points to visitlaukaa.fi. This appears to be the events portal for the municipality. The main site itself does not display events directly.
+# Original URL: https://www.laukaa.fi
+# Event page: https://visitlaukaa.fi/
+# Confidence: 70%
+
+id: visitlaukaa-fi
+name: Leppäveden liikuntahallin kuntosali
+url: https://visitlaukaa.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Main Laukaa municipality site has navigation
+    link to 'Matkailu ja tapahtumat' (Tourism and Events) which points to visitlaukaa.fi.
+    This appears to be the events portal for the municipality. The main site itself
+    does not display events directly.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

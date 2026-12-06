@@ -1,0 +1,23 @@
+# Auto-discovered from business_register (platform: wordpress)
+# Original URL: https://www.kirderannikukoor.ee
+# Probe: http_with_dates
+
+id: kirderannikukoor-ee
+name: Mittetulundusühing Kirderanniku koor
+url: https://www.kirderannikukoor.ee
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: This is a music organization.
+location:
+  default_city: Jõhvi
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- music
+- seed_business_register
+- estonia

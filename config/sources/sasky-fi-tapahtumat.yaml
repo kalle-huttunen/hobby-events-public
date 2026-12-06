@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# SASKY is an educational institution with a 'Tapahtumakalenteri' (event calendar) section visible on homepage. Events page exists at /tapahtumat/ listing various activities. However, this is an educational/vocational school, not primarily a sports organization. No iCal feed or API endpoint detected.
+# Original URL: https://sasky.fi/
+# Event page: https://sasky.fi/tapahtumat/
+# Confidence: 85%
+
+id: sasky-fi-tapahtumat
+name: Sasky Huittisten toimipisteen kuntosali
+url: https://sasky.fi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. SASKY is an educational institution with a
+    'Tapahtumakalenteri' (event calendar) section visible on homepage. Events page
+    exists at /tapahtumat/ listing various activities. However, this is an educational/vocational
+    school, not primarily a sports organization. No iCal feed or API endpoint detected.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

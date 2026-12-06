@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Parikkala's main site links to Etelä-Karjalan tapahtumakalenteri (South Karelia event calendar) which is an external regional events calendar. This is the primary events listing for the municipality. The site itself doesn't host a dedicated events page but delegates to the regional calendar.
+# Original URL: http://www.parikkala.fi
+# Event page: https://tapahtumat.ekarjala.fi/fi-FI/topic/5db06f103619ff3fa6181ac4?mode=event&count=9
+# Confidence: 70%
+
+id: tapahtumat-ekarjala-fi-fi-FI-topic-5db06f103619ff3fa6
+name: Saaren uimahallin kuntosali
+url: https://tapahtumat.ekarjala.fi/fi-FI/topic/5db06f103619ff3fa6181ac4?mode=event&count=9
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Parikkala's main site links to Etelä-Karjalan
+    tapahtumakalenteri (South Karelia event calendar) which is an external regional
+    events calendar. This is the primary events listing for the municipality. The
+    site itself doesn't host a dedicated events page but delegates to the regional
+    calendar.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,23 @@
+# Auto-discovered from business_register
+# Original URL: https://www.loodeteater.ee
+# Probe: http_with_dates
+
+id: loodeteater-ee-events
+name: MTÜ Loodeteater
+url: https://www.loodeteater.ee/events/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: This is a art organization. Events listing page.
+location:
+  default_city: Laagri
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- art
+- seed_business_register
+- estonia

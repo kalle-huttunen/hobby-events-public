@@ -1,0 +1,28 @@
+# Auto-discovered from lipas
+# Site is a Finnish sports club (Kurikan Ryhti ry) with multiple sports sections. Navigation shows various teams and sports (football, hockey, skiing, athletics, archery). Events likely exist within individual sport/team pages but no dedicated events listing page is visible in the provided navigation. The site appears to use JavaScript for dynamic content rendering. Would need to crawl individual team pages or check if events are embedded within team pages.
+# Original URL: http://www.kurikanryhti.fi/
+# Confidence: 65%
+
+id: kurikanryhti-fi
+name: Monnarin kuntosali
+url: http://www.kurikanryhti.fi/
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Site is a Finnish sports club (Kurikan Ryhti
+    ry) with multiple sports sections. Navigation shows various teams and sports (football,
+    hockey, skiing, athletics, archery). Events likely exist within individual sport/team
+    pages but no dedicated events listing page is visible in the provided navigation.
+    The site appears to use JavaScript for dynamic content rendering. Would need to
+    crawl individual team pages or check if events are embedded within team pages.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

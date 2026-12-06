@@ -1,0 +1,26 @@
+# Auto-discovered from federation
+# Tennis club website with dedicated events page listing upcoming tournaments and activities. Secondary API endpoint found at Cintoia platform (jts.cintoia.com) which appears to be their activity management system. Main events page is static HTML with event listings.
+# Original URL: https://www.jyvaskylantennisseura.fi/
+# Event page: https://www.jyvaskylantennisseura.fi/tapahtumat/
+# Confidence: 95%
+
+id: jyvaskylantennisseura-fi-tapahtumat
+name: Jyväskylän Tennisseura ry
+url: https://www.jyvaskylantennisseura.fi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Tennis club website with dedicated events page
+    listing upcoming tournaments and activities. Secondary API endpoint found at Cintoia
+    platform (jts.cintoia.com) which appears to be their activity management system.
+    Main events page is static HTML with event listings.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

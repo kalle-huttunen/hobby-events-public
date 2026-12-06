@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has a dedicated event calendar page (tapahtumakalenteri). Multiple events are listed on homepage with dates and links to event details. Events include courses, seminars, and religious activities. No iCal feed or API visible. Content appears to be server-rendered HTML.
+# Original URL: http://kansanlahetysopisto.fi/
+# Event page: https://kansanlahetysopisto.fi/tapahtumakalenteri/
+# Confidence: 85%
+
+id: kansanlahetysopisto-fi-tapahtumakalenteri
+name: Ryttylän kansanlähetysopiston liikuntasali
+url: https://kansanlahetysopisto.fi/tapahtumakalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a dedicated event calendar page (tapahtumakalenteri).
+    Multiple events are listed on homepage with dates and links to event details.
+    Events include courses, seminars, and religious activities. No iCal feed or API
+    visible. Content appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

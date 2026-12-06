@@ -1,0 +1,22 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: http://www.kiannonkuohut.fi/
+# Confidence: 95%
+
+id: kiannonkuohut-fi
+name: Kiannon Kuohut/kuntosali
+url: http://www.kiannonkuohut.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

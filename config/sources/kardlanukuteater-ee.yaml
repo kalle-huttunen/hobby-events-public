@@ -1,0 +1,24 @@
+# Auto-discovered from business_register (platform: wordpress)
+# Original URL: https://www.kardlanukuteater.ee
+# Probe: http_with_dates
+
+id: kardlanukuteater-ee
+name: Mittetulundusühing Kärdla Nukuteater
+url: https://www.kardlanukuteater.ee
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: This is a art organization.
+  css_selector: article
+location:
+  default_city: Kärdla
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- art
+- seed_business_register
+- estonia

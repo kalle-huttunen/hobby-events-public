@@ -1,0 +1,22 @@
+# Auto-discovered from manual
+# Original URL: https://sport.tallinn.ee/en
+# Probe: http_with_dates
+
+id: sport-tallinn-ee-sundmused
+name: https://sport.tallinn.ee/en
+url: https://sport.tallinn.ee/sundmused
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: ''
+location:
+  default_city: ''
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- seed_manual
+- estonia

@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Sports center website with activity groups and classes listed under 'Ryhmät' (Groups) section. Multiple activity categories visible (dance, combat sports, fitness). News section mentions summer camps. No dedicated calendar view or iCal feed detected on homepage. JavaScript rendering likely needed to access full activity schedules.
+# Original URL: https://www.tapanilanurheilu.fi
+# Event page: https://tapanilanurheilu.fi/ryhmat/
+# Confidence: 70%
+
+id: tapanilanurheilu-fi-ryhmat
+name: Tapanilan urheilukeskus / Spinningsali
+url: https://tapanilanurheilu.fi/ryhmat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Sports center website with activity groups
+    and classes listed under 'Ryhmät' (Groups) section. Multiple activity categories
+    visible (dance, combat sports, fitness). News section mentions summer camps. No
+    dedicated calendar view or iCal feed detected on homepage. JavaScript rendering
+    likely needed to access full activity schedules.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# City of Kuopio website has events section under 'Vapaa-aika ja hyvinvointi' (Leisure and wellbeing). Primary events page found at /vapaa-aika-ja-hyvinvointi/tapahtumat/. Also links to Hello Kuopio event calendar (hellokuopio.fi/tapahtumat/tapahtumakalenteri/). No direct iCal or API visible on main page.
+# Original URL: https://kuopio.fi
+# Event page: http://www.kuopio.fi/vapaa-aika-ja-hyvinvointi/tapahtumat/
+# Confidence: 85%
+
+id: kuopio-fi-vapaa-aika-ja-hyvinvointi-tapa
+name: Riistaveden monitoimijatalon kuntosali
+url: http://www.kuopio.fi/vapaa-aika-ja-hyvinvointi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. City of Kuopio website has events section under
+    'Vapaa-aika ja hyvinvointi' (Leisure and wellbeing). Primary events page found
+    at /vapaa-aika-ja-hyvinvointi/tapahtumat/. Also links to Hello Kuopio event calendar
+    (hellokuopio.fi/tapahtumat/tapahtumakalenteri/). No direct iCal or API visible
+    on main page.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

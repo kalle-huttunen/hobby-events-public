@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Pyhtää municipality website has a 'Tapahtumat' (Events) link pointing to an external Kymenlaakson Uutiset event page. The main site shows 'Tulevat tapahtumat' (Upcoming events) heading but events appear to be managed externally. No direct iCal or API visible. Also found links to specific activity programs (summer camps, 65+ programs) that may contain event information.
+# Original URL: http://www.pyhtaa.fi/
+# Event page: https://www.kymenlaaksonyt.fi/fi-FI/topic/652ab6c07cf67148ed296ea4?mode=event&count=9
+# Confidence: 70%
+
+id: kymenlaaksonyt-fi-fi-FI-topic-652ab6c07cf67148ed
+name: Hiomonraitin kuntosali
+url: https://www.kymenlaaksonyt.fi/fi-FI/topic/652ab6c07cf67148ed296ea4?mode=event&count=9
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Pyhtää municipality website has a 'Tapahtumat'
+    (Events) link pointing to an external Kymenlaakson Uutiset event page. The main
+    site shows 'Tulevat tapahtumat' (Upcoming events) heading but events appear to
+    be managed externally. No direct iCal or API visible. Also found links to specific
+    activity programs (summer camps, 65+ programs) that may contain event information.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

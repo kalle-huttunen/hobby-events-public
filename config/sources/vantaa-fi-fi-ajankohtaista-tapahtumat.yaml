@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Vantaa city website has a dedicated events page at /fi/ajankohtaista/tapahtumat. The page appears to be server-rendered HTML. No iCal feed or API endpoint was visible in the homepage content. The site also mentions nature walks program which may contain sports/outdoor activity events.
+# Original URL: https://www.vantaa.fi
+# Event page: https://www.vantaa.fi/fi/ajankohtaista/tapahtumat
+# Confidence: 85%
+
+id: vantaa-fi-fi-ajankohtaista-tapahtumat
+name: Myyrmäen Stadionin kuntosali
+url: https://www.vantaa.fi/fi/ajankohtaista/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Vantaa city website has a dedicated events
+    page at /fi/ajankohtaista/tapahtumat. The page appears to be server-rendered HTML.
+    No iCal feed or API endpoint was visible in the homepage content. The site also
+    mentions nature walks program which may contain sports/outdoor activity events.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

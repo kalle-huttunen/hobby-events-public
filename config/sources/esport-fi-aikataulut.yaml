@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Multiple event-related pages found: 'Aikataulut' (schedules) appears to be main events page, 'Kurssit' (courses), 'Lasten leirit' (children's camps), and 'Yritystapahtumat' (corporate events). No iCal feed or API visible. Varauskalenteri link to vello.fi suggests external booking system.
+# Original URL: https://esport.fi/center/
+# Event page: https://esport.fi/aikataulut/
+# Confidence: 85%
+
+id: esport-fi-aikataulut
+name: Esport Center
+url: https://esport.fi/aikataulut/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: 'This is a sports organization. Multiple event-related pages found: ''Aikataulut''
+    (schedules) appears to be main events page, ''Kurssit'' (courses), ''Lasten leirit''
+    (children''s camps), and ''Yritystapahtumat'' (corporate events). No iCal feed
+    or API visible. Varauskalenteri link to vello.fi suggests external booking system.'
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

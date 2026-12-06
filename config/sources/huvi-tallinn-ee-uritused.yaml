@@ -1,0 +1,23 @@
+# Auto-discovered from manual (platform: drupal)
+# Original URL: https://huvi.tallinn.ee/uritused
+# Probe: http_with_dates
+
+id: huvi-tallinn-ee-uritused
+name: https://huvi.tallinn.ee/uritused
+url: https://huvi.tallinn.ee/uritused
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: ''
+  css_selector: '[class*=''event'']'
+location:
+  default_city: ''
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- seed_manual
+- estonia

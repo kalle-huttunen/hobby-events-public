@@ -1,0 +1,24 @@
+# Tuusula — municipal event calendar
+# Auto-discovered: 21 date patterns found on page
+
+id: kunta-tuusula
+name: "Tuusula tapahtumat"
+url: "https://tuusula.fi/etusivu/kulttuuri-ja-vapaa-aika/museot/tapahtumat/"
+
+fetch:
+  method: http
+
+extract:
+  method: llm
+  hint: "Municipal event calendar. Extract all upcoming events with dates, venues, and descriptions."
+  css_selector: "article, .event-item, .entry-content, main, [class*='event']"
+
+location:
+  default_city: "Tuusula"
+  geocode: true
+
+schedule: "0 8 * * 1"
+enabled: true
+tags:
+  - culture
+  - municipality

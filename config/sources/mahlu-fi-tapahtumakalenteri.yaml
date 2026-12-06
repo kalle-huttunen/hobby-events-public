@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has explicit 'Tapahtumakalenteri' (Event Calendar) link in navigation. Also has 'Ilmoittautuminen' (Registration) page. Site appears to be for Mahlu village with sports activities (Mölkky, Sikamölkky, Kävelyjalkapallo). No iCal or API endpoints visible in navigation.
+# Original URL: http://mahlu.fi/
+# Event page: http://mahlu.fi/tapahtumakalenteri/
+# Confidence: 85%
+
+id: mahlu-fi-tapahtumakalenteri
+name: Mahlun nuorisoseurantalo
+url: http://mahlu.fi/tapahtumakalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has explicit 'Tapahtumakalenteri' (Event
+    Calendar) link in navigation. Also has 'Ilmoittautuminen' (Registration) page.
+    Site appears to be for Mahlu village with sports activities (Mölkky, Sikamölkky,
+    Kävelyjalkapallo). No iCal or API endpoints visible in navigation.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

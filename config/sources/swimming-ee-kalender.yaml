@@ -1,0 +1,25 @@
+# Auto-discovered from manual (platform: wordpress)
+# Original URL: https://swimming.ee/
+# Probe: ical
+
+id: swimming-ee-kalender
+name: https://swimming.ee/
+url: https://swimming.ee/kalender/?ical=1
+fetch:
+  method: ical
+  max_pages: 3
+extract:
+  method: ical
+  hint: ''
+location:
+  default_city: ''
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+# 2026-11-30, live check through the request gate: ?ical=1 answers the HTML
+# page; https://swimming.ee/kalender/ is the theme's own calendar and links
+# no iCal feed (only RSS).
+enabled: false
+tags:
+- seed_manual
+- estonia

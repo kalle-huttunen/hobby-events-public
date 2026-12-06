@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Sports services page links to external event calendar at soinintapahtumat.fi. Found both 'Tapausilmoituslomake' (event calendar) and 'Harrastuskalenteri' (hobby calendar) links pointing to the same domain. No iCal feed or API visible on this page.
+# Original URL: https://kunta.soini.fi/fi/hyvinvointi-ja-vapaa-aika/liikuntapalvelut
+# Event page: https://soinintapahtumat.fi/
+# Confidence: 85%
+
+id: soinintapahtumat-fi
+name: Liikekeskuksen kuntosali
+url: https://soinintapahtumat.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Sports services page links to external event
+    calendar at soinintapahtumat.fi. Found both 'Tapausilmoituslomake' (event calendar)
+    and 'Harrastuskalenteri' (hobby calendar) links pointing to the same domain. No
+    iCal feed or API visible on this page.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

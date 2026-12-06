@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has reservation calendar pages for sports facilities (palloilusalivuoro and monitoimisuora). Links point to booking/calendar pages. No iCal feed or API endpoint visible in provided content. Content appears to be static HTML.
+# Original URL: http://karkialampisaatio.yhdistysavain.fi/
+# Event page: http://karkialampisaatio.yhdistysavain.fi/palvelut/vuorot-palloilusali/
+# Confidence: 75%
+
+id: karkialampisaatio-yhdistysavain-fi-palvelut-vuorot-palloilus
+name: Karkialammen kuntotalon liikuntasali
+url: http://karkialampisaatio.yhdistysavain.fi/palvelut/vuorot-palloilusali/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has reservation calendar pages for sports
+    facilities (palloilusalivuoro and monitoimisuora). Links point to booking/calendar
+    pages. No iCal feed or API endpoint visible in provided content. Content appears
+    to be static HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Fitness center with group training (ryhmäliikunta) and personal training (valmennus) offerings. The /valmennukset/ page likely lists classes and training programs. No dedicated calendar or API found in navigation.
+# Original URL: http://www.letsgocenter.fi/
+# Event page: http://www.letsgocenter.fi/valmennukset/
+# Confidence: 70%
+
+id: letsgocenter-fi-valmennukset
+name: Let's Go Center / Kuntokeskus
+url: http://www.letsgocenter.fi/valmennukset/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Fitness center with group training (ryhmäliikunta)
+    and personal training (valmennus) offerings. The /valmennukset/ page likely lists
+    classes and training programs. No dedicated calendar or API found in navigation.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

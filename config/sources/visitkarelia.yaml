@@ -1,0 +1,25 @@
+# VisitKarelia — regional/city visit portal
+# Covers Joensuu region events
+
+id: visitkarelia
+name: "VisitKarelia"
+url: "https://visitkarelia.fi/tapahtumat"
+
+fetch:
+  method: http
+
+
+extract:
+  method: llm
+  hint: "Regional tourism event portal. Extract all upcoming events with dates, venues, cities."
+  css_selector: "article, .event-item, .entry-content, main"
+
+location:
+  default_city: "Joensuu"
+  geocode: true
+
+schedule: "0 8 * * 1"
+enabled: true
+tags:
+  - culture
+  - regional_portal

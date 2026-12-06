@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has dedicated 'KURSSIT JA TAPAHTUMAT' (Courses and Events) navigation link. Multiple event listings found including summer camps, courses, and competitions. Current page is gym facility page; main events page likely at /kurssit-ja-tapahtumat/. No iCal or API endpoints visible in provided content.
+# Original URL: http://smashtennis.sporttisaitti.com/hallit/finland_tennis_club/kuntosali/
+# Confidence: 85%
+
+id: smashtennis-sporttisaitti-com-hallit-finland_tennis_club-kun
+name: Smash Center / Kuntosali
+url: http://smashtennis.sporttisaitti.com/hallit/finland_tennis_club/kuntosali/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has dedicated 'KURSSIT JA TAPAHTUMAT'
+    (Courses and Events) navigation link. Multiple event listings found including
+    summer camps, courses, and competitions. Current page is gym facility page; main
+    events page likely at /kurssit-ja-tapahtumat/. No iCal or API endpoints visible
+    in provided content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

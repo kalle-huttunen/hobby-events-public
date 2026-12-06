@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has 'Ajankohtaista' (News/Current) section listing activities and classes. Booking system at slotti.fi/booking/olefitjarvenpaa appears to be external calendar. No native iCal or API endpoint found on main site. Ohjatut tunnit (group classes) and Personal Training services suggest scheduled activities, but event listing appears to be content-based rather than calendar-based.
+# Original URL: https://www.jarvenpaa.ole.fit/
+# Event page: https://www.jarvenpaa.ole.fit/ajankohtaista
+# Confidence: 65%
+
+id: jarvenpaa-ole-fit-ajankohtaista
+name: Fit Järvenpää
+url: https://www.jarvenpaa.ole.fit/ajankohtaista
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has 'Ajankohtaista' (News/Current) section
+    listing activities and classes. Booking system at slotti.fi/booking/olefitjarvenpaa
+    appears to be external calendar. No native iCal or API endpoint found on main
+    site. Ohjatut tunnit (group classes) and Personal Training services suggest scheduled
+    activities, but event listing appears to be content-based rather than calendar-based.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

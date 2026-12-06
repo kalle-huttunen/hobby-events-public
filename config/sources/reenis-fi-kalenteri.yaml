@@ -1,0 +1,23 @@
+# Auto-discovered from lipas
+# Site has courses and camps section (https://reenis.fi/kurssit/) and a calendar page (https://reenis.fi/kalenteri). Navigation clearly indicates event-based activities including summer camps, courses, and a full calendar view. No iCal or API endpoint detected in the provided content.
+# Original URL: https://reenis.fi/
+# Event page: https://reenis.fi/kalenteri
+# Confidence: 85%
+
+id: reenis-fi-kalenteri
+name: Reeniksen kuntosali
+url: https://reenis.fi/kalenteri
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: jsonld  # 84 Schema.org Event objects found in JSON-LD — free extraction
+  hint: ""
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

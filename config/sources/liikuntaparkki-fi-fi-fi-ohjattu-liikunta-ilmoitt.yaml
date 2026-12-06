@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has multiple event-related pages including 'Ilmoittautuminen' (registration/enrollment) and references to 'Kevään ryhmät' (spring groups) and 'Kesäleirit' (summer camps). The main events page appears to be the enrollment/activities listing page. No iCal feed or API endpoint visible in the HTML.
+# Original URL: http://liikuntaparkki.fi/
+# Event page: https://liikuntaparkki.fi/fi-fi/ohjattu-liikunta/ilmoittautuminen/84/
+# Confidence: 75%
+
+id: liikuntaparkki-fi-fi-fi-ohjattu-liikunta-ilmoitt
+name: Liikuntaparkin kuntosali
+url: https://liikuntaparkki.fi/fi-fi/ohjattu-liikunta/ilmoittautuminen/84/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has multiple event-related pages including
+    'Ilmoittautuminen' (registration/enrollment) and references to 'Kevään ryhmät'
+    (spring groups) and 'Kesäleirit' (summer camps). The main events page appears
+    to be the enrollment/activities listing page. No iCal feed or API endpoint visible
+    in the HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

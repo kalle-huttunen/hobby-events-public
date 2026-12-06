@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Church (seurakunta) website with a main events page at /tapahtumat. Multiple event-related links found including activities for children and families. No iCal feed or API visible. Events appear to be listed in HTML format with individual event URLs following pattern /tapahtumat/YYYY-MM-DD/event-name.
+# Original URL: https://www.varkaudenseurakunta.fi/kirkot-ja-tilat/kuoppakangas
+# Event page: https://www.varkaudenseurakunta.fi/tapahtumat
+# Confidence: 85%
+
+id: varkaudenseurakunta-fi-tapahtumat
+name: Kuoppakankaan työkeskuksen liikuntasali
+url: https://www.varkaudenseurakunta.fi/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Church (seurakunta) website with a main events
+    page at /tapahtumat. Multiple event-related links found including activities for
+    children and families. No iCal feed or API visible. Events appear to be listed
+    in HTML format with individual event URLs following pattern /tapahtumat/YYYY-MM-DD/event-name.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

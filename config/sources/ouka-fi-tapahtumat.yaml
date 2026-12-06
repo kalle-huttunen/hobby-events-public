@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Oulu city website has a dedicated events page at /tapahtumat. Navigation menu confirms existence of events section. No iCal or API endpoints visible on homepage. Content appears to be server-rendered HTML.
+# Original URL: http://www.ouka.fi/
+# Event page: http://www.ouka.fi/tapahtumat
+# Confidence: 85%
+
+id: ouka-fi-tapahtumat
+name: Oulun Energia Areenan punttitila
+url: http://www.ouka.fi/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Oulu city website has a dedicated events page
+    at /tapahtumat. Navigation menu confirms existence of events section. No iCal
+    or API endpoints visible on homepage. Content appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

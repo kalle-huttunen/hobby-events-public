@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Municipality website with events page linked in navigation. The 'Tapahtumat' (Events) link points to a tourist events page. This is a general municipal site, not sports-specific, but has an events section for tourists that may include sports/hobby activities.
+# Original URL: http://www.rautavaara.fi
+# Event page: http://www.rautavaara.fi/matkailijoille/tapahtumatarpit-matkailijalle/
+# Confidence: 65%
+
+id: rautavaara-fi-matkailijoille-tapahtumatarpit
+name: Rautavaaran monitoimitalon kuntosali
+url: http://www.rautavaara.fi/matkailijoille/tapahtumatarpit-matkailijalle/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipality website with events page linked
+    in navigation. The 'Tapahtumat' (Events) link points to a tourist events page.
+    This is a general municipal site, not sports-specific, but has an events section
+    for tourists that may include sports/hobby activities.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

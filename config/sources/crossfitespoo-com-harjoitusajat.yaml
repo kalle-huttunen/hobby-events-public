@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has 'HARJOITUSAJAT' (training times/schedule) page in navigation which likely lists class schedules and times. Description mentions beginner courses offered multiple times yearly. No iCal or API endpoints detected. Content appears to be static HTML.
+# Original URL: http://www.crossfitespoo.com/
+# Event page: http://crossfitespoo.com/harjoitusajat/
+# Confidence: 72%
+
+id: crossfitespoo-com-harjoitusajat
+name: Crossfit Espoo
+url: http://crossfitespoo.com/harjoitusajat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Site has 'HARJOITUSAJAT' (training times/schedule)
+    page in navigation which likely lists class schedules and times. Description mentions
+    beginner courses offered multiple times yearly. No iCal or API endpoints detected.
+    Content appears to be static HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

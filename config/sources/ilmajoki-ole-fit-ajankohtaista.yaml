@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has 'Ajankohtaista' (News/Current) section with event-related links visible. However, this appears to be a blog/news page rather than a dedicated events calendar. No iCal feed or API detected. The navigation shows 'Ryhmäliikunta' (group fitness) which may contain class schedules, but the main events page is the blog-style 'Ajankohtaista' section.
+# Original URL: https://www.ilmajoki.ole.fit/fit-ilmajoki
+# Event page: https://www.ilmajoki.ole.fit/ajankohtaista
+# Confidence: 60%
+
+id: ilmajoki-ole-fit-ajankohtaista
+name: Fit Ilmajoki
+url: https://www.ilmajoki.ole.fit/ajankohtaista
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has 'Ajankohtaista' (News/Current) section
+    with event-related links visible. However, this appears to be a blog/news page
+    rather than a dedicated events calendar. No iCal feed or API detected. The navigation
+    shows 'Ryhmäliikunta' (group fitness) which may contain class schedules, but the
+    main events page is the blog-style 'Ajankohtaista' section.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Finnish gym (kuntosali) website with 'Ajankohtaista' (Current/News) section that likely contains event information. No dedicated calendar or iCal feed visible. The site appears to be a simple WordPress-style gym website. Classes/group activities mentioned under 'Ryhmäliikunta' link but no structured event listing found.
+# Original URL: http://nsali.fi/
+# Event page: http://nsali.fi/ajankohtaista/
+# Confidence: 60%
+
+id: nsali-fi-ajankohtaista
+name: NaistenSali
+url: http://nsali.fi/ajankohtaista/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Finnish gym (kuntosali) website with 'Ajankohtaista'
+    (Current/News) section that likely contains event information. No dedicated calendar
+    or iCal feed visible. The site appears to be a simple WordPress-style gym website.
+    Classes/group activities mentioned under 'Ryhmäliikunta' link but no structured
+    event listing found.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

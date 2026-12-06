@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has a '/tanssit' (dances/events) navigation link suggesting events page exists. Main page shows youth center (Nuorisoseurantalo) activities. No visible iCal feed or API. Likely contains event listings but requires visiting the /tanssit page to confirm.
+# Original URL: http://www.heituinlahti.fi/
+# Event page: http://www.heituinlahti.fi/tanssit
+# Confidence: 65%
+
+id: heituinlahti-fi-tanssit
+name: Heituinlahden nuorisoseurantalon sali
+url: http://www.heituinlahti.fi/tanssit
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a '/tanssit' (dances/events) navigation
+    link suggesting events page exists. Main page shows youth center (Nuorisoseurantalo)
+    activities. No visible iCal feed or API. Likely contains event listings but requires
+    visiting the /tanssit page to confirm.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Sports services page with links to events section. Primary events listing appears to be at 'Tapahtumat ja tapahtumien järjestäminen' (Events and event organization). Also references Hellewi registration system for groups/courses. No direct iCal or API visible on this page.
+# Original URL: http://www.kangasala.fi/harrastukset_ja_vapaa-aika/vapaa-aikapalvelut/liikuntapalvelut/
+# Event page: https://www.kangasala.fi/koe-viihdy-ja-ela/tapahtumat-ja-tapahtumien-jarjestaminen/
+# Confidence: 65%
+
+id: kangasala-fi-koe-viihdy-ja-ela-tapahtumat-j
+name: Vatialan kuntosali
+url: https://www.kangasala.fi/koe-viihdy-ja-ela/tapahtumat-ja-tapahtumien-jarjestaminen/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Sports services page with links to events section.
+    Primary events listing appears to be at 'Tapahtumat ja tapahtumien järjestäminen'
+    (Events and event organization). Also references Hellewi registration system for
+    groups/courses. No direct iCal or API visible on this page.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

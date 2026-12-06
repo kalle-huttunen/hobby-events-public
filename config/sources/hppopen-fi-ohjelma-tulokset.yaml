@@ -1,0 +1,25 @@
+# Auto-discovered from federation
+# ATP Challenger tennis tournament with scheduled matches in November 2026. Main event listing appears to be at 'Ottelut ja kaaviot' (Matches and brackets) page. No iCal or API endpoints visible in provided navigation/content.
+# Original URL: http://www.hppopen.fi
+# Event page: https://hppopen.fi/ohjelma-tulokset/
+# Confidence: 85%
+
+id: hppopen-fi-ohjelma-tulokset
+name: HPP Open
+url: https://hppopen.fi/ohjelma-tulokset/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. ATP Challenger tennis tournament with scheduled
+    matches in November 2026. Main event listing appears to be at 'Ottelut ja kaaviot'
+    (Matches and brackets) page. No iCal or API endpoints visible in provided navigation/content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

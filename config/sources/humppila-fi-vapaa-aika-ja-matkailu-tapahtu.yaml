@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Municipality website (Humppilan kunta) has a dedicated 'Tapahtumakalenteri' (Event Calendar) page. Multiple links point to this calendar from sports/leisure sections and general content. No iCal feed or API endpoint visible in page structure. The calendar page appears to be the main events listing for the municipality.
+# Original URL: http://www.humppila.fi/
+# Event page: http://www.humppila.fi/vapaa-aika-ja-matkailu/tapahtumakalenteri/
+# Confidence: 85%
+
+id: humppila-fi-vapaa-aika-ja-matkailu-tapahtu
+name: Kirkonkulman koulun kuntosali
+url: http://www.humppila.fi/vapaa-aika-ja-matkailu/tapahtumakalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipality website (Humppilan kunta) has
+    a dedicated 'Tapahtumakalenteri' (Event Calendar) page. Multiple links point to
+    this calendar from sports/leisure sections and general content. No iCal feed or
+    API endpoint visible in page structure. The calendar page appears to be the main
+    events listing for the municipality.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

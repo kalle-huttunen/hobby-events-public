@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# The city of Nokia website links to 'Nokialla tapahtuu' (Things happening in Nokia) which points to visitnokia.fi/tapahtumat/. This appears to be the main events page for the region. The website itself focuses on city information rather than detailed event listings. Visit Nokia is the tourism/events portal for the area.
+# Original URL: http://www.nokiankaupunki.fi/
+# Event page: https://visitnokia.fi/tapahtumat/
+# Confidence: 75%
+
+id: visitnokia-fi-tapahtumat
+name: Nokian uimahallin kuntosali
+url: https://visitnokia.fi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. The city of Nokia website links to 'Nokialla
+    tapahtuu' (Things happening in Nokia) which points to visitnokia.fi/tapahtumat/.
+    This appears to be the main events page for the region. The website itself focuses
+    on city information rather than detailed event listings. Visit Nokia is the tourism/events
+    portal for the area.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

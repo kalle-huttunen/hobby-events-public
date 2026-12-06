@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has dedicated 'Tapahtumat' (Events) page in navigation and mentions 'TULEVAT TAPAHTUMAT' (Upcoming Events) heading. Also has 'Kerhot ja kurssit' (Clubs and courses) page for activities. No iCal feed or API visible. Content appears to be server-rendered HTML.
+# Original URL: http://www.korttelitalo.com/
+# Event page: http://www.korttelitalo.com/tapahtumat/
+# Confidence: 95%
+
+id: korttelitalo-com-tapahtumat
+name: Kurkimäen korttelitalo / Monitoimisali
+url: http://www.korttelitalo.com/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has dedicated 'Tapahtumat' (Events) page
+    in navigation and mentions 'TULEVAT TAPAHTUMAT' (Upcoming Events) heading. Also
+    has 'Kerhot ja kurssit' (Clubs and courses) page for activities. No iCal feed
+    or API visible. Content appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

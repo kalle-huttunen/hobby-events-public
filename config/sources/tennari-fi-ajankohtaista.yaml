@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has an 'Ajankohtaista' (News/Current) section which likely contains event information and updates. The main page shows a heading for this section with a link to view more. No dedicated calendar, iCal feed, or API endpoint is visible. Content appears to be server-rendered.
+# Original URL: http://www.tennari.fi
+# Event page: https://www.tennari.fi/ajankohtaista/
+# Confidence: 60%
+
+id: tennari-fi-ajankohtaista
+name: Sporttikeskus Tennarin iso kuntosali
+url: https://www.tennari.fi/ajankohtaista/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has an 'Ajankohtaista' (News/Current)
+    section which likely contains event information and updates. The main page shows
+    a heading for this section with a link to view more. No dedicated calendar, iCal
+    feed, or API endpoint is visible. Content appears to be server-rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

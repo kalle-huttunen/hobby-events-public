@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Found 'VARAUSKALENTERI' (booking calendar) link pointing to class/activity reservations. The site appears to be a gym with group fitness classes. Likely uses JavaScript for calendar rendering. No visible iCal feed or API endpoint detected on homepage.
+# Original URL: https://bbfgym.fi
+# Event page: https://bbfgym.fi/fi-fi/article/etusivu/tuntivaraus/82/
+# Confidence: 75%
+
+id: bbfgym-fi-fi-fi-article-etusivu-tuntivar
+name: BBF Gym Nousiainen
+url: https://bbfgym.fi/fi-fi/article/etusivu/tuntivaraus/82/
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Found 'VARAUSKALENTERI' (booking calendar)
+    link pointing to class/activity reservations. The site appears to be a gym with
+    group fitness classes. Likely uses JavaScript for calendar rendering. No visible
+    iCal feed or API endpoint detected on homepage.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

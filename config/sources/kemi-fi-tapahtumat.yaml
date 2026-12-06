@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Current page lists sports facilities, not events. However, site has dedicated event calendar (Tapahtumakalenteri) at /tapahtumat/#/ which appears to be JavaScript-rendered. Also has facility reservation system (Timmi) for booking spaces.
+# Original URL: https://www.kemi.fi/vapaa-aika-ja-kulttuuri/liikunta-ja-luonto/liikunnan-paikat-ja-tilat/#Keminkaupunginkuntosalit
+# Event page: https://www.kemi.fi/tapahtumat/#/
+# Confidence: 75%
+
+id: kemi-fi-tapahtumat
+name: Kemin uimahallin kuntosali
+url: https://www.kemi.fi/tapahtumat/#/
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Current page lists sports facilities, not events.
+    However, site has dedicated event calendar (Tapahtumakalenteri) at /tapahtumat/#/
+    which appears to be JavaScript-rendered. Also has facility reservation system
+    (Timmi) for booking spaces.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

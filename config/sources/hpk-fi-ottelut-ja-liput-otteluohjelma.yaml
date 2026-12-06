@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# HPK is a Finnish ice hockey club (Hämeenlinnan Pallokerho). The main events page is 'Otteluohjelma' (Match Schedule) under the 'Ottelut ja liput' section. No iCal feed or API endpoint visible in navigation. Content appears to be server-rendered HTML. Currently showing playoff matches against Tappara.
+# Original URL: http://www.hpk.fi
+# Event page: https://hpk.fi/ottelut-ja-liput/otteluohjelma/
+# Confidence: 85%
+
+id: hpk-fi-ottelut-ja-liput-otteluohjelma
+name: HPK:n kuntosali
+url: https://hpk.fi/ottelut-ja-liput/otteluohjelma/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. HPK is a Finnish ice hockey club (Hämeenlinnan
+    Pallokerho). The main events page is 'Otteluohjelma' (Match Schedule) under the
+    'Ottelut ja liput' section. No iCal feed or API endpoint visible in navigation.
+    Content appears to be server-rendered HTML. Currently showing playoff matches
+    against Tappara.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

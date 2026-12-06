@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has a dedicated 'Tapahtumakalenteri' (Event Calendar) page in navigation. However, this is a vocational school (ammattiopisto) site, not a sports/hobby site. Events listed are likely school-related (open days, information sessions) rather than sports/hobby activities. No iCal feed or API visible from homepage.
+# Original URL: http://www.luovi.fi/
+# Event page: https://luovi.fi/tutustu-ja-hae-luoviin/tapahtumakalenteri/
+# Confidence: 85%
+
+id: luovi-fi-tutustu-ja-hae-luoviin-tapahtu
+name: Ammattiopisto Luovin liikuntasali
+url: https://luovi.fi/tutustu-ja-hae-luoviin/tapahtumakalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a dedicated 'Tapahtumakalenteri' (Event
+    Calendar) page in navigation. However, this is a vocational school (ammattiopisto)
+    site, not a sports/hobby site. Events listed are likely school-related (open days,
+    information sessions) rather than sports/hobby activities. No iCal feed or API
+    visible from homepage.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

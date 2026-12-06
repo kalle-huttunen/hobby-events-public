@@ -1,0 +1,23 @@
+# Auto-discovered from business_register
+# Original URL: https://www.spordiselts.ee
+# Probe: http_with_dates
+
+id: spordiselts-ee-leirit
+name: MTÜ Spordiselts
+url: https://www.spordiselts.ee/leirit
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: This is a sports organization.
+location:
+  default_city: ''
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_business_register
+- estonia

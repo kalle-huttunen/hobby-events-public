@@ -1,0 +1,28 @@
+# Auto-discovered from lipas
+# Navigation shows 'Tapahtumia ja toimintoja' (Events and activities) under Palvelut, and 'Ajankohtaista' (News/Updates) section visible on homepage. The site lists regular swimming classes and activities through 'Vakiovuorot' (regular schedules) pages. No dedicated events calendar page found, but content appears to be primarily static schedules and regular programs rather than upcoming event listings.
+# Original URL: https://www.vesihelmi.fi
+# Event page: https://www.vesihelmi.fi/ajankohtaista/
+# Confidence: 60%
+
+id: vesihelmi-fi-ajankohtaista
+name: Vesihelmen kuntosali
+url: https://www.vesihelmi.fi/ajankohtaista/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Navigation shows 'Tapahtumia ja toimintoja'
+    (Events and activities) under Palvelut, and 'Ajankohtaista' (News/Updates) section
+    visible on homepage. The site lists regular swimming classes and activities through
+    'Vakiovuorot' (regular schedules) pages. No dedicated events calendar page found,
+    but content appears to be primarily static schedules and regular programs rather
+    than upcoming event listings.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

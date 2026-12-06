@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Found link to 'Tulevat tapahtumat' (upcoming events) on homepage. Site appears to be a Finnish sports/leisure center with gym, bowling, sauna facilities. Events page likely contains information about activities and classes, though content structure not fully verified from homepage alone.
+# Original URL: https://liikelataamo.fi/
+# Event page: https://liikelataamo.fi/fi-fi/article/etusivu/kansan-huvit-liikelataamolla/123/
+# Confidence: 70%
+
+id: liikelataamo-fi-fi-fi-article-etusivu-kansan-h
+name: Liikelataamo Saarijärvi
+url: https://liikelataamo.fi/fi-fi/article/etusivu/kansan-huvit-liikelataamolla/123/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found link to 'Tulevat tapahtumat' (upcoming
+    events) on homepage. Site appears to be a Finnish sports/leisure center with gym,
+    bowling, sauna facilities. Events page likely contains information about activities
+    and classes, though content structure not fully verified from homepage alone.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Metropolia (a Finnish university of applied sciences) has an events page at /tapahtumat with filtering by category (e.g., concerts). However, this is an educational institution, not a sports/hobby site. Events listed appear to be academic and cultural events, not sports activities. No iCal feed or API visible.
+# Original URL: https://www.metropolia.fi
+# Event page: https://www.metropolia.fi/fi/metropoliasta/ajankohtaista/tapahtumat
+# Confidence: 85%
+
+id: metropolia-fi-fi-metropoliasta-ajankohtaista
+name: Metropolia Ammattikorkeakoulu (Tuhkolmankatu) / Kuntosali
+url: https://www.metropolia.fi/fi/metropoliasta/ajankohtaista/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Metropolia (a Finnish university of applied
+    sciences) has an events page at /tapahtumat with filtering by category (e.g.,
+    concerts). However, this is an educational institution, not a sports/hobby site.
+    Events listed appear to be academic and cultural events, not sports activities.
+    No iCal feed or API visible.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

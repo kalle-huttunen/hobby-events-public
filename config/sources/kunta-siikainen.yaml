@@ -1,0 +1,24 @@
+# Siikainen — municipal event calendar
+# Auto-discovered: 35 date patterns found on page
+
+id: kunta-siikainen
+name: "Siikainen tapahtumat"
+url: "https://siikainen.fi/vapaa-aika/tapahtumat/"
+
+fetch:
+  method: http
+
+extract:
+  method: llm
+  hint: "Municipal event calendar. Extract all upcoming events with dates, venues, and descriptions."
+  css_selector: "article, .event-item, .entry-content, main, [class*='event']"
+
+location:
+  default_city: "Siikainen"
+  geocode: true
+
+schedule: "0 8 * * 1"
+enabled: true
+tags:
+  - culture
+  - municipality

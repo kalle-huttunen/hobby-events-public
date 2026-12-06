@@ -1,0 +1,10 @@
+[Unit]
+Description=Hobby Events outreach — poll IMAP inbox for replies
+After=network.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=INSTALL_DIR
+EnvironmentFile=INSTALL_DIR/.env
+ExecStart=INSTALL_DIR/.venv/bin/events outreach check-replies
+TimeoutStartSec=120

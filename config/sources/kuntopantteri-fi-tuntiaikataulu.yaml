@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Gym (Kuntosali) with group fitness classes. Page has 'Tuntiaikataulu' (class schedule) link showing daily class times (Monday-Saturday visible in headings). Appears to be a static HTML schedule, not a dynamic calendar system. No iCal or API endpoints detected.
+# Original URL: http://www.kuntopantteri.fi/
+# Event page: https://www.kuntopantteri.fi/tuntiaikataulu
+# Confidence: 85%
+
+id: kuntopantteri-fi-tuntiaikataulu
+name: Liikuntakeskus Kunto-Pantteri
+url: https://www.kuntopantteri.fi/tuntiaikataulu
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Gym (Kuntosali) with group fitness classes.
+    Page has 'Tuntiaikataulu' (class schedule) link showing daily class times (Monday-Saturday
+    visible in headings). Appears to be a static HTML schedule, not a dynamic calendar
+    system. No iCal or API endpoints detected.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,24 @@
+# Auto-discovered from federation
+# Tennis club website with explicit link to courses/classes page (kurssit.html) for 2025-2026. Site appears to be static HTML, no JavaScript required. The courses page likely lists tennis classes and activities.
+# Original URL: https://heinolanverkkopalloilijat.net
+# Confidence: 85%
+
+id: heinolanverkkopalloilijat-net
+name: Heinolan Verkkopalloilijat-36
+url: https://heinolanverkkopalloilijat.net
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Tennis club website with explicit link to courses/classes
+    page (kurssit.html) for 2025-2026. Site appears to be static HTML, no JavaScript
+    required. The courses page likely lists tennis classes and activities.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Home page lists several upcoming events (LEIJONAHIIHDOT 8.3, Keski-Pohjanmaan Biathlon Games 8.3, Kansalliset hiihtokilpailut 28.2, family skiing event 21.2) and mentions spring sports school. Events appear to be listed on the main page and various section pages (/hiihto/, /yleisurheilu/, etc.). No dedicated events calendar page, iCal feed, or API endpoint visible. Content appears to be static HTML.
+# Original URL: http://www.himanganurheilijat.fi/
+# Confidence: 70%
+
+id: himanganurheilijat-fi
+name: Himangan urheiluhalli
+url: http://www.himanganurheilijat.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Home page lists several upcoming events (LEIJONAHIIHDOT
+    8.3, Keski-Pohjanmaan Biathlon Games 8.3, Kansalliset hiihtokilpailut 28.2, family
+    skiing event 21.2) and mentions spring sports school. Events appear to be listed
+    on the main page and various section pages (/hiihto/, /yleisurheilu/, etc.). No
+    dedicated events calendar page, iCal feed, or API endpoint visible. Content appears
+    to be static HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

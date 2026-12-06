@@ -1,0 +1,24 @@
+# Ikaalinen — municipal event calendar
+# Auto-discovered: 16 date patterns found on page
+
+id: kunta-ikaalinen
+name: "Ikaalinen tapahtumat"
+url: "https://ikaalinen.fi/tapahtumat/"
+
+fetch:
+  method: http
+
+extract:
+  method: llm
+  hint: "Municipal event calendar. Extract all upcoming events with dates, venues, and descriptions."
+  css_selector: "article, .event-item, .entry-content, main, [class*='event']"
+
+location:
+  default_city: "Ikaalinen"
+  geocode: true
+
+schedule: "0 8 * * 1"
+enabled: true
+tags:
+  - culture
+  - municipality

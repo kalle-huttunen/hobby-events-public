@@ -1,0 +1,28 @@
+# Auto-discovered from lipas
+# This is a vocational school (JAMI) site with sports program (Urheilulinja). Found 'Ajankohtaista' (Current/News) section and courses listed (Työturvallisuuskortti, Trukkikorttikoulutus, Hygieniapassi). The /ajankohtaista page likely contains upcoming events and course schedules, but no explicit calendar, iCal feed, or API endpoint visible. May require headless browser if content is JavaScript-rendered.
+# Original URL: https://jamin.fi/
+# Event page: https://jamin.fi/ajankohtaista
+# Confidence: 60%
+
+id: jamin-fi-ajankohtaista
+name: JAMI:n Kurejoen yksikön liikuntasali
+url: https://jamin.fi/ajankohtaista
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. This is a vocational school (JAMI) site with
+    sports program (Urheilulinja). Found 'Ajankohtaista' (Current/News) section and
+    courses listed (Työturvallisuuskortti, Trukkikorttikoulutus, Hygieniapassi). The
+    /ajankohtaista page likely contains upcoming events and course schedules, but
+    no explicit calendar, iCal feed, or API endpoint visible. May require headless
+    browser if content is JavaScript-rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

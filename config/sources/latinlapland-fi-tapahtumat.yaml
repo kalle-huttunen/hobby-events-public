@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has dedicated events page at /tapahtumat listing camps, retreats and events. Also uses external booking system (varaaheti.fi) for class calendar with dates visible. Multiple upcoming events mentioned: Barcelona retreat (28-31.5.2026), Pulahus camp (10-13.9.2026), and regular dance/yoga classes. No iCal feed or API endpoint detected.
+# Original URL: https://www.latinlapland.fi
+# Event page: https://www.latinlapland.fi/tapahtumat
+# Confidence: 95%
+
+id: latinlapland-fi-tapahtumat
+name: Latin Lapland
+url: https://www.latinlapland.fi/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: 'This is a dance organization. Site has dedicated events page at /tapahtumat
+    listing camps, retreats and events. Also uses external booking system (varaaheti.fi)
+    for class calendar with dates visible. Multiple upcoming events mentioned: Barcelona
+    retreat (28-31.5.2026), Pulahus camp (10-13.9.2026), and regular dance/yoga classes.
+    No iCal feed or API endpoint detected.'
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_lipas

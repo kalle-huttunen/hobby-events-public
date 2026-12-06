@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: http://www.lannevesi.fi/
+# Event page: https://www.lannevesi.fi/events/?ical=1
+# Confidence: 95%
+
+id: lannevesi-fi-events
+name: Sampolan seurantalo
+url: https://www.lannevesi.fi/events/?ical=1
+fetch:
+  method: ical
+  max_pages: 3
+extract:
+  method: ical
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+# 2026-11-30, live check through the request gate: /events/ answers 404; the
+# site is now a One.com site with an HTML page
+# https://www.lannevesi.fi/tapahtumakalenteri/ and no iCal feed.
+enabled: false
+tags:
+- sports
+- seed_lipas

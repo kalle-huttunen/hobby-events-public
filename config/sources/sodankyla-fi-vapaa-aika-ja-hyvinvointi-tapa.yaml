@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Municipality website with events page under 'Vapaa-aika ja hyvinvointi' (Leisure and wellbeing). Multiple links point to 'Tapahtumat Sodankylässä' (Events in Sodankylä). Page likely requires JavaScript rendering to display event content. No iCal or API endpoints visible in initial page structure.
+# Original URL: http://www.sodankyla.fi/
+# Event page: https://www.sodankyla.fi/vapaa-aika-ja-hyvinvointi/tapahtumat-sodankylassa/tapahtumat/
+# Confidence: 75%
+
+id: sodankyla-fi-vapaa-aika-ja-hyvinvointi-tapa
+name: Sodankylän liikuntahallin kuntosali
+url: https://www.sodankyla.fi/vapaa-aika-ja-hyvinvointi/tapahtumat-sodankylassa/tapahtumat/
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Municipality website with events page under
+    'Vapaa-aika ja hyvinvointi' (Leisure and wellbeing). Multiple links point to 'Tapahtumat
+    Sodankylässä' (Events in Sodankylä). Page likely requires JavaScript rendering
+    to display event content. No iCal or API endpoints visible in initial page structure.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

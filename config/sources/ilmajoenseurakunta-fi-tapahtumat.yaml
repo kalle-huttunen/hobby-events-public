@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# This is a Finnish church (seurakunta) website, not a sports/hobby site. It has an events page listing religious services and church activities. Multiple event links found pointing to /tapahtumat (events) section with specific event pages. No iCal feed or API detected.
+# Original URL: http://www.ilmajoenseurakunta.fi/
+# Event page: https://www.ilmajoenseurakunta.fi/tapahtumat
+# Confidence: 85%
+
+id: ilmajoenseurakunta-fi-tapahtumat
+name: Seurakuntakeskus
+url: https://www.ilmajoenseurakunta.fi/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. This is a Finnish church (seurakunta) website,
+    not a sports/hobby site. It has an events page listing religious services and
+    church activities. Multiple event links found pointing to /tapahtumat (events)
+    section with specific event pages. No iCal feed or API detected.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

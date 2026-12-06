@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Found event link in navigation pointing to willikarvia.fi/tapahtumat/. Current page lists sports facilities (Tilat) but not events. The event URL appears to be on a different domain (willikarvia.fi) which is the tourism/visitor site for Karvia.
+# Original URL: https://karvia.fi/visit-willi-karvia/nae-ja-koe/tilat/
+# Event page: https://willikarvia.fi/tapahtumat/
+# Confidence: 75%
+
+id: willikarvia-fi-tapahtumat
+name: Karviatalon kuntosali
+url: https://willikarvia.fi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found event link in navigation pointing to
+    willikarvia.fi/tapahtumat/. Current page lists sports facilities (Tilat) but not
+    events. The event URL appears to be on a different domain (willikarvia.fi) which
+    is the tourism/visitor site for Karvia.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

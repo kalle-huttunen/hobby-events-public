@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has 'Ajankohtaista' (news/current) section which typically contains announcements and events. However, this appears to be a blog/news page rather than a dedicated events calendar. No iCal or API endpoints detected. The gym also uses an external booking system (enkora.fi) for reservations but events aren't explicitly listed there.
+# Original URL: https://40520gym.fi/
+# Event page: https://40520gym.fi/ajankohtaista/
+# Confidence: 60%
+
+id: 40520gym-fi-ajankohtaista
+name: 40520 Gym
+url: https://40520gym.fi/ajankohtaista/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has 'Ajankohtaista' (news/current) section
+    which typically contains announcements and events. However, this appears to be
+    a blog/news page rather than a dedicated events calendar. No iCal or API endpoints
+    detected. The gym also uses an external booking system (enkora.fi) for reservations
+    but events aren't explicitly listed there.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has an 'Ajankohtaista' (News/Current) section showing upcoming events like special celebrations and services. No dedicated calendar or iCal feed visible. Events appear to be posted as news items rather than in a structured calendar format.
+# Original URL: https://www.healthex.fi/
+# Event page: https://www.healthex.fi/ajankohtaista/
+# Confidence: 65%
+
+id: healthex-fi-ajankohtaista
+name: HealthEx Oulu
+url: https://www.healthex.fi/ajankohtaista/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has an 'Ajankohtaista' (News/Current)
+    section showing upcoming events like special celebrations and services. No dedicated
+    calendar or iCal feed visible. Events appear to be posted as news items rather
+    than in a structured calendar format.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

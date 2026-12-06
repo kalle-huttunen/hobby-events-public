@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Verde is a gym in Porvoo with a class schedule page (tuntikalenteri) linked from homepage. The calendar page likely requires JavaScript rendering to display the schedule. No direct iCal or API endpoints visible on the homepage.
+# Original URL: http://www.verde.fi/
+# Event page: https://verde.fi/tuntikalenteri/
+# Confidence: 85%
+
+id: verde-fi-tuntikalenteri
+name: Kuntokeskus Verde
+url: https://verde.fi/tuntikalenteri/
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Verde is a gym in Porvoo with a class schedule
+    page (tuntikalenteri) linked from homepage. The calendar page likely requires
+    JavaScript rendering to display the schedule. No direct iCal or API endpoints
+    visible on the homepage.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

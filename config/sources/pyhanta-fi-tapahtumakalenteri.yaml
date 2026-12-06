@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Municipal website with clear event calendar link ('Tapahtumakalenteri'). Navigation includes Liikuntatoimi (sports department) and Kansalaisopisto (adult education) which likely list activities. No iCal feed or API endpoint visible in provided content.
+# Original URL: http://www.pyhanta.fi/
+# Event page: http://www.pyhanta.fi/tapahtumakalenteri
+# Confidence: 85%
+
+id: pyhanta-fi-tapahtumakalenteri
+name: kuntosali
+url: http://www.pyhanta.fi/tapahtumakalenteri
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipal website with clear event calendar
+    link ('Tapahtumakalenteri'). Navigation includes Liikuntatoimi (sports department)
+    and Kansalaisopisto (adult education) which likely list activities. No iCal feed
+    or API endpoint visible in provided content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

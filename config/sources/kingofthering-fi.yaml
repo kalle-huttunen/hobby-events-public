@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Site has a 'Kurssit ja maksut' (Courses and fees) page that lists upcoming beginner courses with start dates. Multiple course headings visible on homepage indicate events page exists. No iCal feed or API detected.
+# Original URL: http://www.kingofthering.fi
+# Confidence: 85%
+
+id: kingofthering-fi
+name: King of the ring / Budosali
+url: http://www.kingofthering.fi
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Site has a 'Kurssit ja maksut' (Courses
+    and fees) page that lists upcoming beginner courses with start dates. Multiple
+    course headings visible on homepage indicate events page exists. No iCal feed
+    or API detected.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

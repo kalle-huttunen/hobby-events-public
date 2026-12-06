@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Municipality website with multiple event pages. Main events page found under culture/free time section. Also has courses page and embedded event sections on homepage. No iCal or API endpoints visible. Some events appear to be embedded as anchors (#tapahtumat) suggesting JavaScript rendering may be involved.
+# Original URL: http://www.lumijoki.fi/
+# Event page: https://www.lumijoki.fi/kulttuuri-vapaa-aika-ja-matkailu/kulttuuri/tapahtumat/
+# Confidence: 70%
+
+id: lumijoki-fi-kulttuuri-vapaa-aika-ja-matkai
+name: Lumijoen liikuntahallin kuntosali
+url: https://www.lumijoki.fi/kulttuuri-vapaa-aika-ja-matkailu/kulttuuri/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipality website with multiple event pages.
+    Main events page found under culture/free time section. Also has courses page
+    and embedded event sections on homepage. No iCal or API endpoints visible. Some
+    events appear to be embedded as anchors (#tapahtumat) suggesting JavaScript rendering
+    may be involved.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

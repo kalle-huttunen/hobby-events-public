@@ -1,0 +1,22 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: https://www.hakojarvi.com/index.php/palvelut/kylatalo/
+# Confidence: 95%
+
+id: hakojarvi-com-index.php-palvelut-kylatalo
+name: Hakojärven kylätalon kuntosali
+url: https://www.hakojarvi.com/index.php/palvelut/kylatalo/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

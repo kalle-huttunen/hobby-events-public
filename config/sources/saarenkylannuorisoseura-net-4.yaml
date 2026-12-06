@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has 'Varauskalenteri' (booking calendar) at /4 which likely shows events/activities. The 'Tapahtumat' (Events) link points to # anchor, suggesting JavaScript-rendered content. Headless browser needed to see actual calendar content and events.
+# Original URL: https://www.saarenkylannuorisoseura.net/
+# Event page: https://www.saarenkylannuorisoseura.net/4
+# Confidence: 65%
+
+id: saarenkylannuorisoseura-net-4
+name: Nuorisoseurantalon liikuntasali
+url: https://www.saarenkylannuorisoseura.net/4
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: 'This is a sports organization. Site has ''Varauskalenteri'' (booking calendar)
+    at /4 which likely shows events/activities. The ''Tapahtumat'' (Events) link points
+    to # anchor, suggesting JavaScript-rendered content. Headless browser needed to
+    see actual calendar content and events.'
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

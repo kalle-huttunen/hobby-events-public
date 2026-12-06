@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has multiple event-related pages including 'Tulevat tapahtumat' (upcoming events) for football and 'Pelitapahtumat' (game events) for ice hockey. Main events page appears to be under sports sections rather than a centralized calendar. No iCal or API endpoints detected.
+# Original URL: http://www.turunkisaveikot.fi/
+# Event page: http://www.turunkisaveikot.fi/jaakiekko/pelitapahtumat/
+# Confidence: 70%
+
+id: turunkisaveikot-fi-jaakiekko-pelitapahtumat
+name: Turun Kisa-Veikkojen kuntosali
+url: http://www.turunkisaveikot.fi/jaakiekko/pelitapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has multiple event-related pages including
+    'Tulevat tapahtumat' (upcoming events) for football and 'Pelitapahtumat' (game
+    events) for ice hockey. Main events page appears to be under sports sections rather
+    than a centralized calendar. No iCal or API endpoints detected.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

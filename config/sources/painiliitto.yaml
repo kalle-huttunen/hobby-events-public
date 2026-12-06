@@ -1,0 +1,24 @@
+# Suomen Painiliitto — Finnish Wrestling Federation
+# Event calendar at https://www.painiliitto.fi/tapahtumakalenteri/
+
+id: painiliitto
+name: "Suomen Painiliitto"
+url: "https://www.painiliitto.fi/tapahtumakalenteri/"
+
+fetch:
+  method: http
+
+extract:
+  method: llm
+  hint: "Wrestling competitions, camps, and training events across Finland. Look for SM-kilpailut, PM-kilpailut, leirejä, Suomi Cup."
+  css_selector: "article, .event-item, [class*='event'], .entry-content"
+
+location:
+  default_city: "Helsinki"
+  geocode: true
+
+schedule: "0 8 * * 1"  # Weekly on Monday
+enabled: false  # Redundant — SuomiSport covers wrestling federation events for free
+tags:
+  - martial_arts
+  - nationwide

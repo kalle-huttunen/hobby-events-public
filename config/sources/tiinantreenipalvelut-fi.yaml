@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Navigation menu includes 'Kalenteri' (Calendar) link, suggesting events/classes are listed. However, the provided content shows the homepage with service offerings rather than the actual calendar page. Registration is handled via external Vello service (vello.fi). Actual event details would require visiting the calendar page.
+# Original URL: http://www.tiinantreenipalvelut.fi
+# Event page: https://www.tiinantreenipalvelut.fi
+# Confidence: 60%
+
+id: tiinantreenipalvelut-fi
+name: Tiinan Treenipalvelut
+url: https://www.tiinantreenipalvelut.fi
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Navigation menu includes 'Kalenteri' (Calendar)
+    link, suggesting events/classes are listed. However, the provided content shows
+    the homepage with service offerings rather than the actual calendar page. Registration
+    is handled via external Vello service (vello.fi). Actual event details would require
+    visiting the calendar page.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

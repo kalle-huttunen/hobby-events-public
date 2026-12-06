@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Municipality website has a 'Tapahtumat' (Events) category page at /category/tapahtumat. Also found course listings at 'Kurssit ja luennot' (Courses and lectures) for adult education. Content appears to be blog-style event listings, not a dedicated calendar interface. No iCal or API feeds detected.
+# Original URL: http://www.mustasaari.fi/
+# Event page: https://mustasaari.fi/category/tapahtumat
+# Confidence: 70%
+
+id: mustasaari-fi-category-tapahtumat
+name: Sulvan koulun liikuntasali
+url: https://mustasaari.fi/category/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipality website has a 'Tapahtumat' (Events)
+    category page at /category/tapahtumat. Also found course listings at 'Kurssit
+    ja luennot' (Courses and lectures) for adult education. Content appears to be
+    blog-style event listings, not a dedicated calendar interface. No iCal or API
+    feeds detected.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

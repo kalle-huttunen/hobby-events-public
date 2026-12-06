@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has explicit 'Tulevat esitykset ja tapahtumat' (upcoming performances and events) page. Navigation shows 'Tunnit' (classes) page which likely lists regular classes/schedules. No iCal feed or API visible in navigation or metadata.
+# Original URL: https://www.tanssikeidas.fi
+# Event page: https://www.tanssikeidas.fi/esitykset/index.html
+# Confidence: 85%
+
+id: tanssikeidas-fi-esitykset-index.html
+name: Tanssikeidas / Tanssi- ja pilatesstudio
+url: https://www.tanssikeidas.fi/esitykset/index.html
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a dance organization. Site has explicit 'Tulevat esitykset ja tapahtumat'
+    (upcoming performances and events) page. Navigation shows 'Tunnit' (classes) page
+    which likely lists regular classes/schedules. No iCal feed or API visible in navigation
+    or metadata.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_lipas

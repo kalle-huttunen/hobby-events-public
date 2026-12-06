@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Pori city website has a dedicated event calendar (Tapahtumakalenteri) at tapahtumat.pori.fi. Also has Timmi reservation calendar for facilities. No iCal feed or API endpoint visible on the main page, but the dedicated event calendar site should be checked for feeds.
+# Original URL: http://www.pori.fi
+# Event page: https://tapahtumat.pori.fi
+# Confidence: 85%
+
+id: tapahtumat-pori-fi
+name: Meri-Porin uimahallin kuntosali
+url: https://tapahtumat.pori.fi
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Pori city website has a dedicated event calendar
+    (Tapahtumakalenteri) at tapahtumat.pori.fi. Also has Timmi reservation calendar
+    for facilities. No iCal feed or API endpoint visible on the main page, but the
+    dedicated event calendar site should be checked for feeds.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

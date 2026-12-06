@@ -1,0 +1,24 @@
+# Suomen Taekwondoliitto — Finnish Taekwondo Federation
+# Event calendar at https://www.suomentaekwondoliitto.fi/tapahtumakalenteri/
+
+id: taekwondoliitto
+name: "Suomen Taekwondoliitto"
+url: "https://www.suomentaekwondoliitto.fi/tapahtumakalenteri/"
+
+fetch:
+  method: playwright
+  wait_selector: ".event-item, article, .tribe-events-calendar"
+
+extract:
+  method: llm
+  hint: "Taekwondo competitions, camps, and training events. Look for SM-kilpailut, leirit, koulutukset, ottelu, poomsae."
+
+location:
+  default_city: "Helsinki"
+  geocode: true
+
+schedule: "0 8 * * 1"  # Weekly on Monday
+enabled: false  # Redundant — SuomiSport covers taekwondo federation events for free
+tags:
+  - martial_arts
+  - nationwide

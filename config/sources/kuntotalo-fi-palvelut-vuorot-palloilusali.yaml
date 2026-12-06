@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has booking/reservation calendars for sports facilities (ball hall and multipurpose room). Calendars appear to be interactive booking systems, likely JavaScript-rendered. No direct iCal feed or API endpoint visible in page source.
+# Original URL: https://www.kuntotalo.fi/
+# Event page: https://www.kuntotalo.fi/palvelut/vuorot-palloilusali/
+# Confidence: 75%
+
+id: kuntotalo-fi-palvelut-vuorot-palloilusali
+name: Karkialammen kuntotalon kuntosali
+url: https://www.kuntotalo.fi/palvelut/vuorot-palloilusali/
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Site has booking/reservation calendars for
+    sports facilities (ball hall and multipurpose room). Calendars appear to be interactive
+    booking systems, likely JavaScript-rendered. No direct iCal feed or API endpoint
+    visible in page source.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

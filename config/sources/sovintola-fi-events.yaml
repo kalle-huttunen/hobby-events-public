@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: https://sovintola.fi/
+# Event page: https://sovintola.fi/events/?ical=1
+# Confidence: 95%
+
+id: sovintola-fi-events
+name: Sovintolan sali
+# 2026-11-30: the old URL https://sovintola.fi/events/?ical=1
+# is the month view of The Events Calendar and answered an empty body. This
+# is the site's own subscribe link, the list of upcoming events; checked
+# live to answer iCal data.
+url: "https://sovintola.fi/?post_type=tribe_events&ical=1&eventDisplay=list"
+fetch:
+  method: ical
+  max_pages: 3
+extract:
+  method: ical
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Kuntokeskus Kanava lists guided classes and courses. The 'AJANKOHTAISTA' (News/Current) page appears to be the main events listing with references to specific courses like weightlifting basics and spring guided classes. Events appear to be managed through an external olefitkanava.fi domain. No iCal or API endpoint visible.
+# Original URL: https://www.kuntokeskuskanava.fi
+# Event page: https://olefitkanava.fi/fi-fi/ajankohtaista/10/
+# Confidence: 75%
+
+id: olefitkanava-fi-fi-fi-ajankohtaista-10
+name: Kuntokeskus Kanava
+url: https://olefitkanava.fi/fi-fi/ajankohtaista/10/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Kuntokeskus Kanava lists guided classes and
+    courses. The 'AJANKOHTAISTA' (News/Current) page appears to be the main events
+    listing with references to specific courses like weightlifting basics and spring
+    guided classes. Events appear to be managed through an external olefitkanava.fi
+    domain. No iCal or API endpoint visible.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

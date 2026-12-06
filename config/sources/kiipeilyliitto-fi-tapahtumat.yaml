@@ -1,0 +1,26 @@
+# Auto-discovered from federation
+# Found iCal feed link
+# Original URL: https://kiipeilyliitto.fi/
+# Event page: https://kiipeilyliitto.fi/tapahtumat/?ical=1
+# Confidence: 95%
+
+id: kiipeilyliitto-fi-tapahtumat
+name: kiipeilyliitto.fi
+url: https://kiipeilyliitto.fi/tapahtumat/?ical=1
+fetch:
+  method: ical
+  max_pages: 3
+extract:
+  method: ical
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+# 2026-11-30, live check through the request gate: ?ical=1 answers the HTML
+# page; the calendar is now an embed from www.kalenteri.urheilukiipeily.fi,
+# an HTML list with no iCal feed.
+enabled: false
+tags:
+- sports
+- seed_federation

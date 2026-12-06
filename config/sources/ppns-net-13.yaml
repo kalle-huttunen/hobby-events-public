@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has 'Tapahtumat & Toiminta' (Events & Activities) section and a reservation calendar at /kalenteri.html. Calendar appears to be JavaScript-rendered with date parameters. No iCal or API endpoints visible in navigation or links.
+# Original URL: http://www.ppns.net/kivisto
+# Event page: http://www.ppns.net/13
+# Confidence: 85%
+
+id: ppns-net-13
+name: Halkian Kivistön liikuntasali
+url: http://www.ppns.net/13
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Site has 'Tapahtumat & Toiminta' (Events &
+    Activities) section and a reservation calendar at /kalenteri.html. Calendar appears
+    to be JavaScript-rendered with date parameters. No iCal or API endpoints visible
+    in navigation or links.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

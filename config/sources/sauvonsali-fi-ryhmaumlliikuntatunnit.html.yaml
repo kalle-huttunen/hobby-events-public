@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Navigation menu shows 'Ryhmäliikuntatunnit' (group fitness classes) which likely lists upcoming classes/activities. No iCal or API visible. Facebook reference suggests social media integration but primary content appears to be HTML-based.
+# Original URL: http://www.sauvonsali.fi/
+# Event page: http://www.sauvonsali.fi/ryhmaumlliikuntatunnit.html
+# Confidence: 85%
+
+id: sauvonsali-fi-ryhmaumlliikuntatunnit.html
+name: Sauvon Sali
+url: http://www.sauvonsali.fi/ryhmaumlliikuntatunnit.html
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Navigation menu shows 'Ryhmäliikuntatunnit'
+    (group fitness classes) which likely lists upcoming classes/activities. No iCal
+    or API visible. Facebook reference suggests social media integration but primary
+    content appears to be HTML-based.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

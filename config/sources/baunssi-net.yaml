@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Dance club (Tanssiseura Baunssi) has multiple event-related pages. 'Kurssitoiminta' (course activities) and 'Kurssitarjonta' (course offerings) are likely the main event listing pages. The homepage shows upcoming events like 'Levytanssit' (record dances) and mentions 'Tulossa' (upcoming) section. No iCal or API feeds are visible.
+# Original URL: http://www.baunssi.net/
+# Confidence: 85%
+
+id: baunssi-net
+name: Tanssiseura Baunssi sali
+url: http://www.baunssi.net/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a dance organization. Dance club (Tanssiseura Baunssi) has multiple
+    event-related pages. 'Kurssitoiminta' (course activities) and 'Kurssitarjonta'
+    (course offerings) are likely the main event listing pages. The homepage shows
+    upcoming events like 'Levytanssit' (record dances) and mentions 'Tulossa' (upcoming)
+    section. No iCal or API feeds are visible.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_lipas

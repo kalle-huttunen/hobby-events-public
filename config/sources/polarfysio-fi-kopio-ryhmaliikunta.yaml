@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Polarfysio is a physiotherapy and fitness center. The 'Ryhmäliikunta' (group exercise) page likely lists classes/activities. No explicit calendar, iCal, or API endpoints visible on the homepage. The site appears to be statically rendered. Would need to fetch the group exercise page to confirm event listings.
+# Original URL: http://www.polarfysio.fi/
+# Event page: http://www.polarfysio.fi/kopio-ryhmaliikunta/
+# Confidence: 60%
+
+id: polarfysio-fi-kopio-ryhmaliikunta
+name: Polarfysion kuntosali
+url: http://www.polarfysio.fi/kopio-ryhmaliikunta/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Polarfysio is a physiotherapy and fitness center.
+    The 'Ryhmäliikunta' (group exercise) page likely lists classes/activities. No
+    explicit calendar, iCal, or API endpoints visible on the homepage. The site appears
+    to be statically rendered. Would need to fetch the group exercise page to confirm
+    event listings.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

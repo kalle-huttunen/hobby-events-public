@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has a dedicated 'Tapahtumat' (Events) page. Also lists courses and camps under kansanopiston-lyhytkurssit and leirit. However, this is primarily an educational institution (trade school, folk school, study center) rather than a sports organization, so it may have limited sports-specific events.
+# Original URL: http://www.seurakuntaopisto.fi/
+# Event page: https://step.fi/tapahtuma/
+# Confidence: 85%
+
+id: step-fi-tapahtuma
+name: Seurakuntaopiston liikuntasali
+url: https://step.fi/tapahtuma/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a dedicated 'Tapahtumat' (Events)
+    page. Also lists courses and camps under kansanopiston-lyhytkurssit and leirit.
+    However, this is primarily an educational institution (trade school, folk school,
+    study center) rather than a sports organization, so it may have limited sports-specific
+    events.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

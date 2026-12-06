@@ -1,0 +1,24 @@
+# Auto-discovered from business_register (platform: wordpress)
+# Original URL: https://www.joogarada.ee
+# Probe: http_with_dates
+
+id: joogarada-ee
+name: MTÜ Joogarada
+url: https://www.joogarada.ee
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: This is a wellness organization.
+  css_selector: article
+location:
+  default_city: Laagri
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- wellness
+- seed_business_register
+- estonia

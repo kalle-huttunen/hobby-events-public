@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# CrossFit gym with schedule/timetable page (Aikataulu) found in navigation. Likely lists upcoming classes and training sessions. Site appears to use standard HTTP rendering.
+# Original URL: https://www.crossfittakomo.fi
+# Event page: https://crossfittakomo.fi/fi-fi/aikataulu/34/
+# Confidence: 90%
+
+id: crossfittakomo-fi-fi-fi-aikataulu-34
+name: CrossFit Takomo
+url: https://crossfittakomo.fi/fi-fi/aikataulu/34/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. CrossFit gym with schedule/timetable
+    page (Aikataulu) found in navigation. Likely lists upcoming classes and training
+    sessions. Site appears to use standard HTTP rendering.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

@@ -1,0 +1,25 @@
+# Suomen Uimaliitto — Finnish Swimming Federation
+# Event calendar with 50+ competitions, dates, locations
+# ProcessWire CMS, server-rendered HTML
+
+id: uimaliitto
+name: "Suomen Uimaliitto"
+url: "https://www.uimaliitto.fi/tapahtumat/"
+
+fetch:
+  method: http
+
+extract:
+  method: llm
+  hint: "Swimming, diving, water polo, artistic swimming competitions. Look for SM-uinnit, GP-kisat, aluekilpailut, leireja. Include date, location, host organization."
+  css_selector: "article, .event-item, .entry-content, .content"
+
+location:
+  default_city: "Helsinki"
+  geocode: true
+
+schedule: "0 8 * * 1"
+enabled: false  # Redundant — SuomiSport covers swimming federation events for free
+tags:
+  - sports
+  - nationwide

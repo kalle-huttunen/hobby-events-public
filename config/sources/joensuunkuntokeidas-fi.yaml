@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Sports facility (Joensuun kuntokeidas) with multiple activities listed (padel, badminton, squash, bowling, etc.). Has 'Varaa vuoro' (book a slot) section and pricing info for 2025-2026 season visible. No dedicated events page or calendar feed found in navigation. May require checking if booking system contains upcoming availability/schedules. Content appears to be statically rendered HTML.
+# Original URL: https://www.joensuunkuntokeidas.fi
+# Confidence: 60%
+
+id: joensuunkuntokeidas-fi
+name: Joensuun Kuntokeidas / Kuntosali
+url: https://www.joensuunkuntokeidas.fi
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Sports facility (Joensuun kuntokeidas) with
+    multiple activities listed (padel, badminton, squash, bowling, etc.). Has 'Varaa
+    vuoro' (book a slot) section and pricing info for 2025-2026 season visible. No
+    dedicated events page or calendar feed found in navigation. May require checking
+    if booking system contains upcoming availability/schedules. Content appears to
+    be statically rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

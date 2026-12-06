@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Found dedicated event calendar link 'Tapahtumakalenteri' pointing to external calendar system at tapahtumat.hameenkyro.fi. This appears to be a standard municipal event management system which typically supports iCal feeds. The main page lists gym facilities but not events - events are on the separate calendar site.
+# Original URL: https://hameenkyro.fi/palvelut/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/kuntosalit/
+# Event page: https://tapahtumat.hameenkyro.fi/fi-FI
+# Confidence: 85%
+
+id: tapahtumat-hameenkyro-fi-fi-FI
+name: Jäähallin kuntosali
+url: https://tapahtumat.hameenkyro.fi/fi-FI
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found dedicated event calendar link 'Tapahtumakalenteri'
+    pointing to external calendar system at tapahtumat.hameenkyro.fi. This appears
+    to be a standard municipal event management system which typically supports iCal
+    feeds. The main page lists gym facilities but not events - events are on the separate
+    calendar site.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

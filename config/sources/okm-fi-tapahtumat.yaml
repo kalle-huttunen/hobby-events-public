@@ -1,0 +1,27 @@
+# Auto-discovered from federation
+# Current page is a news article about sports funding. Navigation includes 'Tapahtumat' (Events) link pointing to https://okm.fi/tapahtumat which likely lists upcoming events. However, this is a government ministry site (Ministry of Education and Culture) not a martial arts-specific hobby site. The expected category (martial_arts) doesn't match the content.
+# Original URL: http://minedu.fi/artikkeli/-/asset_publisher/lasten-liikunnan-harrastusmahdollisuuksien-edistamiseen-4-miljoonaa-seuratukea
+# Event page: https://okm.fi/tapahtumat
+# Confidence: 60%
+
+id: okm-fi-tapahtumat
+name: tiedotteeseen
+url: https://okm.fi/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Current page is a news article about
+    sports funding. Navigation includes 'Tapahtumat' (Events) link pointing to https://okm.fi/tapahtumat
+    which likely lists upcoming events. However, this is a government ministry site
+    (Ministry of Education and Culture) not a martial arts-specific hobby site. The
+    expected category (martial_arts) doesn't match the content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_federation

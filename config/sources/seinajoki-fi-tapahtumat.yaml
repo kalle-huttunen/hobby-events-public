@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Seinäjoki city website has a dedicated events page (/tapahtumat/) with multiple upcoming events listed including sports, music, theater, and other activities. Events are displayed as HTML list with dates and categories. No iCal or API endpoint visible. Page appears to be server-rendered.
+# Original URL: https://www.seinajoki.fi
+# Event page: https://www.seinajoki.fi/tapahtumat/
+# Confidence: 95%
+
+id: seinajoki-fi-tapahtumat
+name: Kasperitalon kuntosali
+url: https://www.seinajoki.fi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Seinäjoki city website has a dedicated events
+    page (/tapahtumat/) with multiple upcoming events listed including sports, music,
+    theater, and other activities. Events are displayed as HTML list with dates and
+    categories. No iCal or API endpoint visible. Page appears to be server-rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,27 @@
+# Auto-discovered from federation
+# Tampere Open is a specific tennis tournament (July 20-26, 2026). The site has a 'Kaaviot, liput & ohjelma' (Charts, tickets & schedule) page at /liput/ which likely contains event details, schedule, and program information. This is a single-event website rather than a multi-event calendar. No iCal or API endpoints visible in page structure.
+# Original URL: https://tampereopen.fi/
+# Event page: https://tampereopen.fi/liput/
+# Confidence: 85%
+
+id: tampereopen-fi-liput
+name: Tampere Open
+url: https://tampereopen.fi/liput/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Tampere Open is a specific tennis tournament
+    (July 20-26, 2026). The site has a 'Kaaviot, liput & ohjelma' (Charts, tickets
+    & schedule) page at /liput/ which likely contains event details, schedule, and
+    program information. This is a single-event website rather than a multi-event
+    calendar. No iCal or API endpoints visible in page structure.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

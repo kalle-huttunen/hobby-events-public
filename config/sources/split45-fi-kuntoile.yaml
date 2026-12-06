@@ -1,0 +1,22 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: https://split45.fi/kuntoile/
+# Confidence: 95%
+
+id: split45-fi-kuntoile
+name: Haapajärven keilahallin kuntosali
+url: https://split45.fi/kuntoile/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Found dedicated events page (Tapahtumat) in navigation. Current page is about indoor sports facilities. Main events page likely lists upcoming events for the municipality.
+# Original URL: https://ikaalinen.fi/kulttuuri-ja-vapaa-aika/liikuntapaikat/sisaliikuntapaikat/
+# Event page: https://ikaalinen.fi/kulttuuri-ja-vapaa-aika/tapahtumat/
+# Confidence: 75%
+
+id: ikaalinen-fi-kulttuuri-ja-vapaa-aika-tapaht
+name: Valkean ruusun areena
+url: https://ikaalinen.fi/kulttuuri-ja-vapaa-aika/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found dedicated events page (Tapahtumat) in
+    navigation. Current page is about indoor sports facilities. Main events page likely
+    lists upcoming events for the municipality.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

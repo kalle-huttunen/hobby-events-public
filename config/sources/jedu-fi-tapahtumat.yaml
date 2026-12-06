@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Educational institution (JEDU - vocational school consortium) with events page listing upcoming events like Road Trip sports activities and other events. No iCal or API feed visible. Events appear to be listed as individual pages on the /tapahtumat/ section.
+# Original URL: http://www.jedu.fi/
+# Event page: https://jedu.fi/tapahtumat/
+# Confidence: 85%
+
+id: jedu-fi-tapahtumat
+name: Kalajoen ammattiopiston kuntosali
+url: https://jedu.fi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Educational institution (JEDU - vocational
+    school consortium) with events page listing upcoming events like Road Trip sports
+    activities and other events. No iCal or API feed visible. Events appear to be
+    listed as individual pages on the /tapahtumat/ section.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

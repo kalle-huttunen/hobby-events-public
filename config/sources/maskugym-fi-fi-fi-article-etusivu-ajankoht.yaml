@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Site has 'Ajankohtaista' (News/Current) section with event-related links. Group fitness classes mentioned but no dedicated calendar page found. Content appears static HTML. No iCal or API endpoints visible.
+# Original URL: http://www.maskugym.fi/
+# Event page: https://maskugym.fi/fi-fi/article/etusivu/ajankohtaista/4/
+# Confidence: 65%
+
+id: maskugym-fi-fi-fi-article-etusivu-ajankoht
+name: Masku Gym
+url: https://maskugym.fi/fi-fi/article/etusivu/ajankohtaista/4/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has 'Ajankohtaista' (News/Current) section
+    with event-related links. Group fitness classes mentioned but no dedicated calendar
+    page found. Content appears static HTML. No iCal or API endpoints visible.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

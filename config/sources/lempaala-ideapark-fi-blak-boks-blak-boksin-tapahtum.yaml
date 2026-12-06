@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Bläk Boks is an event venue/sports facility in Ideapark Lempäälä. The page contains links to upcoming events (Classic-SB-Pro, Dance & Show) and a 'Katso kaikki tulevat tapahtumat' (View all upcoming events) link pointing to https://lempaala.ideapark.fi/blak-boks/blak-boksin-tapahtumat/ which appears to be the main events listing page for this venue.
+# Original URL: https://lempaala.ideapark.fi/blakboks/
+# Event page: https://lempaala.ideapark.fi/blak-boks/blak-boksin-tapahtumat/
+# Confidence: 85%
+
+id: lempaala-ideapark-fi-blak-boks-blak-boksin-tapahtum
+name: Bläk Boks
+url: https://lempaala.ideapark.fi/blak-boks/blak-boksin-tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Bläk Boks is an event venue/sports facility
+    in Ideapark Lempäälä. The page contains links to upcoming events (Classic-SB-Pro,
+    Dance & Show) and a 'Katso kaikki tulevat tapahtumat' (View all upcoming events)
+    link pointing to https://lempaala.ideapark.fi/blak-boks/blak-boksin-tapahtumat/
+    which appears to be the main events listing page for this venue.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

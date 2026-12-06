@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Municipality website with events page found at /tapahtumat/. Also has 'Vapaa-aika ja kulttuuri' (leisure/culture) section. No iCal or API visible. Content appears to be server-rendered HTML.
+# Original URL: http://www.toivakka.fi/
+# Event page: https://www.toivakka.fi/tapahtumat/
+# Confidence: 85%
+
+id: toivakka-fi-tapahtumat
+name: Toivakan koulukeskuksen kuntosali
+url: https://www.toivakka.fi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipality website with events page found
+    at /tapahtumat/. Also has 'Vapaa-aika ja kulttuuri' (leisure/culture) section.
+    No iCal or API visible. Content appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

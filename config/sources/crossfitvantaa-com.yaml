@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Navigation shows 'TUNTIKALENTERI' (class calendar) link. All nav links point to same domain root, suggesting JavaScript-rendered single-page app. Need to fetch with headless browser to see actual calendar content and determine if iCal/API feeds exist.
+# Original URL: http://www.crossfitvantaa.com/
+# Event page: https://www.crossfitvantaa.com
+# Confidence: 65%
+
+id: crossfitvantaa-com
+name: CrossFit Vantaa
+url: https://www.crossfitvantaa.com
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Navigation shows 'TUNTIKALENTERI' (class
+    calendar) link. All nav links point to same domain root, suggesting JavaScript-rendered
+    single-page app. Need to fetch with headless browser to see actual calendar content
+    and determine if iCal/API feeds exist.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

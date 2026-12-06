@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has 'Ajankohtaista' (News/Current) section listing upcoming activities and events like group training schedules, personal training updates, and organized trips. No dedicated calendar or iCal feed visible. Content appears static HTML. Some events referenced on Facebook.
+# Original URL: https://karhula.ole.fit/
+# Event page: https://www.karhula.ole.fit/ajankohtaista
+# Confidence: 75%
+
+id: karhula-ole-fit-ajankohtaista
+name: Fit Karhula
+url: https://www.karhula.ole.fit/ajankohtaista
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has 'Ajankohtaista' (News/Current) section
+    listing upcoming activities and events like group training schedules, personal
+    training updates, and organized trips. No dedicated calendar or iCal feed visible.
+    Content appears static HTML. Some events referenced on Facebook.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Found 'Ajankohtaista' (News/Current) link which likely contains upcoming events and activities for this gym/sports center. No direct iCal or API endpoints visible. Site appears to be static HTML, likely needs content extraction via LLM from the ajankohtaista page.
+# Original URL: https://titan24liikuntakeskus.fi/
+# Event page: http://titan24liikuntakeskus.fi/fi-fi/cg/ajankohtaista/1/
+# Confidence: 70%
+
+id: titan24liikuntakeskus-fi-fi-fi-cg-ajankohtaista-1
+name: Titan24 Liikuntakeskus
+url: http://titan24liikuntakeskus.fi/fi-fi/cg/ajankohtaista/1/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found 'Ajankohtaista' (News/Current) link which
+    likely contains upcoming events and activities for this gym/sports center. No
+    direct iCal or API endpoints visible. Site appears to be static HTML, likely needs
+    content extraction via LLM from the ajankohtaista page.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

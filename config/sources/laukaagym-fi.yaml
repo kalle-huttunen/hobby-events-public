@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Finnish gym website with focus on courses and activities. The heading 'Hyvinvointistartti - Osa 1' suggests structured course content. Navigation structure indicates courses/activities section likely exists at /kurssit-ja-aktiviteetit/ or similar. No visible iCal or API endpoints detected.
+# Original URL: https://laukaagym.fi/
+# Confidence: 75%
+
+id: laukaagym-fi
+name: Laukaa Gym
+url: https://laukaagym.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Finnish gym website with focus on courses and
+    activities. The heading 'Hyvinvointistartti - Osa 1' suggests structured course
+    content. Navigation structure indicates courses/activities section likely exists
+    at /kurssit-ja-aktiviteetit/ or similar. No visible iCal or API endpoints detected.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

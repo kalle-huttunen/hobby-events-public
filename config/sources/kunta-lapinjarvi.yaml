@@ -1,0 +1,21 @@
+# lapinjärvi — municipal event calendar (iCal feed)
+
+id: kunta-lapinjarvi
+name: Lapinjärvi tapahtumat
+# 2026-11-30: the old URL https://lapinjarvi.fi/Tapahtumat/?ical=1
+# is the month view of The Events Calendar and answered an empty body. This
+# is the site's own subscribe link, the list of upcoming events; checked
+# live to answer iCal data.
+url: "https://lapinjarvi.fi/?post_type=tribe_events&ical=1&eventDisplay=list"
+fetch:
+  method: ical
+extract:
+  method: ical
+location:
+  default_city: Lapinjärvi
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- culture
+- municipality

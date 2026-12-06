@@ -1,0 +1,29 @@
+# Auto-discovered from lipas
+# MT Center (fitness center) has a schedule/calendar page linked as 'AIKATAULUT' pointing to https://mtc.cubemanager.fi/calendar/group, which appears to be a CubeManager calendar system. The page lists group classes and personal training sessions. No direct iCal feed or API endpoint visible on the main page, but the CubeManager platform likely supports these features. JavaScript rendering required to access the calendar content.
+# Original URL: https://www.mt-center.fi/
+# Event page: https://mtc.cubemanager.fi/calendar/group
+# Confidence: 85%
+
+id: mtc-cubemanager-fi-calendar-group
+name: Valmennuskeskus MTC
+url: https://mtc.cubemanager.fi/calendar/group
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. MT Center (fitness center) has a schedule/calendar
+    page linked as 'AIKATAULUT' pointing to https://mtc.cubemanager.fi/calendar/group,
+    which appears to be a CubeManager calendar system. The page lists group classes
+    and personal training sessions. No direct iCal feed or API endpoint visible on
+    the main page, but the CubeManager platform likely supports these features. JavaScript
+    rendering required to access the calendar content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

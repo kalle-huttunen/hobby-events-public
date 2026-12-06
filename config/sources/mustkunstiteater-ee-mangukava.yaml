@@ -1,0 +1,23 @@
+# Auto-discovered from business_register
+# Original URL: https://www.mustkunstiteater.ee
+# Probe: http_with_dates
+
+id: mustkunstiteater-ee-mangukava
+name: Mustkunstiteater
+url: https://www.mustkunstiteater.ee/mangukava
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: This is a art organization.
+location:
+  default_city: Lasnamäe
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- art
+- seed_business_register
+- estonia

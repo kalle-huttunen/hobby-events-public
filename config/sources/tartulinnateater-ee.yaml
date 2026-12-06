@@ -1,0 +1,24 @@
+# Auto-discovered from business_register (platform: wordpress)
+# Original URL: https://www.tartulinnateater.ee
+# Probe: http_with_dates
+
+id: tartulinnateater-ee
+name: MTÜ TARTU LINNATEATER
+url: https://www.tartulinnateater.ee
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: This is a art organization.
+  css_selector: main
+location:
+  default_city: Tartu
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- art
+- seed_business_register
+- estonia

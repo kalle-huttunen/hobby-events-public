@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Fitness center with group classes. 'Aikataulut' (schedules) page clearly links to timetables/schedules. Homepage shows upcoming classes with dates. No direct iCal or API visible, but class schedule is web-accessible.
+# Original URL: http://www.kuntokeskuspositive.fi
+# Event page: https://www.kuntokeskuspositive.fi/aikataulut
+# Confidence: 85%
+
+id: kuntokeskuspositive-fi-aikataulut
+name: Kuntokeskus Positive
+url: https://www.kuntokeskuspositive.fi/aikataulut
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Fitness center with group classes. 'Aikataulut'
+    (schedules) page clearly links to timetables/schedules. Homepage shows upcoming
+    classes with dates. No direct iCal or API visible, but class schedule is web-accessible.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

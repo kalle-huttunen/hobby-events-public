@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has dedicated events page (Tapahtumat) and references Pohjanmaan tapahtumakalenteria (regional event calendar). Multiple event-related pages found including sports events (Liikuntatapahtumat), cultural events, and courses. Site appears to use external event calendar (events.osterbotten.fi). No direct iCal or API endpoints visible on main site.
+# Original URL: http://www.kristiinankaupunki.fi/
+# Event page: http://www.kristiinankaupunki.fi/vapaa-aika/tapahtumia
+# Confidence: 85%
+
+id: kristiinankaupunki-fi-vapaa-aika-tapahtumia
+name: Lapväärtin koulun liikuntasali
+url: http://www.kristiinankaupunki.fi/vapaa-aika/tapahtumia
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has dedicated events page (Tapahtumat)
+    and references Pohjanmaan tapahtumakalenteria (regional event calendar). Multiple
+    event-related pages found including sports events (Liikuntatapahtumat), cultural
+    events, and courses. Site appears to use external event calendar (events.osterbotten.fi).
+    No direct iCal or API endpoints visible on main site.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

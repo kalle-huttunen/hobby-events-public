@@ -1,0 +1,23 @@
+# Pirkkala — municipal event calendar
+# Auto-discovered: 75 date patterns found on page
+
+id: kunta-pirkkala
+name: "Pirkkala tapahtumat"
+url: "https://www.pirkkala.fi/tapahtumat/"
+
+fetch:
+  method: http
+
+extract:
+  method: jsonld  # 12 Schema.org Event objects found in JSON-LD — free extraction
+  hint: ""
+
+location:
+  default_city: "Pirkkala"
+  geocode: true
+
+schedule: "0 8 * * 1"
+enabled: true
+tags:
+  - culture
+  - municipality

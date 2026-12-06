@@ -1,0 +1,24 @@
+# Auto-discovered from business_register
+# Original URL: https://www.huviring.ee
+# Probe: http_with_dates
+
+id: huviring-ee-uritused
+name: MTÜ Huviring
+url: https://www.huviring.ee/uritused/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: This is a kids organization.
+  css_selector: main
+location:
+  default_city: Põhja-Tallinna
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- kids
+- seed_business_register
+- estonia

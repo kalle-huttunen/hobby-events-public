@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Church organization website with events page listing activities and courses. Multiple event links found with dates. No iCal or API endpoints detected. Events appear to be rendered server-side.
+# Original URL: https://www.saarijarvenseurakunta.fi/kirkot-ja-tilat/seurakuntatalot/saarijarven-seurakuntatalo
+# Event page: https://www.saarijarvenseurakunta.fi/tapahtumat
+# Confidence: 95%
+
+id: saarijarvenseurakunta-fi-tapahtumat
+name: Seurakuntatalon liikuntasali
+url: https://www.saarijarvenseurakunta.fi/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Church organization website with events page
+    listing activities and courses. Multiple event links found with dates. No iCal
+    or API endpoints detected. Events appear to be rendered server-side.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

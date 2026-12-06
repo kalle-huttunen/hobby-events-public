@@ -1,0 +1,24 @@
+# Punkalaidun — municipal event calendar
+# Auto-discovered: 36 date patterns found on page
+
+id: kunta-punkalaidun
+name: "Punkalaidun tapahtumat"
+url: "https://www.punkalaidun.fi/punkalaidun_netti/kalenteri/index.tmpl?sivu_id=7469&redir=1&search_term=*"
+
+fetch:
+  method: http
+
+extract:
+  method: llm
+  hint: "Municipal event calendar. Extract all upcoming events with dates, venues, and descriptions."
+  css_selector: "article, .event-item, .entry-content, main, [class*='event']"
+
+location:
+  default_city: "Punkalaidun"
+  geocode: true
+
+schedule: "0 8 * * 1"
+enabled: true
+tags:
+  - culture
+  - municipality

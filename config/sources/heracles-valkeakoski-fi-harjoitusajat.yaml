@@ -1,0 +1,23 @@
+# Auto-discovered from lipas
+# Site has 'Harjoitusajat' (Training times) page which appears to be the events/schedule page. Multiple course announcements visible on homepage (Tammikuussa 2026 uusia peruskursseja, Syksyn peruskurssit alkavat, etc.). 'View Calendar' link points to harjoitusajat page. No iCal feed or API endpoint visible in navigation or headings.
+# Original URL: http://heracles-valkeakoski.fi/
+# Event page: https://heracles-valkeakoski.fi/harjoitusajat/
+# Confidence: 85%
+
+id: heracles-valkeakoski-fi-harjoitusajat
+name: Heraclesin voimailusali
+url: https://heracles-valkeakoski.fi/harjoitusajat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: jsonld  # 95 Schema.org Event objects found in JSON-LD — free extraction
+  hint: ""
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

@@ -1,0 +1,17 @@
+# muhos — municipal event calendar (iCal feed)
+
+id: kunta-muhos
+name: Muhos tapahtumat
+url: https://muhos.fi/tapahtumat/?ical=1
+fetch:
+  method: ical
+extract:
+  method: ical
+location:
+  default_city: Muhos
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- culture
+- municipality

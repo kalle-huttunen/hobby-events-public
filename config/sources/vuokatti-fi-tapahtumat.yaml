@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Vuokatti is a Finnish sports/leisure destination website with clear navigation link to 'Tapahtumat' (Events) page. The site lists various activities (skiing, snowmobiling, ice swimming, husky safaris, hiking) and has a dedicated events section. No iCal feed or API endpoint visible in the navigation or page structure.
+# Original URL: http://www.vuokatti.fi/
+# Event page: https://vuokatti.fi/tapahtumat/
+# Confidence: 95%
+
+id: vuokatti-fi-tapahtumat
+name: Vuokatin uimahalli
+url: https://vuokatti.fi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Vuokatti is a Finnish sports/leisure destination
+    website with clear navigation link to 'Tapahtumat' (Events) page. The site lists
+    various activities (skiing, snowmobiling, ice swimming, husky safaris, hiking)
+    and has a dedicated events section. No iCal feed or API endpoint visible in the
+    navigation or page structure.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

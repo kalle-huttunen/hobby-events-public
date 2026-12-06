@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Found a dance courses page linked from navigation. The site appears to be a traditional sports club website with multiple activity sections (pesäpallo, kuntoliikunta, lentopallo, yleisurheilu, hiihto, tanssitoiminta). News section mentions 'Syksyn kuntosalijumpat alkavat' suggesting activities exist. Dance courses page is likely to list upcoming events/courses. No dedicated calendar, iCal feed, or API visible. Content appears to be server-rendered HTML.
+# Original URL: https://www.tyrnavantempaus.fi
+# Confidence: 60%
+
+id: tyrnavantempaus-fi
+name: Tyrnävän Tempauksen kuntosali
+url: https://www.tyrnavantempaus.fi
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found a dance courses page linked from navigation.
+    The site appears to be a traditional sports club website with multiple activity
+    sections (pesäpallo, kuntoliikunta, lentopallo, yleisurheilu, hiihto, tanssitoiminta).
+    News section mentions 'Syksyn kuntosalijumpat alkavat' suggesting activities exist.
+    Dance courses page is likely to list upcoming events/courses. No dedicated calendar,
+    iCal feed, or API visible. Content appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Youth center offering camps, field trips, and activities. Main event pages exist but no visible iCal feed or API. Content appears static HTML. Site has multiple event-related pages (leirit, leirikoulut, päiväretket) but specific upcoming event dates not visible in homepage content.
+# Original URL: http://www.metsakartano.com/
+# Event page: https://www.metsakartano.com/nuoret-ja-leirit/leirit
+# Confidence: 65%
+
+id: metsakartano-com-nuoret-ja-leirit-leirit
+name: Metsäkartanon kuntosali
+url: https://www.metsakartano.com/nuoret-ja-leirit/leirit
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Youth center offering camps, field trips, and
+    activities. Main event pages exist but no visible iCal feed or API. Content appears
+    static HTML. Site has multiple event-related pages (leirit, leirikoulut, päiväretket)
+    but specific upcoming event dates not visible in homepage content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

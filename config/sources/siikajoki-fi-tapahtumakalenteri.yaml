@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Found TAPAHTUMAKALENTERI (event calendar) link on homepage. This is a municipal website with events section. No visible iCal feed or API endpoint detected in navigation. May require JavaScript rendering to see full event details.
+# Original URL: http://www.siikajoki.fi/
+# Event page: http://www.siikajoki.fi/tapahtumakalenteri
+# Confidence: 85%
+
+id: siikajoki-fi-tapahtumakalenteri
+name: Komppalinnan kuntosali
+url: http://www.siikajoki.fi/tapahtumakalenteri
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found TAPAHTUMAKALENTERI (event calendar) link
+    on homepage. This is a municipal website with events section. No visible iCal
+    feed or API endpoint detected in navigation. May require JavaScript rendering
+    to see full event details.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

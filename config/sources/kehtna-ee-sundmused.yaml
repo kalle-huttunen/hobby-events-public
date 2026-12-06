@@ -1,0 +1,22 @@
+# Auto-discovered from manual (platform: wordpress)
+# Original URL: https://www.kehtna.ee/sundmused
+# Probe: http_with_dates
+
+id: kehtna-ee-sundmused
+name: kehtna municipality
+url: https://www.kehtna.ee/sundmused
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: ''
+location:
+  default_city: kehtna
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- seed_manual
+- estonia

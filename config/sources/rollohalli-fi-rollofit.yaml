@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Page has 'Ryhmät' (Groups/Classes) section visible in headings, indicating fitness classes/group activities are offered. Main page appears to list services but dedicated events/classes page URL not directly visible in provided headings. Would need to navigate to Ryhmät section to see full schedule. No iCal or API endpoints detected.
+# Original URL: https://rollohalli.fi/rollofit/
+# Confidence: 60%
+
+id: rollohalli-fi-rollofit
+name: RolloFit
+url: https://rollohalli.fi/rollofit/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Page has 'Ryhmät' (Groups/Classes) section
+    visible in headings, indicating fitness classes/group activities are offered.
+    Main page appears to list services but dedicated events/classes page URL not directly
+    visible in provided headings. Would need to navigate to Ryhmät section to see
+    full schedule. No iCal or API endpoints detected.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

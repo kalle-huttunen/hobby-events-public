@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# YMCA Tampere has multiple event pages focused on summer camps and activities (leirit). Main events page appears to be /kesaleirit/ with links to specific camps like day camps, themed camps, and sports camps. No iCal or API feeds detected. Content appears to be static HTML.
+# Original URL: https://ymcatampere.fi/
+# Event page: https://ymcatampere.fi/kesaleirit/
+# Confidence: 85%
+
+id: ymcatampere-fi-kesaleirit
+name: NMKY:n Puisto-Emmauksen sali
+url: https://ymcatampere.fi/kesaleirit/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. YMCA Tampere has multiple event pages focused
+    on summer camps and activities (leirit). Main events page appears to be /kesaleirit/
+    with links to specific camps like day camps, themed camps, and sports camps. No
+    iCal or API feeds detected. Content appears to be static HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

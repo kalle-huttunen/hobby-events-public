@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Gymnastics club site with event page for competitions and Stara events. No iCal feed or API detected. Page appears to be static HTML content.
+# Original URL: https://kotkankiri.sporttisaitti.com/
+# Event page: https://kotkankiri.sporttisaitti.com/voimistelu-kirissa/tietoa-harrastajalle-ja-perheille/kilpailut-ja-stara-tapahtumat/
+# Confidence: 75%
+
+id: kotkankiri-sporttisaitti-com-voimistelu-kirissa-tietoa-harr
+name: Kirilän liikuntasali
+url: https://kotkankiri.sporttisaitti.com/voimistelu-kirissa/tietoa-harrastajalle-ja-perheille/kilpailut-ja-stara-tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Gymnastics club site with event page for competitions
+    and Stara events. No iCal feed or API detected. Page appears to be static HTML
+    content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from federation
+# Site has clear navigation to /events page listing upcoming dance competitions (SM championships, gaala events). Content appears JavaScript-rendered based on structure. No visible iCal or API endpoints.
+# Original URL: https://www.dancesportfinevents.com/
+# Event page: https://www.dancesportfinevents.com/events
+# Confidence: 85%
+
+id: dancesportfinevents-com
+name: Dancesport FIN Events
+url: https://www.dancesportfinevents.com/events
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a dance organization. Site has clear navigation to /events page listing
+    upcoming dance competitions (SM championships, gaala events). Content appears
+    JavaScript-rendered based on structure. No visible iCal or API endpoints.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_federation

@@ -1,0 +1,24 @@
+# Suomen Kiipeilyliitto — Finnish Climbing Federation
+# Event calendar at https://www.climbing.fi/tapahtuma-kalenteri
+
+id: kiipeilyliitto
+name: "Suomen Kiipeilyliitto"
+url: "https://www.climbing.fi/tapahtuma-kalenteri"
+
+fetch:
+  method: http
+
+extract:
+  method: llm
+  hint: "Climbing competitions and events. Look for SM-kilpailut, boulder, lead, jääkiipeily, koulutukset, Junior SM."
+  css_selector: "article, .event-item, .tribe-events-calendar, .entry-content, .views-row"
+
+location:
+  default_city: "Helsinki"
+  geocode: true
+
+schedule: "0 8 * * 1"  # Weekly on Monday
+enabled: false  # Redundant — SuomiSport + iCal config (kiipeilyliitto-fi-tapahtumat) cover this
+tags:
+  - sports
+  - nationwide

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has a 'Varauskalenteri' (booking calendar) page for reservations and classes. Also has 'Ajankohtaista' (news/current info) section mentioning guided activities and swimming courses. No explicit iCal or API endpoints visible in page structure.
+# Original URL: https://www.vesihovi.fi
+# Event page: https://www.vesihovi.fi/varauskalenteri/
+# Confidence: 85%
+
+id: vesihovi-fi-varauskalenteri
+name: Loimaan uimahalli Vesihovi
+url: https://www.vesihovi.fi/varauskalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a 'Varauskalenteri' (booking calendar)
+    page for reservations and classes. Also has 'Ajankohtaista' (news/current info)
+    section mentioning guided activities and swimming courses. No explicit iCal or
+    API endpoints visible in page structure.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

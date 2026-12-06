@@ -1,0 +1,10 @@
+[Unit]
+Description=Hobby Events health check and auto-fix
+After=network.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=INSTALL_DIR
+EnvironmentFile=INSTALL_DIR/.env
+ExecStart=INSTALL_DIR/.venv/bin/events health --auto-fix
+TimeoutStartSec=300

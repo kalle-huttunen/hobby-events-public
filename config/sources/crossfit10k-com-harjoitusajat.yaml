@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has a 'HARJOITTELU' (Training) section with 'harjoitusajat' (training times) URL that likely lists classes and workout times. Mentions flexible training hours 05-23 daily and CrossFit Kids spring 2026 classes. No visible iCal feed or API. Content appears static/server-rendered.
+# Original URL: http://crossfit10k.com/
+# Event page: https://crossfit10k.com/harjoitusajat/
+# Confidence: 75%
+
+id: crossfit10k-com-harjoitusajat
+name: CrossFit 10K
+url: https://crossfit10k.com/harjoitusajat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Site has a 'HARJOITTELU' (Training) section
+    with 'harjoitusajat' (training times) URL that likely lists classes and workout
+    times. Mentions flexible training hours 05-23 daily and CrossFit Kids spring 2026
+    classes. No visible iCal feed or API. Content appears static/server-rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

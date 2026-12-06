@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Municipal website with clear 'TAPAHTUMAT' (Events) link in navigation. The events page URL is available. No iCal feed or API visible in the navigation. Also found 'Liikunta- ja harrastustilojen varauskalenteri' (Sports facility reservation calendar) which may contain sports event information.
+# Original URL: http://www.kittila.fi/
+# Event page: https://kittila.fi/vapaa-aika-ja-hyvinvointi/tapahtumat
+# Confidence: 85%
+
+id: kittila-fi-vapaa-aika-ja-hyvinvointi-tapa
+name: Järjestö- ja harrastetalon liikuntasali
+url: https://kittila.fi/vapaa-aika-ja-hyvinvointi/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipal website with clear 'TAPAHTUMAT' (Events)
+    link in navigation. The events page URL is available. No iCal feed or API visible
+    in the navigation. Also found 'Liikunta- ja harrastustilojen varauskalenteri'
+    (Sports facility reservation calendar) which may contain sports event information.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

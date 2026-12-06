@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Municipal website with dedicated 'Tapahtumakalenteri' (Event Calendar) link found in navigation and headings. Content appears static HTML. No iCal or API endpoints visible. Site covers general municipal events rather than specifically sports-focused.
+# Original URL: http://www.saarijarvi.fi/
+# Event page: https://saarijarvi.fi/tapahtumakalenteri/
+# Confidence: 85%
+
+id: saarijarvi-fi-tapahtumakalenteri
+name: Uimahalli-kuntokeskus Aarresaaren kuntosali
+url: https://saarijarvi.fi/tapahtumakalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipal website with dedicated 'Tapahtumakalenteri'
+    (Event Calendar) link found in navigation and headings. Content appears static
+    HTML. No iCal or API endpoints visible. Site covers general municipal events rather
+    than specifically sports-focused.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

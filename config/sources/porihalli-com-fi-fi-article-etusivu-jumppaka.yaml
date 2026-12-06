@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Porihalli is a fitness center with group exercise classes. Found 'Ryhmäliikunnan aikataulu' (group exercise schedule) link pointing to a calendar page. Multiple events mentioned on homepage (spinning, pilates, HYROX classes). No direct iCal or API endpoint visible, but calendar page likely contains event listings.
+# Original URL: http://porihalli.com
+# Event page: https://porihalli.com/fi-fi/article/etusivu/jumppakalenteri/1724/
+# Confidence: 85%
+
+id: porihalli-com-fi-fi-article-etusivu-jumppaka
+name: Porihallin kuntosali
+url: https://porihalli.com/fi-fi/article/etusivu/jumppakalenteri/1724/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Porihalli is a fitness center with group exercise
+    classes. Found 'Ryhmäliikunnan aikataulu' (group exercise schedule) link pointing
+    to a calendar page. Multiple events mentioned on homepage (spinning, pilates,
+    HYROX classes). No direct iCal or API endpoint visible, but calendar page likely
+    contains event listings.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,25 @@
+# Auto-discovered from federation
+# Found iCal feed link
+# Original URL: http://www.kirte.net
+# Event page: https://kirte.net/wp/events/?ical=1
+# Confidence: 95%
+
+id: kirte-net-wp-events
+name: Kirkkonummen Tennis ry
+url: https://kirte.net/wp/events/?ical=1
+fetch:
+  method: ical
+  max_pages: 3
+extract:
+  method: ical
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+# 2026-11-30, live check through the request gate: kirte.net redirects to
+# https://kirtetennis.fi/, a JavaScript app with no event feed.
+enabled: false
+tags:
+- sports
+- seed_federation

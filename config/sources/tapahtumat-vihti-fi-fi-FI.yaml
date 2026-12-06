@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Vihti municipality has a dedicated event calendar at tapahtumat.vihti.fi. The main site links to this calendar under 'Ajankohtaista' and 'Tapahtumakalenteri'. This appears to be a calendar system that likely requires JavaScript rendering to display events. iCal feed availability needs to be confirmed by accessing the calendar page.
+# Original URL: https://www.vihti.fi
+# Event page: https://tapahtumat.vihti.fi/fi-FI
+# Confidence: 85%
+
+id: tapahtumat-vihti-fi-fi-FI
+name: Haimoon kuntosali
+url: https://tapahtumat.vihti.fi/fi-FI
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Vihti municipality has a dedicated event calendar
+    at tapahtumat.vihti.fi. The main site links to this calendar under 'Ajankohtaista'
+    and 'Tapahtumakalenteri'. This appears to be a calendar system that likely requires
+    JavaScript rendering to display events. iCal feed availability needs to be confirmed
+    by accessing the calendar page.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

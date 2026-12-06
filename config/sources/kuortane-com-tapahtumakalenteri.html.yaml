@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Site has a dedicated event calendar (tapahtumakalenteri) and a facility reservation calendar with iCal feed at kuortane.net. Multiple event-related pages found including training camps, courses, and competitions.
+# Original URL: http://www.kuortane.com/liikuntatilat/
+# Event page: http://www.kuortane.com/tapahtumakalenteri.html
+# Confidence: 85%
+
+id: kuortane-com-tapahtumakalenteri.html
+name: Kuortanehallin kuntosali
+url: http://www.kuortane.com/tapahtumakalenteri.html
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a dedicated event calendar (tapahtumakalenteri)
+    and a facility reservation calendar with iCal feed at kuortane.net. Multiple event-related
+    pages found including training camps, courses, and competitions.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Site has archived events pages by year (2009, 2008, 2007, 2006), but these are historical. No current/upcoming events page detected on homepage. Would need to check if current year events exist or if site is inactive.
+# Original URL: http://www.nummitupa.fi/
+# Event page: http://www.nummitupa.fi/arkisto/2009/tapahtumat_2009.php
+# Confidence: 60%
+
+id: nummitupa-fi-arkisto-2009-tapahtumat_2009.p
+name: Nummituvan sali
+url: http://www.nummitupa.fi/arkisto/2009/tapahtumat_2009.php
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has archived events pages by year (2009,
+    2008, 2007, 2006), but these are historical. No current/upcoming events page detected
+    on homepage. Would need to check if current year events exist or if site is inactive.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

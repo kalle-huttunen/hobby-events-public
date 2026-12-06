@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Site has an 'Ajankohtaista' (News/Current) section listing events and schedule information. Multiple event-related posts found including Easter schedule changes and class schedules. No dedicated calendar or iCal feed visible. Content appears to be static HTML.
+# Original URL: https://www.forssa.ole.fit
+# Confidence: 75%
+
+id: forssa-ole-fit
+name: Ole.Fit Forssa
+url: https://www.forssa.ole.fit
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has an 'Ajankohtaista' (News/Current)
+    section listing events and schedule information. Multiple event-related posts
+    found including Easter schedule changes and class schedules. No dedicated calendar
+    or iCal feed visible. Content appears to be static HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

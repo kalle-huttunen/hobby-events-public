@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has an 'Aikataulu' (Schedule) page linked multiple times. No iCal or API feeds visible in navigation. Page likely contains class schedule/timetable for CrossFit sessions. May require JavaScript rendering to display full schedule details.
+# Original URL: http://www.crossfitkeha.fi/
+# Event page: https://crossfitkeha.fi/aikataulu/
+# Confidence: 85%
+
+id: crossfitkeha-fi-aikataulu
+name: Crossfit Kehä
+url: https://crossfitkeha.fi/aikataulu/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Site has an 'Aikataulu' (Schedule) page
+    linked multiple times. No iCal or API feeds visible in navigation. Page likely
+    contains class schedule/timetable for CrossFit sessions. May require JavaScript
+    rendering to display full schedule details.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

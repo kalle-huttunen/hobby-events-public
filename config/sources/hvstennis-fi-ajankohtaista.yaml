@@ -1,0 +1,27 @@
+# Auto-discovered from federation
+# Tennis club website with 'Ajankohtaista' (News/Current) section that includes events like summer camps and courses. Evidence of events: 'Tennisleirit ja tenniskurssit kesällä 2026' and 'Haku kevätkaudelle 2026'. No dedicated calendar view, iCal feed, or API found. Content appears static HTML.
+# Original URL: http://www.hvstennis.fi
+# Event page: https://hvstennis.fi/ajankohtaista/
+# Confidence: 75%
+
+id: hvstennis-fi-ajankohtaista
+name: HVS-Tennis ry
+url: https://hvstennis.fi/ajankohtaista/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: 'This is a sports organization. Tennis club website with ''Ajankohtaista''
+    (News/Current) section that includes events like summer camps and courses. Evidence
+    of events: ''Tennisleirit ja tenniskurssit kesällä 2026'' and ''Haku kevätkaudelle
+    2026''. No dedicated calendar view, iCal feed, or API found. Content appears static
+    HTML.'
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

@@ -1,0 +1,27 @@
+# Auto-discovered from federation
+# Peda.net is a Finnish learning platform. The 'Ajankohtaista' (News/Current) section contains event announcements including upcoming competitions, camps, and webinars. Events are listed as news items rather than a formal calendar. No iCal feed or API visible. Content appears to be server-rendered HTML.
+# Original URL: https://peda.net/painimaan
+# Event page: https://peda.net/painimaan/ajankohtaista8
+# Confidence: 75%
+
+id: peda-net-painimaan-ajankohtaista8
+name: Painimaan!
+url: https://peda.net/painimaan/ajankohtaista8
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Peda.net is a Finnish learning platform.
+    The 'Ajankohtaista' (News/Current) section contains event announcements including
+    upcoming competitions, camps, and webinars. Events are listed as news items rather
+    than a formal calendar. No iCal feed or API visible. Content appears to be server-rendered
+    HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_federation

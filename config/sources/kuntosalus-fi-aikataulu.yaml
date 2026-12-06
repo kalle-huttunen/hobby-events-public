@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Fitness center website with 'Aikataulu' (schedule/timetable) link visible in navigation, indicating an events/classes schedule page. No iCal feed or API detected on homepage. Content appears server-rendered.
+# Original URL: http://www.kuntosalus.fi/
+# Event page: https://kuntosalus.fi/aikataulu/
+# Confidence: 85%
+
+id: kuntosalus-fi-aikataulu
+name: Kuntokeskus Salus
+url: https://kuntosalus.fi/aikataulu/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Fitness center website with 'Aikataulu' (schedule/timetable)
+    link visible in navigation, indicating an events/classes schedule page. No iCal
+    feed or API detected on homepage. Content appears server-rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

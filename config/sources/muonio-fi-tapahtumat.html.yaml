@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Municipal website has multiple event pages including main tapahtumat.html page and category-specific event pages (library, culture, sports/wellness, youth camps). No iCal or API feeds detected. Content appears to be server-rendered HTML.
+# Original URL: http://www.muonio.fi/
+# Event page: https://www.muonio.fi/tapahtumat.html
+# Confidence: 85%
+
+id: muonio-fi-tapahtumat.html
+name: Muonion yhtenäiskoulun kuntosali
+url: https://www.muonio.fi/tapahtumat.html
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipal website has multiple event pages
+    including main tapahtumat.html page and category-specific event pages (library,
+    culture, sports/wellness, youth camps). No iCal or API feeds detected. Content
+    appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Pyhäjärvi municipality website has a 'Tapahtumakalenteri' (Event Calendar) link pointing to /fi/tapahtumat. Multiple event listings found on homepage including concerts and community events. No iCal feed or API visible. Content appears to be server-rendered HTML.
+# Original URL: http://www.pyhajarvi.fi/
+# Event page: http://www.pyhajarvi.fi/fi/tapahtumat
+# Confidence: 85%
+
+id: pyhajarvi-fi-fi-tapahtumat
+name: Pyhäjärven uimahallin kuntosali
+url: http://www.pyhajarvi.fi/fi/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Pyhäjärvi municipality website has a 'Tapahtumakalenteri'
+    (Event Calendar) link pointing to /fi/tapahtumat. Multiple event listings found
+    on homepage including concerts and community events. No iCal feed or API visible.
+    Content appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

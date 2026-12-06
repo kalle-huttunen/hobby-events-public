@@ -1,0 +1,28 @@
+# Auto-discovered from lipas
+# This is a school website (Viikin normaalikoulu - teacher training school). The navigation menu includes 'Tutustumis- ja tiedotustilaisuudet' (information and orientation events) which likely lists upcoming school events. However, this is not a sports/hobby website as categorized - it's an educational institution. The events are likely school-specific (open days, orientation sessions) rather than public sports/hobby classes.
+# Original URL: https://www.helsinki.fi/fi/harjoittelukoulut/helsingin-yliopiston-viikin-normaalikoulu
+# Event page: https://www.helsinki.fi/fi/harjoittelukoulut/viikin-normaalikoulu/koulumme/tutustumis-ja-tiedotustilaisuudet
+# Confidence: 60%
+
+id: helsinki-fi-fi-harjoittelukoulut-viikin-no
+name: Helsingin yliopiston Viikin normaalikoulu / Kuntosali
+url: https://www.helsinki.fi/fi/harjoittelukoulut/viikin-normaalikoulu/koulumme/tutustumis-ja-tiedotustilaisuudet
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. This is a school website (Viikin normaalikoulu
+    - teacher training school). The navigation menu includes 'Tutustumis- ja tiedotustilaisuudet'
+    (information and orientation events) which likely lists upcoming school events.
+    However, this is not a sports/hobby website as categorized - it's an educational
+    institution. The events are likely school-specific (open days, orientation sessions)
+    rather than public sports/hobby classes.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,98 @@
+<svg width="720" height="700" viewBox="0 0 720 700" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, sans-serif">
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round"/></marker>
+</defs>
+
+<!-- Title -->
+<text x="360" y="30" text-anchor="middle" font-size="18" font-weight="600" fill="#1a1a1a">Smart Extraction &amp; Self-Healing</text>
+<text x="360" y="48" text-anchor="middle" font-size="11" fill="#666">Try free methods first → LLM fallback → detect &amp; retry if scoping lost events</text>
+
+<!-- Input -->
+<rect x="250" y="65" width="220" height="36" rx="6" fill="#f5f5f5" stroke="#999" stroke-width="0.75"/>
+<text x="360" y="88" text-anchor="middle" font-size="12" font-weight="500" fill="#333">Fetched HTML content</text>
+
+<line x1="360" y1="101" x2="360" y2="125" stroke="#999" stroke-width="1" marker-end="url(#a)"/>
+
+<!-- Stage 1: JSON-LD -->
+<rect x="170" y="128" width="220" height="50" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="0.75"/>
+<text x="280" y="149" text-anchor="middle" font-size="12" font-weight="500" fill="#1b5e20">1. JSON-LD Extraction</text>
+<text x="280" y="166" text-anchor="middle" font-size="10" fill="#388e3c">Schema.org Event in &lt;script&gt; tags</text>
+<text x="450" y="149" font-size="11" font-weight="600" fill="#2e7d32">FREE</text>
+
+<!-- Yes branch -->
+<line x1="280" y1="178" x2="280" y2="198" stroke="#999" stroke-width="1"/>
+<text x="290" y="193" font-size="9" fill="#999">events?</text>
+
+<!-- No → next -->
+<line x1="280" y1="198" x2="280" y2="218" stroke="#999" stroke-width="1" marker-end="url(#a)"/>
+<text x="265" y="213" font-size="9" fill="#c62828">no</text>
+
+<!-- Yes → quality gate shortcut -->
+<line x1="390" y1="153" x2="560" y2="153" stroke="#2e7d32" stroke-width="1" stroke-dasharray="4"/>
+<line x1="560" y1="153" x2="560" y2="530" stroke="#2e7d32" stroke-width="1" stroke-dasharray="4" marker-end="url(#a)"/>
+<text x="475" y="145" font-size="9" fill="#2e7d32">yes → quality gate</text>
+
+<!-- Stage 2: CSS Template -->
+<rect x="170" y="220" width="220" height="50" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="0.75"/>
+<text x="280" y="241" text-anchor="middle" font-size="12" font-weight="500" fill="#1b5e20">2. CSS Template</text>
+<text x="280" y="258" text-anchor="middle" font-size="10" fill="#388e3c">Config selectors: container + fields</text>
+<text x="450" y="241" font-size="11" font-weight="600" fill="#2e7d32">FREE</text>
+
+<line x1="280" y1="270" x2="280" y2="310" stroke="#999" stroke-width="1" marker-end="url(#a)"/>
+<text x="265" y="295" font-size="9" fill="#c62828">no</text>
+
+<!-- Stage 3: Auto-CSS -->
+<rect x="170" y="312" width="220" height="50" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="0.75"/>
+<text x="280" y="333" text-anchor="middle" font-size="12" font-weight="500" fill="#1b5e20">3. Auto-Detect CSS</text>
+<text x="280" y="350" text-anchor="middle" font-size="10" fill="#388e3c">article, .event-item + date patterns</text>
+<text x="450" y="333" font-size="11" font-weight="600" fill="#2e7d32">FREE</text>
+
+<line x1="280" y1="362" x2="280" y2="400" stroke="#999" stroke-width="1" marker-end="url(#a)"/>
+<text x="265" y="386" font-size="9" fill="#c62828">no</text>
+
+<!-- Stage 4: LLM -->
+<rect x="130" y="402" width="300" height="95" rx="6" fill="#fff3e0" stroke="#e65100" stroke-width="0.75"/>
+<text x="280" y="422" text-anchor="middle" font-size="12" font-weight="600" fill="#bf360c">4. LLM Extraction (Haiku)</text>
+
+<!-- Sub-steps inside LLM box -->
+<text x="150" y="442" font-size="10" fill="#e65100">a. Strip attributes, noise tags</text>
+<text x="150" y="458" font-size="10" fill="#e65100">b. Scope to date-containing elements</text>
+<text x="150" y="474" font-size="10" fill="#e65100">c. Normalize whitespace</text>
+<text x="150" y="490" font-size="10" fill="#e65100">d. Send to Claude Haiku (~$0.008)</text>
+
+<text x="490" y="422" font-size="11" font-weight="600" fill="#e65100">~$0.008</text>
+
+<line x1="280" y1="497" x2="280" y2="525" stroke="#999" stroke-width="1" marker-end="url(#a)"/>
+
+<!-- Quality Gate -->
+<rect x="170" y="528" width="380" height="36" rx="6" fill="#ede7f6" stroke="#4527a0" stroke-width="0.75"/>
+<text x="360" y="551" text-anchor="middle" font-size="12" font-weight="500" fill="#311b92">QualityGate — title, dates, completeness score</text>
+
+<line x1="360" y1="564" x2="360" y2="592" stroke="#999" stroke-width="1" marker-end="url(#a)"/>
+
+<!-- Self-healing decision -->
+<polygon points="360,595 440,625 360,655 280,625" fill="#fff8e1" stroke="#f57f17" stroke-width="0.75"/>
+<text x="360" y="623" text-anchor="middle" font-size="10" font-weight="500" fill="#e65100">page dates ≫</text>
+<text x="360" y="637" text-anchor="middle" font-size="10" font-weight="500" fill="#e65100">found events?</text>
+
+<!-- No → done -->
+<line x1="440" y1="625" x2="530" y2="625" stroke="#2e7d32" stroke-width="1" marker-end="url(#a)"/>
+<text x="470" y="618" font-size="9" fill="#2e7d32">no</text>
+<rect x="530" y="610" width="130" height="30" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="0.75"/>
+<text x="595" y="630" text-anchor="middle" font-size="11" font-weight="500" fill="#1b5e20">Return events</text>
+
+<!-- Yes → retry unscoped -->
+<line x1="280" y1="625" x2="60" y2="625" stroke="#e65100" stroke-width="1"/>
+<line x1="60" y1="625" x2="60" y2="450" stroke="#e65100" stroke-width="1" marker-end="url(#a)"/>
+<text x="140" y="618" font-size="9" fill="#e65100">yes → retry without date scoping</text>
+
+<rect x="20" y="420" width="95" height="55" rx="4" fill="#ffebee" stroke="#c62828" stroke-width="0.5"/>
+<text x="67" y="440" text-anchor="middle" font-size="9" font-weight="500" fill="#b71c1c">Re-run LLM</text>
+<text x="67" y="453" text-anchor="middle" font-size="9" fill="#c62828">with full page</text>
+<text x="67" y="466" text-anchor="middle" font-size="9" fill="#c62828">(~$0.01 extra)</text>
+
+<!-- Stats -->
+<rect x="30" y="655" width="660" height="40" rx="6" fill="#fafafa" stroke="#ddd" stroke-width="0.5"/>
+<text x="360" y="672" text-anchor="middle" font-size="10" fill="#666">Measured on 100 sources: ~95% fall through to LLM • ~5% skipped (no dates) • Free stages catch newly onboarded sites</text>
+<text x="360" y="687" text-anchor="middle" font-size="10" fill="#666">Self-healing prevents event loss from token optimization • Extra retry ~$0.01 when triggered</text>
+</svg>

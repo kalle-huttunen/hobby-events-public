@@ -1,0 +1,32 @@
+# Auto-discovered from lipas
+# Site has an 'Ajankohtaista' (News/Updates) section listing upcoming events/classes. Also has embedded Google Calendar for 'Salin käyttövuorot' (gym usage times). Events are blog-style posts about upcoming classes and activities. Google Calendar can be accessed via iCal feed.
+# Original URL: https://www.tnsport.fi/
+# Event page: https://www.tnsport.fi/ajankohtaista
+# Confidence: 85%
+# 2026-12-01: url is a Google Calendar public iCal address, fetched without the robots.txt check. Its owner published the calendar as a feed for other applications; calendar.google.com's robots.txt addresses crawlers of Google's web pages.
+
+id: tnsport-fi-ajankohtaista
+name: TNSport
+url: https://calendar.google.com/calendar/ical/tnpt.fi_0nsctr62g192nhdgoipmtj9lh8%40group.calendar.google.com/public/basic.ics
+fetch:
+  method: ical
+  max_pages: 3
+extract:
+  method: ical
+  hint: This is a sports organization. Site has an 'Ajankohtaista' (News/Updates)
+    section listing upcoming events/classes. Also has embedded Google Calendar for
+    'Salin käyttövuorot' (gym usage times). Events are blog-style posts about upcoming
+    classes and activities. Google Calendar can be accessed via iCal feed.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+# 2026-12-01, live check: the feed is a gym timetable (1064 entries), and
+# about half of them (487) are notices that the group room is booked
+# ("***HUOM*** RYHMÄTILA VARATTU!"); the rest are member classes and youth
+# hobby groups. The config has no way to leave events out by title. Switch
+# the source on once it has one, with the room notices left out.
+enabled: false
+tags:
+- sports
+- seed_lipas

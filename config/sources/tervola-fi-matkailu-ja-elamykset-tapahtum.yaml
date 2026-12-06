@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Municipal website with events page under 'Matkailu ja elämykset' (Tourism and experiences) section. Multiple links point to /tapahtumat/ (events) page. Also has registration page for youth and leisure activities. No iCal or API endpoints visible in the provided data.
+# Original URL: http://tervola.fi/
+# Event page: https://tervola.fi/matkailu-ja-elamykset/tapahtumat/
+# Confidence: 85%
+
+id: tervola-fi-matkailu-ja-elamykset-tapahtum
+name: Louen koulun liikuntasali
+url: https://tervola.fi/matkailu-ja-elamykset/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipal website with events page under 'Matkailu
+    ja elämykset' (Tourism and experiences) section. Multiple links point to /tapahtumat/
+    (events) page. Also has registration page for youth and leisure activities. No
+    iCal or API endpoints visible in the provided data.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has a dedicated events page (Tapahtumat) linked in navigation and throughout the page. Also has a facility reservation calendar system (Varauskalenteri via enkora.fi external service). Current page is about school gymnasium rental, not a direct events listing.
+# Original URL: https://www.kauniainen.fi/kulttuuri_ja_vapaa-aika/liikuntapalvelut/liikuntapaikat/sisaliikuntapaikat/koulujen_liikuntasalit
+# Event page: https://www.kauniainen.fi/tapahtumat/
+# Confidence: 70%
+
+id: kauniainen-fi-tapahtumat
+name: Svenska skolcentrumin liikuntasali
+url: https://www.kauniainen.fi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a dedicated events page (Tapahtumat)
+    linked in navigation and throughout the page. Also has a facility reservation
+    calendar system (Varauskalenteri via enkora.fi external service). Current page
+    is about school gymnasium rental, not a direct events listing.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

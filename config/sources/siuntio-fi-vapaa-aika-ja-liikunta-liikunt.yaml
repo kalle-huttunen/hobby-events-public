@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Current page is about the swimming hall facility. Two event-related links found: 'Liikuntatapahtumat' (sports events) and 'Tapahtumakalenteri' (event calendar). The sports events link appears more specific for upcoming activities. No iCal or API endpoints detected on this page.
+# Original URL: https://www.siuntio.fi/vapaa-aika-ja-ulkoilu/liikunta-ja-ulkoilu/uimahalli/
+# Event page: https://www.siuntio.fi/vapaa-aika-ja-liikunta/liikunta-ja-ulkoilu/urheilutapahtumat/
+# Confidence: 70%
+
+id: siuntio-fi-vapaa-aika-ja-liikunta-liikunt
+name: Siuntion kunnan kuntosali
+url: https://www.siuntio.fi/vapaa-aika-ja-liikunta/liikunta-ja-ulkoilu/urheilutapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: 'This is a sports organization. Current page is about the swimming hall facility.
+    Two event-related links found: ''Liikuntatapahtumat'' (sports events) and ''Tapahtumakalenteri''
+    (event calendar). The sports events link appears more specific for upcoming activities.
+    No iCal or API endpoints detected on this page.'
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

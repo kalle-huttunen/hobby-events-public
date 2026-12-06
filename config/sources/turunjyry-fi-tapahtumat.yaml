@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has a dedicated 'Tapahtumat' (Events) page in navigation. Multiple event-related links found including specific events like '120-vuotisjuhlanäytös' and 'Liikunnan ihmemaa'. Also has courses and registration pages for various sports activities (voimistelu, nyrkkeily, lentopallo). No iCal or API endpoints visible on homepage.
+# Original URL: https://www.turunjyry.fi/
+# Event page: https://www.turunjyry.fi/tapahtumat/
+# Confidence: 95%
+
+id: turunjyry-fi-tapahtumat
+name: T-Talo
+url: https://www.turunjyry.fi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a dedicated 'Tapahtumat' (Events)
+    page in navigation. Multiple event-related links found including specific events
+    like '120-vuotisjuhlanäytös' and 'Liikunnan ihmemaa'. Also has courses and registration
+    pages for various sports activities (voimistelu, nyrkkeily, lentopallo). No iCal
+    or API endpoints visible on homepage.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has an 'Aikataulut' (Schedule) page linked from navigation. The main page shows event announcements including courses (On Ramp -kurssi). No iCal feed or API visible. Content appears to be server-rendered HTML.
+# Original URL: http://www.crossfitrouta.fi/
+# Event page: http://www.crossfitrouta.fi/aikataulu/
+# Confidence: 85%
+
+id: crossfitrouta-fi-aikataulu
+name: CrossFit Routa
+url: http://www.crossfitrouta.fi/aikataulu/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Site has an 'Aikataulut' (Schedule) page
+    linked from navigation. The main page shows event announcements including courses
+    (On Ramp -kurssi). No iCal feed or API visible. Content appears to be server-rendered
+    HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

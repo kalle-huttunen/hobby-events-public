@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site is a sports center with two locations (Limingantulli and Hiukkavaara) in Oulu. The homepage structure suggests events/classes may be listed, but content appears to be dynamically rendered (user authentication interface visible). JavaScript rendering likely needed to see full event listings and schedules.
+# Original URL: https://www.liikuntakeskusvoitto.fi/
+# Confidence: 45%
+
+id: liikuntakeskusvoitto-fi
+name: Liikuntakeskus Voitto
+url: https://www.liikuntakeskusvoitto.fi/
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Site is a sports center with two locations
+    (Limingantulli and Hiukkavaara) in Oulu. The homepage structure suggests events/classes
+    may be listed, but content appears to be dynamically rendered (user authentication
+    interface visible). JavaScript rendering likely needed to see full event listings
+    and schedules.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

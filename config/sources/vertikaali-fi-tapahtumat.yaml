@@ -1,0 +1,26 @@
+# Auto-discovered from federation
+# Finnish climbing club (Kiipeilykerho Vertikaali ry) has a dedicated events page at /tapahtumat/ listing upcoming climbing competitions, courses, and activities. Multiple event links found on homepage with dates and locations. No iCal feed or API detected.
+# Original URL: http://www.vertikaali.fi/
+# Event page: http://www.vertikaali.fi/tapahtumat/
+# Confidence: 95%
+
+id: vertikaali-fi-tapahtumat
+name: Kiipeilykerho Vertikaali ry
+url: http://www.vertikaali.fi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Finnish climbing club (Kiipeilykerho Vertikaali
+    ry) has a dedicated events page at /tapahtumat/ listing upcoming climbing competitions,
+    courses, and activities. Multiple event links found on homepage with dates and
+    locations. No iCal feed or API detected.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

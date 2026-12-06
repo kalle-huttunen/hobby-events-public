@@ -1,0 +1,25 @@
+# Auto-discovered from federation
+# Finnish Tour is a golf tour/competition series. The 'Kilpailut' (Competitions/Events) page lists upcoming tournaments. No iCal feed or API visible on homepage.
+# Original URL: https://finnishtour.fi/
+# Event page: https://finnishtour.fi/kilpailut/
+# Confidence: 85%
+
+id: finnishtour-fi-kilpailut
+name: Finnish Tour
+url: https://finnishtour.fi/kilpailut/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Finnish Tour is a golf tour/competition series.
+    The 'Kilpailut' (Competitions/Events) page lists upcoming tournaments. No iCal
+    feed or API visible on homepage.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

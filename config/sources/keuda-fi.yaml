@@ -1,0 +1,22 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: https://www.keuda.fi/
+# Confidence: 95%
+
+id: keuda-fi
+name: Keudan liikuntasali
+url: https://www.keuda.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: jsonld  # 6 Schema.org Event objects found in JSON-LD — free extraction
+  hint: ""
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

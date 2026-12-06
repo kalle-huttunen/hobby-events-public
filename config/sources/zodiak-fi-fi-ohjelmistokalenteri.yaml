@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Zodiak is a Finnish contemporary dance center with multiple event calendar pages: 'Ohjelmistokalenteri' (program calendar) for performances and 'Kurssikalenteri' (course calendar) for classes/workshops. The site clearly organizes events by type. No iCal or API feeds visible in navigation.
+# Original URL: https://www.zodiak.fi
+# Event page: https://www.zodiak.fi/fi/ohjelmistokalenteri
+# Confidence: 95%
+
+id: zodiak-fi-fi-ohjelmistokalenteri
+name: Kaapelitehdas / Zodiak / Tanssistudio B2
+url: https://www.zodiak.fi/fi/ohjelmistokalenteri
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: 'This is a dance organization. Zodiak is a Finnish contemporary dance center
+    with multiple event calendar pages: ''Ohjelmistokalenteri'' (program calendar)
+    for performances and ''Kurssikalenteri'' (course calendar) for classes/workshops.
+    The site clearly organizes events by type. No iCal or API feeds visible in navigation.'
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- dance
+- seed_lipas

@@ -1,0 +1,40 @@
+# Kide.app — Finnish event ticketing platform
+# Public API, no auth needed. ~900 events, mostly student/club events.
+# productType=1 = events
+
+id: kideapp
+name: "Kide.app"
+url: "https://api.kide.app/api/"
+
+fetch:
+  method: api
+  max_pages: 1
+  pagination: cursor
+
+api:
+  base_url: "https://api.kide.app/api"
+  endpoint: "/products"
+  params:
+    productType: "1"
+  response_path: "model"
+  field_map:
+    title: "name"
+    start_date: "dateActualFrom"
+    end_date: "dateActualUntil"
+    location_name: "place"
+    organizer: "companyName"
+    image_url: "mediaFilename"
+    source_url: "id"
+
+extract:
+  method: json_map
+
+location:
+  default_city: "Helsinki"
+  geocode: false
+
+schedule: "0 */6 * * *"
+enabled: true
+tags:
+  - culture
+  - platform

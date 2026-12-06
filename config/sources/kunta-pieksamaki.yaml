@@ -1,0 +1,24 @@
+# Pieksämäki — municipal event calendar
+# Auto-discovered: 126 date patterns found on page
+
+id: kunta-pieksamaki
+name: "Pieksämäki tapahtumat"
+url: "https://www.pieksamaki.fi/tapahtumat-ja-vapaa-aika/tapahtumat/"
+
+fetch:
+  method: http
+
+extract:
+  method: llm
+  hint: "Municipal event calendar. Extract all upcoming events with dates, venues, and descriptions."
+  css_selector: "article, .event-item, .entry-content, main, [class*='event']"
+
+location:
+  default_city: "Pieksämäki"
+  geocode: true
+
+schedule: "0 8 * * 1"
+enabled: true
+tags:
+  - culture
+  - municipality

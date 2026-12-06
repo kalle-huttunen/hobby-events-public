@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has dedicated events page ('Tapahtumat') with multiple event listings including sports activities, courses, and specific events. Navigation clearly shows event-related pages. No iCal or API endpoints detected. Content appears to be static HTML requiring standard HTTP fetch.
+# Original URL: https://www.lohjanliikuntakeskus.fi/
+# Event page: https://www.lohjanliikuntakeskus.fi/liikuntapalvelut/tapahtumat-2/
+# Confidence: 85%
+
+id: lohjanliikuntakeskus-fi-liikuntapalvelut-tapahtumat-2
+name: Perttilän liikuntahallin kuntosali
+url: https://www.lohjanliikuntakeskus.fi/liikuntapalvelut/tapahtumat-2/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has dedicated events page ('Tapahtumat')
+    with multiple event listings including sports activities, courses, and specific
+    events. Navigation clearly shows event-related pages. No iCal or API endpoints
+    detected. Content appears to be static HTML requiring standard HTTP fetch.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

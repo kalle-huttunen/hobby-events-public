@@ -1,0 +1,20 @@
+# rusko — municipal event calendar (iCal feed)
+
+id: kunta-rusko
+name: Rusko tapahtumat
+url: https://rusko.fi/tapahtumat/?ical=1
+fetch:
+  method: ical
+extract:
+  method: ical
+location:
+  default_city: Rusko
+  geocode: true
+schedule: 0 8 * * 1
+# 2026-11-30, live check through the request gate: /tapahtumat/ answers 404;
+# events moved to https://tapahtumat.rusko.fi/ (a JavaScript app) with no
+# iCal feed found on the site or by web search.
+enabled: false
+tags:
+- culture
+- municipality

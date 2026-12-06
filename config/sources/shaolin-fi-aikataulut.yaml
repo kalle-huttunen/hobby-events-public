@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has 'Aikataulut' (schedules) page which likely lists class times and events. Also 'Peruskurssit' (beginner courses) page suggests event information. No iCal feed or API visible in navigation. Content appears to be static HTML.
+# Original URL: https://www.shaolin.fi/
+# Event page: https://shaolin.fi/aikataulut
+# Confidence: 85%
+
+id: shaolin-fi-aikataulut
+name: Shaolin dojo
+url: https://shaolin.fi/aikataulut
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Site has 'Aikataulut' (schedules) page
+    which likely lists class times and events. Also 'Peruskurssit' (beginner courses)
+    page suggests event information. No iCal feed or API visible in navigation. Content
+    appears to be static HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

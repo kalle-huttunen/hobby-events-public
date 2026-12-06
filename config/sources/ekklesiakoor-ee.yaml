@@ -1,0 +1,24 @@
+# Auto-discovered from business_register (platform: wordpress)
+# Original URL: https://www.ekklesiakoor.ee
+# Probe: http_with_dates
+
+id: ekklesiakoor-ee
+name: Mittetulundusühing Ekklesia koor
+url: https://www.ekklesiakoor.ee
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: This is a music organization.
+  css_selector: article
+location:
+  default_city: Kristiine
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- music
+- seed_business_register
+- estonia

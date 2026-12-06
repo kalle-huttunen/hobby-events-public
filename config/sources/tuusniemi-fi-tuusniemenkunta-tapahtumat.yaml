@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Municipal website with clear 'Tapahtumat' (Events) link found multiple times in navigation. Homepage shows event-related headings including 'Äijäjumppa 2026', 'Senioritanssi', 'Muistikahvila 2026', 'Uimahalliretket' indicating sports/hobby activities. No iCal or API visible. Static HTML content.
+# Original URL: http://www.tuusniemi.fi/
+# Event page: https://www.tuusniemi.fi/tuusniemenkunta/tapahtumat
+# Confidence: 85%
+
+id: tuusniemi-fi-tuusniemenkunta-tapahtumat
+name: Kuntosali Atletica
+url: https://www.tuusniemi.fi/tuusniemenkunta/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipal website with clear 'Tapahtumat' (Events)
+    link found multiple times in navigation. Homepage shows event-related headings
+    including 'Äijäjumppa 2026', 'Senioritanssi', 'Muistikahvila 2026', 'Uimahalliretket'
+    indicating sports/hobby activities. No iCal or API visible. Static HTML content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

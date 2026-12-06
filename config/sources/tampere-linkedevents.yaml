@@ -1,0 +1,51 @@
+# Tampere LinkedEvents API — DECOMMISSIONED
+# linkedevents.tampere.fi responds "Invalid host" (nginx reverse proxy no longer routes).
+# Tampere moved to Eventz platform: tapahtumat.tampere.fi (proprietary, no public API).
+# VisitTampere has a separate REST API: data.tampere.fi/data/fi/dataset/visittampere-fi-sivuston-api
+# Verified 2026-04-02: not recoverable.
+
+id: tampere-linkedevents
+name: "Tampere LinkedEvents"
+url: "http://linkedevents.tampere.fi/v1/"
+
+fetch:
+  method: api
+  max_pages: 20
+  pagination: cursor
+
+api:
+  base_url: "http://linkedevents.tampere.fi/v1"
+  endpoint: "/event/"
+  params:
+    start: "today"
+    sort: "start_time"
+    page_size: "100"
+    include: "location"
+    super_event_type: "none"
+  response_path: "data"
+  field_map:
+    title: "name.fi|name.en|name.sv"
+    description: "short_description.fi|short_description.en"
+    start_date: "start_time"
+    end_date: "end_time"
+    location_name: "location.name.fi|location.name.en"
+    address: "location.street_address.fi"
+    city: "location.address_locality.fi"
+    image_url: "images.0.url"
+    registration_url: "info_url.fi|info_url.en"
+    source_url: "@id"
+    price: "offers.0.price.fi|offers.0.price.en"
+
+extract:
+  method: json_map
+
+location:
+  default_city: "Tampere"
+  geocode: true
+
+schedule: "0 */4 * * *"
+enabled: false  # Enable after verifying API endpoint
+tags:
+  - culture
+  - courses
+  - multi_city

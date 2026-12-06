@@ -1,0 +1,26 @@
+# Auto-discovered from federation
+# Tennis club website with dedicated events page listing competitions and activities. Multiple event links visible in navigation (Tapahtumat, Korkkariliiga, Pohjolan OP OVS Tour). No iCal feed or API visible. Content appears to be server-rendered.
+# Original URL: https://ovstennis.net
+# Event page: https://ovstennis.net/tapahtumat/
+# Confidence: 95%
+
+id: ovstennis-net-tapahtumat
+name: Oulun Verkkopalloseura r.y.
+url: https://ovstennis.net/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Tennis club website with dedicated events page
+    listing competitions and activities. Multiple event links visible in navigation
+    (Tapahtumat, Korkkariliiga, Pohjolan OP OVS Tour). No iCal feed or API visible.
+    Content appears to be server-rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

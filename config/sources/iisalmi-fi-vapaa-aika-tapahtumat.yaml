@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Current page is about sports hall facilities, not events. Main events page found at /vapaa-aika/tapahtumat/. Also found WebTimmi reservation system link for booking halls with calendar functionality, but requires authentication.
+# Original URL: https://iisalmi.fi/vapaa-aika/liikunta/sisaliikuntapaikat/koulujen-salit/
+# Event page: https://iisalmi.fi/vapaa-aika/tapahtumat/
+# Confidence: 60%
+
+id: iisalmi-fi-vapaa-aika-tapahtumat
+name: Kangaslammin koulun liikuntasali
+url: https://iisalmi.fi/vapaa-aika/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Current page is about sports hall facilities,
+    not events. Main events page found at /vapaa-aika/tapahtumat/. Also found WebTimmi
+    reservation system link for booking halls with calendar functionality, but requires
+    authentication.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Ruokolahti municipality website has a dedicated events/activities page (Tapahtumat) linked as 'Tapahtumakalenteri'. The main page shows recent events in the 'Ajankohtaista' (Current) section. No iCal feed or API endpoint visible. Content appears to be server-rendered HTML.
+# Original URL: http://www.ruokolahti.fi/
+# Event page: http://www.ruokolahti.fi/fi/harrasta-ja-viihdy/tapahtumat
+# Confidence: 85%
+
+id: ruokolahti-fi-fi-harrasta-ja-viihdy-tapahtum
+name: Ruokolahden urheilukentän kuntosali
+url: http://www.ruokolahti.fi/fi/harrasta-ja-viihdy/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Ruokolahti municipality website has a dedicated
+    events/activities page (Tapahtumat) linked as 'Tapahtumakalenteri'. The main page
+    shows recent events in the 'Ajankohtaista' (Current) section. No iCal feed or
+    API endpoint visible. Content appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

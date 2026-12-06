@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Jämi is a Finnish sports and activities destination site. It has a dedicated events page at /tapahtumat with a list view showing upcoming events like 'Jämi-verkoston tapaaminen' (21.4.2026) and 'Vapputapahtuma' (30.4.2026). The site also lists many activities and courses under /aktiviteetit/tekemista/. No iCal feed or API endpoint is visible in the navigation or provided links.
+# Original URL: https://www.jami.fi
+# Event page: https://www.jami.fi/tapahtumat
+# Confidence: 95%
+
+id: jami-fi-tapahtumat
+name: Jämi Areena
+url: https://www.jami.fi/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Jämi is a Finnish sports and activities destination
+    site. It has a dedicated events page at /tapahtumat with a list view showing upcoming
+    events like 'Jämi-verkoston tapaaminen' (21.4.2026) and 'Vapputapahtuma' (30.4.2026).
+    The site also lists many activities and courses under /aktiviteetit/tekemista/.
+    No iCal feed or API endpoint is visible in the navigation or provided links.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,25 @@
+# Auto-discovered from federation
+# AJANKOHTAISTA (Current events/News) section likely contains upcoming events, courses, and activities for a tennis club. Standard Finnish sports club website structure. No dedicated calendar or iCal feed detected.
+# Original URL: http://www.iisalmentennisseura.fi
+# Event page: http://www.iisalmentennisseura.fi/ajankohtaista/
+# Confidence: 65%
+
+id: iisalmentennisseura-fi-ajankohtaista
+name: Iisalmen Tennisseura ry
+url: http://www.iisalmentennisseura.fi/ajankohtaista/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. AJANKOHTAISTA (Current events/News) section
+    likely contains upcoming events, courses, and activities for a tennis club. Standard
+    Finnish sports club website structure. No dedicated calendar or iCal feed detected.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

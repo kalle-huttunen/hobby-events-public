@@ -1,0 +1,23 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: https://www.r5.fi/
+# Event page: https://www.r5.fi/blog-feed.xml
+# Confidence: 95%
+
+id: r5-fi-blog-feed.xml
+name: R5 Athletics and Health / Kuntosali
+url: https://www.r5.fi/blog-feed.xml
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

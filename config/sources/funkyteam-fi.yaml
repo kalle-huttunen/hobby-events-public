@@ -1,0 +1,24 @@
+# Auto-discovered from lipas
+# Site has a 'Kurssit ja leirit' (Courses and camps) page that lists upcoming events. Events appear to be published as Google Docs links. No iCal or API feed detected. Content appears to be statically rendered.
+# Original URL: https://www.funkyteam.fi/
+# Confidence: 85%
+
+id: funkyteam-fi
+name: Funky Cheer Team / Cheerleading-halli
+url: https://www.funkyteam.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a 'Kurssit ja leirit' (Courses and
+    camps) page that lists upcoming events. Events appear to be published as Google
+    Docs links. No iCal or API feed detected. Content appears to be statically rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

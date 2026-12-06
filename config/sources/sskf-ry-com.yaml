@@ -1,0 +1,24 @@
+# Auto-discovered from lipas
+# Site has 'AIKATAULU' (Schedule/Timetable) as primary navigation linking to root URL, indicating events/classes are listed on the main page. No iCal feed or API detected. Content appears to be static HTML.
+# Original URL: http://www.sskf-ry.com/
+# Confidence: 85%
+
+id: sskf-ry-com
+name: Suomen Shaolin Kung Fu Ry / Kamppailulajien sali
+url: http://www.sskf-ry.com/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Site has 'AIKATAULU' (Schedule/Timetable)
+    as primary navigation linking to root URL, indicating events/classes are listed
+    on the main page. No iCal feed or API detected. Content appears to be static HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

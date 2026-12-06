@@ -1,0 +1,23 @@
+# Auto-discovered from business_register
+# Original URL: https://www.piritaaerutamisklubi.ee
+# Probe: http_with_dates
+
+id: piritaaerutamisklubi-ee-events
+name: PIRITA AERUTAMISKLUBI
+url: https://www.piritaaerutamisklubi.ee/events/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: This is a outdoor organization. Events listing page.
+location:
+  default_city: Pirita
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- outdoor
+- seed_business_register
+- estonia

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has 'Ajankohtaista' (Current/News) section which likely lists upcoming group classes and events. 'Fit24 RYHMÄT' heading indicates group training classes exist. No structured data feeds found, but page appears to be static HTML renderable via HTTP.
+# Original URL: https://fit24.fi/
+# Event page: https://fit24.fi/ajankohtaista/
+# Confidence: 60%
+
+id: fit24-fi-ajankohtaista
+name: Fit24 Premium Klaukkala
+url: https://fit24.fi/ajankohtaista/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has 'Ajankohtaista' (Current/News) section
+    which likely lists upcoming group classes and events. 'Fit24 RYHMÄT' heading indicates
+    group training classes exist. No structured data feeds found, but page appears
+    to be static HTML renderable via HTTP.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

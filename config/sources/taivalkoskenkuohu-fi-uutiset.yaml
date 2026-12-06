@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Navigation menu shows 'Tapahtumat' (Events) link pointing to /uutiset/ (news/updates page). This appears to be a blog-style listing rather than a dedicated calendar. No iCal or API endpoints visible. Site is a Finnish sports club (Taivalkosken Kuohu ry) with multiple activities including basketball, volleyball, skiing, and orienteering.
+# Original URL: http://www.taivalkoskenkuohu.fi/
+# Event page: http://www.taivalkoskenkuohu.fi/uutiset/
+# Confidence: 70%
+
+id: taivalkoskenkuohu-fi-uutiset
+name: Kaarihallin kuntosali
+url: http://www.taivalkoskenkuohu.fi/uutiset/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Navigation menu shows 'Tapahtumat' (Events)
+    link pointing to /uutiset/ (news/updates page). This appears to be a blog-style
+    listing rather than a dedicated calendar. No iCal or API endpoints visible. Site
+    is a Finnish sports club (Taivalkosken Kuohu ry) with multiple activities including
+    basketball, volleyball, skiing, and orienteering.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

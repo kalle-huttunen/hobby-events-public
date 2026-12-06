@@ -1,0 +1,23 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: http://tyk.info/
+# Event page: https://tyk.info/tapahtumat/?ical=1
+# Confidence: 95%
+
+id: tyk-info-tapahtumat
+name: Tampereen yhteiskoulun lukion vanha sali
+url: https://tyk.info/tapahtumat/?ical=1
+fetch:
+  method: ical
+  max_pages: 3
+extract:
+  method: ical
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

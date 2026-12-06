@@ -1,0 +1,24 @@
+# Veteli — municipal event calendar
+# Auto-discovered: 52 date patterns found on page
+
+id: kunta-veteli
+name: "Veteli tapahtumat"
+url: "https://veteli.fi/tapahtumat/"
+
+fetch:
+  method: http
+
+extract:
+  method: llm
+  hint: "Municipal event calendar. Extract all upcoming events with dates, venues, and descriptions."
+  css_selector: "article, .event-item, .entry-content, main, [class*='event']"
+
+location:
+  default_city: "Veteli"
+  geocode: true
+
+schedule: "0 8 * * 1"
+enabled: true
+tags:
+  - culture
+  - municipality

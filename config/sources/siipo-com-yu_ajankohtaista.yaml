@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Siilinjärven Ponnistus is a track and field (yleisurheilu) club with training activities. The 'Ajankohtaista' (News/Current) section likely lists upcoming events, courses and training schedules. Multiple navigation links point to this section. No iCal or API endpoints visible in navigation structure.
+# Original URL: http://www.siipo.com/
+# Event page: http://www.siipo.com/yu_ajankohtaista
+# Confidence: 70%
+
+id: siipo-com-yu_ajankohtaista
+name: Siipo ry:n kuntoilu- ja voimailusali
+url: http://www.siipo.com/yu_ajankohtaista
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Siilinjärven Ponnistus is a track and
+    field (yleisurheilu) club with training activities. The 'Ajankohtaista' (News/Current)
+    section likely lists upcoming events, courses and training schedules. Multiple
+    navigation links point to this section. No iCal or API endpoints visible in navigation
+    structure.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

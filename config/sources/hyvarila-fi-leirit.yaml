@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Youth and travel center with multiple event-related pages: 'Leirit' (camps), 'Juhlat ja tapahtumat' (parties and events), and 'Ajankohtaista' (current info). Primary events page appears to be /leirit/ for camps/courses. No iCal feed or API detected. Content appears to be server-rendered.
+# Original URL: http://www.hyvarila.com/
+# Event page: https://hyvarila.fi/leirit/
+# Confidence: 85%
+
+id: hyvarila-fi-leirit
+name: PielisAreenan kuntosali
+url: https://hyvarila.fi/leirit/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: 'This is a sports organization. Youth and travel center with multiple event-related
+    pages: ''Leirit'' (camps), ''Juhlat ja tapahtumat'' (parties and events), and
+    ''Ajankohtaista'' (current info). Primary events page appears to be /leirit/ for
+    camps/courses. No iCal feed or API detected. Content appears to be server-rendered.'
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

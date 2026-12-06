@@ -1,0 +1,22 @@
+# Auto-discovered from federation
+# Found iCal feed link
+# Original URL: https://hiihtoliitto.fi/
+# Confidence: 95%
+
+id: hiihtoliitto-fi
+name: hiihtoliitto.fi
+url: https://hiihtoliitto.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: false  # Redundant — SuomiSport covers skiing federation events for free
+tags:
+- sports
+- seed_federation

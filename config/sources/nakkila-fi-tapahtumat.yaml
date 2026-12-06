@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Municipality website with clear 'Tapahtumat' (Events) page and 'Liikuntakalenteri' (Sports Calendar) for sports events. No iCal feed or API visible in navigation.
+# Original URL: http://www.nakkila.fi/
+# Event page: https://nakkila.fi/tapahtumat/
+# Confidence: 95%
+
+id: nakkila-fi-tapahtumat
+name: Nakkilan liikuntahallin kuntosali
+url: https://nakkila.fi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Municipality website with clear 'Tapahtumat'
+    (Events) page and 'Liikuntakalenteri' (Sports Calendar) for sports events. No
+    iCal feed or API visible in navigation.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

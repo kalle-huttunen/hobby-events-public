@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has dedicated calendar page at /kalenteri/ with multiple upcoming events visible on homepage (training camps, courses, competitions). Navigation clearly shows 'Kalenteri' link. No iCal or API endpoints detected in page content.
+# Original URL: https://iisalmentaekwondo.seura.info/
+# Event page: https://iisalmentaekwondo.seura.info/kalenteri/
+# Confidence: 85%
+
+id: iisalmentaekwondo-seura-info-kalenteri
+name: Iisalmen Taekwondoseuran liikuntatila
+url: https://iisalmentaekwondo.seura.info/kalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has dedicated calendar page at /kalenteri/
+    with multiple upcoming events visible on homepage (training camps, courses, competitions).
+    Navigation clearly shows 'Kalenteri' link. No iCal or API endpoints detected in
+    page content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

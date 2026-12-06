@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Luumäki municipality website has a dedicated 'Tapahtumat' (Events) page linked in main navigation. Multiple event-related links found including general events page and specific category pages for youth camps (leirit). No iCal feed or API endpoint visible in the provided content.
+# Original URL: http://www.luumaki.fi/
+# Event page: http://www.luumaki.fi/fi/tapahtumat
+# Confidence: 90%
+
+id: luumaki-fi-fi-tapahtumat
+name: Taavettihallin kuntosali
+url: http://www.luumaki.fi/fi/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Luumäki municipality website has a dedicated
+    'Tapahtumat' (Events) page linked in main navigation. Multiple event-related links
+    found including general events page and specific category pages for youth camps
+    (leirit). No iCal feed or API endpoint visible in the provided content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

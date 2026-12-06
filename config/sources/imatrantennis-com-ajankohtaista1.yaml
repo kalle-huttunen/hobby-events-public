@@ -1,0 +1,26 @@
+# Auto-discovered from federation
+# Site has an 'Ajankohtaista' (news/events) section with event announcements like tournaments, open days, and league registrations. No dedicated calendar or iCal feed visible. Events appear to be listed as blog posts rather than a structured calendar.
+# Original URL: https://imatrantennis.com
+# Event page: https://imatrantennis.com/ajankohtaista1
+# Confidence: 70%
+
+id: imatrantennis-com-ajankohtaista1
+name: Imatran Tennis r.y.
+url: https://imatrantennis.com/ajankohtaista1
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has an 'Ajankohtaista' (news/events) section
+    with event announcements like tournaments, open days, and league registrations.
+    No dedicated calendar or iCal feed visible. Events appear to be listed as blog
+    posts rather than a structured calendar.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

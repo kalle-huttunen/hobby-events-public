@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Found dedicated event calendar at tapahtumat.hyvinkaa.fi. Current page is about rental spaces, but navigation shows multiple event-related links. Main event calendar appears to be at the separate tapahtumat subdomain.
+# Original URL: http://www.hyvinkaa.fi/kulttuuri-ja-vapaa-aika/vuokrattavat-tilat/
+# Event page: https://tapahtumat.hyvinkaa.fi
+# Confidence: 85%
+
+id: tapahtumat-hyvinkaa-fi
+name: Hyrian Karankadun kuntosali
+url: https://tapahtumat.hyvinkaa.fi
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found dedicated event calendar at tapahtumat.hyvinkaa.fi.
+    Current page is about rental spaces, but navigation shows multiple event-related
+    links. Main event calendar appears to be at the separate tapahtumat subdomain.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

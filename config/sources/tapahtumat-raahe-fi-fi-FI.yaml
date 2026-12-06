@@ -1,0 +1,29 @@
+# Auto-discovered from lipas
+# Raahe city website has a dedicated event calendar at tapahtumat.raahe.fi. Multiple links to 'Tapahtumakalenteri' (event calendar) found. The calendar appears to be a separate system (likely JavaScript-rendered). While no direct iCal feed URL is visible in the HTML, many event calendar systems provide feeds. The site includes sports/leisure activities under 'Vapaa aika' section.
+# Original URL: http://www.raahe.fi/
+# Event page: https://tapahtumat.raahe.fi/fi-FI
+# Confidence: 85%
+
+id: tapahtumat-raahe-fi-fi-FI
+name: Saloisten koulun liikuntasali
+url: https://tapahtumat.raahe.fi/fi-FI
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Raahe city website has a dedicated event calendar
+    at tapahtumat.raahe.fi. Multiple links to 'Tapahtumakalenteri' (event calendar)
+    found. The calendar appears to be a separate system (likely JavaScript-rendered).
+    While no direct iCal feed URL is visible in the HTML, many event calendar systems
+    provide feeds. The site includes sports/leisure activities under 'Vapaa aika'
+    section.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

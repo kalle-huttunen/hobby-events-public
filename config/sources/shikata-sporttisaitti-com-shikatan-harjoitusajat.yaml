@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has a 'Harjoitusajat' (Practice times) page listing training schedules. External event registration link found to Suomisport platform for judo belt exams. No dedicated calendar or iCal feed visible on the site itself.
+# Original URL: https://shikata.sporttisaitti.com/
+# Event page: https://shikata.sporttisaitti.com/shikatan-harjoitusajat/
+# Confidence: 72%
+
+id: shikata-sporttisaitti-com-shikatan-harjoitusajat
+name: Toppala
+url: https://shikata.sporttisaitti.com/shikatan-harjoitusajat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a 'Harjoitusajat' (Practice times)
+    page listing training schedules. External event registration link found to Suomisport
+    platform for judo belt exams. No dedicated calendar or iCal feed visible on the
+    site itself.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

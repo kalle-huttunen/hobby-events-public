@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site has an 'Ajankohtaista' (News/Current) section listing upcoming events like group fitness classes, open house events, and special activities. Events are presented as blog-style posts with dates in titles rather than a traditional calendar view. No iCal or API endpoint detected.
+# Original URL: https://seinajoki.ole.fit/
+# Event page: https://www.seinajoki.ole.fit/ajankohtaista
+# Confidence: 75%
+
+id: seinajoki-ole-fit-ajankohtaista
+name: Fit Seinäjoki
+url: https://www.seinajoki.ole.fit/ajankohtaista
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has an 'Ajankohtaista' (News/Current)
+    section listing upcoming events like group fitness classes, open house events,
+    and special activities. Events are presented as blog-style posts with dates in
+    titles rather than a traditional calendar view. No iCal or API endpoint detected.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

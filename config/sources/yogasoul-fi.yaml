@@ -1,0 +1,24 @@
+# Auto-discovered from lipas
+# Navigation menu has explicit 'Tapahtumat' (Events) and 'Tunnit' (Classes) links. The site appears to list yoga classes and courses. No iCal or API endpoints visible in the provided content.
+# Original URL: https://www.yogasoul.fi/
+# Confidence: 85%
+
+id: yogasoul-fi
+name: YogaSoul
+url: https://www.yogasoul.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Navigation menu has explicit 'Tapahtumat' (Events)
+    and 'Tunnit' (Classes) links. The site appears to list yoga classes and courses.
+    No iCal or API endpoints visible in the provided content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

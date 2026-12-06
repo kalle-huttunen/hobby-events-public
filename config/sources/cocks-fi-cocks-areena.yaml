@@ -1,0 +1,22 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: http://cocks.fi/cocks-areena/
+# Confidence: 95%
+
+id: cocks-fi-cocks-areena
+name: Cocks Areena
+url: http://cocks.fi/cocks-areena/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

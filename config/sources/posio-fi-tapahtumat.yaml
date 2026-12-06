@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Current page lists sports facilities (hiihtoladut, kuntosali, jäähalli, yleisurheilukenttä) with usage fees. Multiple navigation links point to /tapahtumat/ (events page) which should contain upcoming events. No direct iCal or API endpoints visible on this page.
+# Original URL: https://www.posio.fi/vapaa-aika/liikunta/liikuntapaikat/
+# Event page: https://www.posio.fi/tapahtumat/
+# Confidence: 70%
+
+id: posio-fi-tapahtumat
+name: Posion kuntosali
+url: https://www.posio.fi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Current page lists sports facilities (hiihtoladut,
+    kuntosali, jäähalli, yleisurheilukenttä) with usage fees. Multiple navigation
+    links point to /tapahtumat/ (events page) which should contain upcoming events.
+    No direct iCal or API endpoints visible on this page.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

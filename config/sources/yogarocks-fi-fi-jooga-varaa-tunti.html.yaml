@@ -1,0 +1,28 @@
+# Auto-discovered from lipas
+# Site has multiple event pages: VARAA TUNTI/KALENTERI (booking calendar), JOOGATAPAHTUMAT (yoga workshops/events), and KIIPEILYTAPAHTUMAT (climbing events). Navigation indicates interactive calendar system. Likely uses JavaScript for rendering calendar/booking interface. No visible iCal feed or API endpoint in HTML structure.
+# Original URL: https://www.yogarocks.fi/
+# Event page: https://www.yogarocks.fi/fi/jooga/varaa-tunti.html
+# Confidence: 85%
+
+id: yogarocks-fi-fi-jooga-varaa-tunti.html
+name: YogaRocks / boulderointitila
+url: https://www.yogarocks.fi/fi/jooga/varaa-tunti.html
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: 'This is a sports organization. Site has multiple event pages: VARAA TUNTI/KALENTERI
+    (booking calendar), JOOGATAPAHTUMAT (yoga workshops/events), and KIIPEILYTAPAHTUMAT
+    (climbing events). Navigation indicates interactive calendar system. Likely uses
+    JavaScript for rendering calendar/booking interface. No visible iCal feed or API
+    endpoint in HTML structure.'
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

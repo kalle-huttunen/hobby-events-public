@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Fitness center website with 'Aikataulu' (Schedule) page linked in navigation and on homepage. Page appears to list group fitness class schedules and times. No iCal feed or API detected in navigation.
+# Original URL: https://www.fitnesspalatsi.fi/
+# Event page: https://www.fitnesspalatsi.fi/aikataulu
+# Confidence: 85%
+
+id: fitnesspalatsi-fi-aikataulu
+name: FitnessPalatsi
+url: https://www.fitnesspalatsi.fi/aikataulu
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Fitness center website with 'Aikataulu' (Schedule)
+    page linked in navigation and on homepage. Page appears to list group fitness
+    class schedules and times. No iCal feed or API detected in navigation.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

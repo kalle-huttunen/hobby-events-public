@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# JAMK is a Finnish university of applied sciences (ammattikorkeakoulu), not a sports/hobby site. However, it does have an events page. The site appears to list news/events but this is not primarily a sports/hobby website. The expected category (sports) does not match the site content.
+# Original URL: https://www.jamk.fi
+# Event page: https://www.jamk.fi/fi/jamk/ajankohtaista-jamkissa/tapahtumat
+# Confidence: 70%
+
+id: jamk-fi-fi-jamk-ajankohtaista-jamkissa
+name: Jyväskylän ammattikorkeakoulun liikuntasali
+url: https://www.jamk.fi/fi/jamk/ajankohtaista-jamkissa/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. JAMK is a Finnish university of applied sciences
+    (ammattikorkeakoulu), not a sports/hobby site. However, it does have an events
+    page. The site appears to list news/events but this is not primarily a sports/hobby
+    website. The expected category (sports) does not match the site content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

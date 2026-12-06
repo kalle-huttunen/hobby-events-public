@@ -1,0 +1,23 @@
+# Suomen Voimisteluliitto — Finnish Gymnastics Federation
+# Events page at https://www.voimistelu.fi/tapahtumat/
+
+id: voimisteluliitto
+name: "Suomen Voimisteluliitto"
+url: "https://www.voimistelu.fi/tapahtumat/"
+
+fetch:
+  method: http
+
+extract:
+  method: smart
+  hint: "Gymnastics competitions, camps, and events. Include both domestic and international events with Finnish participation."
+
+location:
+  default_city: "Helsinki"
+  geocode: true
+
+schedule: "0 8 * * 1"  # Weekly on Monday
+enabled: true  # Re-enabled 2026-04-02: page has 25+ date patterns, smart extraction works
+tags:
+  - sports
+  - nationwide

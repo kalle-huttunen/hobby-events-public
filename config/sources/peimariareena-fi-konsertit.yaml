@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Site offers various activities including group fitness (Ryhmäliikunta), spinning classes, and events. Konsertit (Concerts) section likely lists events. Navigation shows event-related pages but no direct calendar/iCal feed visible. Site appears to be a sports facility/arena with classes and events.
+# Original URL: http://www.peimariareena.fi/
+# Event page: https://www.peimariareena.fi/konsertit
+# Confidence: 65%
+
+id: peimariareena-fi-konsertit
+name: Peimari-Areenan tanssitila
+url: https://www.peimariareena.fi/konsertit
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a dance organization. Site offers various activities including group
+    fitness (Ryhmäliikunta), spinning classes, and events. Konsertit (Concerts) section
+    likely lists events. Navigation shows event-related pages but no direct calendar/iCal
+    feed visible. Site appears to be a sports facility/arena with classes and events.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_lipas

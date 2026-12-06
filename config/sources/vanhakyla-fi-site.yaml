@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Navigation link 'Ajankohtaista' (Current/News) likely contains events/activities. Also 'Touhua ja tohinaa' (Activities/Hobbies) at node_id=5 may have event listings. Site appears to be a village community website. No visible iCal feed or API detected.
+# Original URL: http://www.vanhakyla.fi/
+# Event page: http://www.vanhakyla.fi/site?node_id=4
+# Confidence: 60%
+
+id: vanhakyla-fi-site
+name: Vanhankylän nuorisoseurantalon sali
+url: http://www.vanhakyla.fi/site?node_id=4
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Navigation link 'Ajankohtaista' (Current/News)
+    likely contains events/activities. Also 'Touhua ja tohinaa' (Activities/Hobbies)
+    at node_id=5 may have event listings. Site appears to be a village community website.
+    No visible iCal feed or API detected.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

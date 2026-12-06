@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Navigation menu explicitly contains 'Tapahtumat' (Events) link pointing to tapahtumat.php. This is a Finnish sports center website with clear event page navigation.
+# Original URL: http://www.liikuntakeskusvalke.fi/
+# Event page: http://www.liikuntakeskusvalke.fi/tapahtumat.php
+# Confidence: 95%
+
+id: liikuntakeskusvalke-fi-tapahtumat.php
+name: Liikuntakeskus Välke / kuntosali
+url: http://www.liikuntakeskusvalke.fi/tapahtumat.php
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Navigation menu explicitly contains 'Tapahtumat'
+    (Events) link pointing to tapahtumat.php. This is a Finnish sports center website
+    with clear event page navigation.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Krouvin Camping is a venue hosting dance events (lavatanssit). The 'KESÄ 2026' (Summer 2026) navigation link appears to be the events/schedule page. Site mentions dance events and has a 'LAVAINFO' section. No structured data feeds (iCal/API) visible in navigation.
+# Original URL: https://www.krouvin.com
+# Event page: https://www.krouvin.com/kesa
+# Confidence: 85%
+
+id: krouvin-com-kesa
+name: Krouvin lava
+url: https://www.krouvin.com/kesa
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a dance organization. Krouvin Camping is a venue hosting dance events
+    (lavatanssit). The 'KESÄ 2026' (Summer 2026) navigation link appears to be the
+    events/schedule page. Site mentions dance events and has a 'LAVAINFO' section.
+    No structured data feeds (iCal/API) visible in navigation.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_lipas

@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Teuvan kunta (municipality) website has an events page at /tapahtumat/ listing various events. Found direct link 'Kaikki tapahtumat' pointing to events listing. No iCal feed or API visible. Events appear to be hobby/community activities rather than sports-specific. External event service epkalenteri.fi referenced for local events.
+# Original URL: https://www.teuva.fi
+# Event page: https://www.teuva.fi/tapahtumat/
+# Confidence: 85%
+
+id: teuva-fi-tapahtumat
+name: Teuvan uimahallin kuntosali
+url: https://www.teuva.fi/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Teuvan kunta (municipality) website has an
+    events page at /tapahtumat/ listing various events. Found direct link 'Kaikki
+    tapahtumat' pointing to events listing. No iCal feed or API visible. Events appear
+    to be hobby/community activities rather than sports-specific. External event service
+    epkalenteri.fi referenced for local events.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

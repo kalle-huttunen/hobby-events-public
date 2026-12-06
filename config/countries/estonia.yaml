@@ -1,0 +1,340 @@
+# Estonia — country configuration for locale-specific pipeline behavior
+
+id: estonia
+name: Estonia
+languages: [et, en, ru]
+timezone: Europe/Tallinn
+currency: EUR
+country_codes: [ee]  # For geocoding
+
+# Full-text search: the PostgreSQL text search configuration that stems this
+# country's events and the search text matched against them. PostgreSQL 16
+# has no Estonian configuration (pg_ts_config, checked 2026-11-30), so the
+# words are matched as written, without stemming or stop words.
+fts_config: simple
+
+# Discovery patterns
+discovery:
+  date_patterns:
+    - '\d{1,2}\.\d{1,2}\.(?:202[5-9])?'    # 15.06.2026 or 15.6.
+    - '202[5-9]-\d{2}-\d{2}'                 # 2026-06-15
+
+  event_paths:
+    - /sundmused
+    - /sundmused/
+    - /uritused
+    - /uritused/
+    - /kalender
+    - /kalender/
+    - /events
+    - /events/
+    - /programmid
+    - /programmid/
+    - /tegevused
+    - /tegevused/
+    - /kursused
+    - /laagrid
+    - /voistlused
+    - /treeningud
+    - /treeningkalender
+
+  municipality_domains:
+    - "www.{name}.ee"
+    - "{name}.ee"
+
+  # Estonian e-Business Register (e-Äriregister)
+  business_register_api: "https://ariregister.rik.ee/est/api/autocomplete"
+
+  # Municipality list for scanning
+  municipalities:
+    # Cities (linnad)
+    - tallinn
+    - tartu
+    - narva
+    - parnu
+    - kohtla-jarve
+    - viljandi
+    - rakvere
+    - maardu
+    - sillamae
+    - kuressaare
+    - voru
+    - valga
+    - johvi
+    - haapsalu
+    - keila
+    - paide
+    - tapa
+    - polva
+    - rapla
+    - saue
+    - elva
+    - kivioli
+    # Rural municipalities (vallad)
+    - harku
+    - viimsi
+    - rae
+    - saku
+    - saue
+    - kehtna
+    - kohila
+    - kose
+    - kiili
+    - luunja
+    - tartu-vald
+    - kastre
+    - nouvo
+    - otepaa
+    - toila
+    - jogeva
+    - mustvee
+    - polva-vald
+    - voru-vald
+
+  # Known event/hobby platforms — always included as seeds
+  curated_urls:
+    # Event aggregators
+    - https://www.piletilevi.ee/
+    - https://www.kultuurikava.ee/events
+    - https://visitestonia.com/en/events
+    - https://stebby.eu/events/
+    - https://koolitused.ee/
+    - https://fienta.com/
+    # Municipal event calendars
+    - https://huvi.tallinn.ee/uritused
+    - https://www.visittallinn.ee/eng/visitor/see-do/events/events
+    - https://kultuuriaken.tartu.ee/et/syndmused
+    - https://kultuur.parnu.ee/
+    - https://sport.tallinn.ee/en
+    # Sports federations & directories
+    - https://jalgpall.ee/voistlused/calendar
+    - https://www.ekjl.ee/competitions/
+    - https://www.basket.ee/
+    - https://swimming.ee/
+    - https://tennis.ee/
+    - https://www.eevl.ee/koolitused/
+    - https://www.sport.ee/
+    - https://joud.ee/
+    # Culture
+    - https://concert.ee/
+    - https://opera.ee/en/
+    - https://teater.ee/
+    - https://folk.ee/
+    # Hobby/training
+    - https://huviringid.ee/
+    - https://kuhuminnalastega.ee/
+
+  hobby_search_terms:
+    martial_arts: [voitluskunst, judo, karate, maadlus, poks, MMA]
+    dance: [tants, tantsukool, tantsuring]
+    sports: [spordiklubi, spordiselts, jalgpall, korvpall]
+    music: [muusika, kontsert, koor, orkester, muusikakool]
+    outdoor: [matk, matkamine, seiklusklubi, orienteerumine]
+
+# Date parsing — Estonian month names
+months:
+  jaanuar: 1
+  veebruar: 2
+  marts: 3
+  aprill: 4
+  mai: 5
+  juuni: 6
+  juuli: 7
+  august: 8
+  september: 9
+  oktoober: 10
+  november: 11
+  detsember: 12
+  jaan: 1
+  veebr: 2
+  mär: 3
+  apr: 4
+  jun: 6
+  jul: 7
+  aug: 8
+  sept: 9
+  okt: 10
+  nov: 11
+  dets: 12
+
+# City normalization — Estonian city name variants
+city_variants:
+  Tallinn: [tallinna, tln, reval]
+  Tartu: [trt, dorpat]
+  Pärnu: [parnu, pernau]
+  Narva: []
+  Haapsalu: [hapsal]
+  Kuressaare: [arensburg]
+  Viljandi: [fellin]
+  Rakvere: [wesenberg]
+  Võru: [voru, werro]
+  Valga: [walk]
+  Paide: []
+  Jõhvi: [johvi]
+
+# Category keywords (Estonian + English)
+category_keywords:
+  martial_arts:
+    - voitluskunst
+    - kampfsport
+    - bjj
+    - judo
+    - karate
+    - mma
+    - poks
+    - boxing
+    - taekwondo
+    - maadlus
+    - wrestling
+    - kickboxing
+    - muay thai
+    - aikido
+    - martial
+  dance:
+    - tants
+    - dance
+    - ballett
+    - ballet
+    - salsa
+    - bachata
+    - hip hop
+    - zumba
+    - rahvatants
+    - folk dance
+  sports:
+    - sport
+    - jalgpall
+    - football
+    - soccer
+    - jäähoki
+    - hockey
+    - korvpall
+    - basketball
+    - võrkpall
+    - volleyball
+    - tennis
+    - sulgpall
+    - badminton
+    - kergejõustik
+    - athletics
+    - ujumine
+    - swimming
+    - jooksmine
+    - running
+    - rattasõit
+    - cycling
+    - ronimise
+    - climbing
+    - crossfit
+    - jõusaal
+    - gym
+    - fitness
+  music:
+    - muusika
+    - music
+    - kontsert
+    - concert
+    - bänd
+    - band
+    - koor
+    - choir
+    - orkester
+    - orchestra
+    - kitarr
+    - guitar
+    - klaver
+    - piano
+    - laulmine
+    - singing
+  art:
+    - kunst
+    - maalimine
+    - painting
+    - joonistamine
+    - drawing
+    - näitus
+    - exhibition
+    - galerii
+    - gallery
+    - fotograafia
+    - photography
+    - keraamika
+    - ceramics
+  crafts:
+    - käsitöö
+    - craft
+    - kudumine
+    - knitting
+    - õmblemine
+    - sewing
+    - puutöö
+    - woodwork
+  outdoor:
+    - välitegevused
+    - outdoor
+    - matk
+    - hiking
+    - matkamine
+    - aerutamine
+    - canoeing
+    - kayaking
+    - kalastamine
+    - fishing
+    - loodus
+    - nature
+    - skaut
+    - scout
+  gaming:
+    - mängimine
+    - gaming
+    - lauamäng
+    - board game
+    - videomängud
+    - esports
+    - rollimäng
+    - rpg
+  tech:
+    - tehnoloogia
+    - tech
+    - programmeerimine
+    - programming
+    - coding
+    - robootika
+    - robotics
+    - elektroonika
+    - maker
+    - hackathon
+  cooking:
+    - toiduvalmistamine
+    - cooking
+    - küpsetamine
+    - baking
+    - kokk
+    - chef
+    - vein
+    - wine
+    - degustatsioon
+    - tasting
+  wellness:
+    - heaolu
+    - wellness
+    - jooga
+    - yoga
+    - pilates
+    - meditatsioon
+    - meditation
+    - mindfulness
+  kids:
+    - lapsed
+    - kids
+    - children
+    - noored
+    - youth
+    - junior
+    - perelaager
+    - family camp
+
+# LLM prompt context
+llm:
+  site_description: "Estonian"
+  geocode_suffix: "Estonia"

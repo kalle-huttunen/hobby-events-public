@@ -1,0 +1,23 @@
+# Auto-discovered from lipas
+# Municipality website has an 'Evenemang' (Events) link pointing to /events/ page. Site appears to be a standard municipal website with event listings. No iCal or API endpoints visible in navigation. Content is likely server-rendered HTML.
+# Original URL: http://www.inga.fi/
+# Event page: https://www.inga.fi/events/
+# Confidence: 85%
+
+id: inga-fi-events
+name: Inkoon kunnallinen sali
+url: https://www.inga.fi/events/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: jsonld  # 12 Schema.org Event objects found in JSON-LD — free extraction
+  hint: ""
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

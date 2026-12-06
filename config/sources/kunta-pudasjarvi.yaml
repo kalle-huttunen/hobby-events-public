@@ -1,0 +1,20 @@
+# pudasjärvi — municipal event calendar (iCal feed)
+
+id: kunta-pudasjarvi
+name: Pudasjärvi tapahtumat
+url: https://www.pudasjarvi.fi/tapahtumat/?ical=1
+fetch:
+  method: ical
+extract:
+  method: ical
+location:
+  default_city: Pudasjärvi
+  geocode: true
+schedule: 0 8 * * 1
+# 2026-11-30, live check through the request gate: ?ical=1 answers the HTML
+# page; /tapahtumat/ is a plain post archive and the site links no iCal
+# feed.
+enabled: false
+tags:
+- culture
+- municipality

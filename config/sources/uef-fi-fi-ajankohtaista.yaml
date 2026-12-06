@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# This is a university training school website. Found event-related links including 'Ajankohtaista' (News/Current) section and RSS feed for events. However, this appears to be primarily an educational institution page, not a sports/hobby website. The RSS feed URL suggests events are available but the page itself is not sports-focused.
+# Original URL: http://www.uef.fi/fi/jnor
+# Event page: http://www.uef.fi/fi/ajankohtaista
+# Confidence: 60%
+
+id: uef-fi-fi-ajankohtaista
+name: Normaalikoulun lukion kuntosali
+url: http://www.uef.fi/fi/ajankohtaista
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. This is a university training school website.
+    Found event-related links including 'Ajankohtaista' (News/Current) section and
+    RSS feed for events. However, this appears to be primarily an educational institution
+    page, not a sports/hobby website. The RSS feed URL suggests events are available
+    but the page itself is not sports-focused.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

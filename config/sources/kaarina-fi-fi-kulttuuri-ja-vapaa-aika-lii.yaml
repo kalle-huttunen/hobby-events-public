@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Page lists sports/swimming activities. Found 'Ajankohtaista' (Current Events) section with link to updated information and swimming class registration page. No iCal or API visible, but municipality site likely has event listings on linked pages.
+# Original URL: https://kaarina.fi/fi/kulttuuri-ja-vapaa-aika/liikunta
+# Event page: https://kaarina.fi/fi/kulttuuri-ja-vapaa-aika/liikunta/liikunnan-ajankohtaista
+# Confidence: 70%
+
+id: kaarina-fi-fi-kulttuuri-ja-vapaa-aika-lii
+name: Kuntokoulu Kaarina
+url: https://kaarina.fi/fi/kulttuuri-ja-vapaa-aika/liikunta/liikunnan-ajankohtaista
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Page lists sports/swimming activities. Found
+    'Ajankohtaista' (Current Events) section with link to updated information and
+    swimming class registration page. No iCal or API visible, but municipality site
+    likely has event listings on linked pages.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Found 'Evenemangskalender' (Events Calendar) link pointing to Österbotten's regional events portal. This appears to be a centralized calendar for the region. Unable to confirm iCal/API availability without visiting the destination URL.
+# Original URL: http://www.kronoby.fi
+# Event page: https://events.osterbotten.fi/evenemang
+# Confidence: 70%
+
+id: events-osterbotten-fi-evenemang
+name: Urheiluhallin kuntosali
+url: https://events.osterbotten.fi/evenemang
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found 'Evenemangskalender' (Events Calendar)
+    link pointing to Österbotten's regional events portal. This appears to be a centralized
+    calendar for the region. Unable to confirm iCal/API availability without visiting
+    the destination URL.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

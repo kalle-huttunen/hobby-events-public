@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Fitness center with guided classes (Ohjatut tunnit) and outdoor training. No dedicated event calendar page found, but 'Ohjatut tunnit' (Guided classes) section likely contains schedule. External outdoor training schedule at ulkotreenit.ole.fit/. No iCal feed or API visible. 'Ajankohtaista' is news/current updates section, not event listing.
+# Original URL: https://arravaara.ole.fit/
+# Event page: https://www.arravaara.ole.fit/palvelut/ohjatuttunnit
+# Confidence: 65%
+
+id: arravaara-ole-fit-palvelut-ohjatuttunnit
+name: Fit Ärrävaara
+url: https://www.arravaara.ole.fit/palvelut/ohjatuttunnit
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Fitness center with guided classes (Ohjatut
+    tunnit) and outdoor training. No dedicated event calendar page found, but 'Ohjatut
+    tunnit' (Guided classes) section likely contains schedule. External outdoor training
+    schedule at ulkotreenit.ole.fit/. No iCal feed or API visible. 'Ajankohtaista'
+    is news/current updates section, not event listing.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

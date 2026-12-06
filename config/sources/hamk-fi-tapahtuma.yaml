@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# HAMK (Häme University of Applied Sciences) has a dedicated events page at /tapahtuma/. This is an educational institution rather than a sports/hobby site, so events are likely academic, recruitment, and career-related rather than sports activities. The page appears to be a standard list-based event page. No iCal feed or API endpoint is visible in the navigation.
+# Original URL: https://www.hamk.fi/kampus/lepaa/
+# Event page: https://www.hamk.fi/tapahtuma/
+# Confidence: 75%
+
+id: hamk-fi-tapahtuma
+name: Lepaan Puutarhaoppilaitoksen liikuntasali
+url: https://www.hamk.fi/tapahtuma/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. HAMK (Häme University of Applied Sciences)
+    has a dedicated events page at /tapahtuma/. This is an educational institution
+    rather than a sports/hobby site, so events are likely academic, recruitment, and
+    career-related rather than sports activities. The page appears to be a standard
+    list-based event page. No iCal feed or API endpoint is visible in the navigation.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

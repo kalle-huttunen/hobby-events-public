@@ -1,0 +1,28 @@
+# Auto-discovered from lipas
+# OSAO is a vocational education organization in Finland. A 'Tapahtumat' (Events) page exists at /tietoa-osaosta/tapahtumat/. However, the site is primarily educational/training focused rather than sports/hobby oriented. The events listed are likely educational seminars, courses, and work-life events (GO, DO! events) rather than sports or hobby activities. No iCal feed or API endpoint is visible in the navigation or page structure.
+# Original URL: http://www.osao.fi/
+# Event page: https://www.osao.fi/tietoa-osaosta/tapahtumat/
+# Confidence: 65%
+
+id: osao-fi-tietoa-osaosta-tapahtumat
+name: Ammattikoulun kuntosali
+url: https://www.osao.fi/tietoa-osaosta/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. OSAO is a vocational education organization
+    in Finland. A 'Tapahtumat' (Events) page exists at /tietoa-osaosta/tapahtumat/.
+    However, the site is primarily educational/training focused rather than sports/hobby
+    oriented. The events listed are likely educational seminars, courses, and work-life
+    events (GO, DO! events) rather than sports or hobby activities. No iCal feed or
+    API endpoint is visible in the navigation or page structure.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

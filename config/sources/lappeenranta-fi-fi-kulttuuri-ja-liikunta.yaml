@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Lappeenranta city website has event calendar ('Lappeenrannan tapahtumkalenteri') mentioned in headings. Multiple event-related links found including museums/activities and recurring events. The main event section appears to be under 'kulttuuri-ja-liikunta' (culture and sports). No direct iCal or API endpoint visible in provided content.
+# Original URL: https://www.lappeenranta.fi
+# Event page: https://www.lappeenranta.fi/fi/kulttuuri-ja-liikunta
+# Confidence: 75%
+
+id: lappeenranta-fi-fi-kulttuuri-ja-liikunta
+name: Lappeenrannan uimahallin kuntosali
+url: https://www.lappeenranta.fi/fi/kulttuuri-ja-liikunta
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Lappeenranta city website has event calendar
+    ('Lappeenrannan tapahtumkalenteri') mentioned in headings. Multiple event-related
+    links found including museums/activities and recurring events. The main event
+    section appears to be under 'kulttuuri-ja-liikunta' (culture and sports). No direct
+    iCal or API endpoint visible in provided content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

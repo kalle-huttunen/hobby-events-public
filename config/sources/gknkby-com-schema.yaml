@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Gym website with 'Schema' (schedule) page in navigation. Heading mentions 'KOMMANDE vårSCHEMA 2026' indicating upcoming class schedule. No visible iCal or API endpoints. Content appears to be static HTML.
+# Original URL: https://gknkby.com/
+# Event page: https://gknkby.com/schema
+# Confidence: 85%
+
+id: gknkby-com-schema
+name: GymKampen
+url: https://gknkby.com/schema
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Gym website with 'Schema' (schedule) page in
+    navigation. Heading mentions 'KOMMANDE vårSCHEMA 2026' indicating upcoming class
+    schedule. No visible iCal or API endpoints. Content appears to be static HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

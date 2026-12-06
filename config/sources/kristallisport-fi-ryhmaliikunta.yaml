@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has a 'KRISTALLI SPORTIN RYHMÄLIIKUNTAKALENTERI' (group exercise calendar) heading indicating events/classes. The /ryhmaliikunta/ page likely contains the calendar. No visible iCal feed or API endpoints detected. JavaScript rendering likely needed for dynamic calendar content.
+# Original URL: http://www.kristallisport.fi/
+# Event page: http://www.kristallisport.fi/ryhmaliikunta/
+# Confidence: 85%
+
+id: kristallisport-fi-ryhmaliikunta
+name: Kuntokeskus Kristalli Sport
+url: http://www.kristallisport.fi/ryhmaliikunta/
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a 'KRISTALLI SPORTIN RYHMÄLIIKUNTAKALENTERI'
+    (group exercise calendar) heading indicating events/classes. The /ryhmaliikunta/
+    page likely contains the calendar. No visible iCal feed or API endpoints detected.
+    JavaScript rendering likely needed for dynamic calendar content.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

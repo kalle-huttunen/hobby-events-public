@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Events are linked via external booking system (VaraaHeti). The main site has 'Treenit' (Training) section with links to event calendar on VaraaHeti platform. No direct iCal or API endpoints visible on the TFW site itself.
+# Original URL: https://www.tfwlappeenranta.fi
+# Event page: https://www.varaaheti.fi/geneticmaximum/fi/class/11255
+# Confidence: 70%
+
+id: varaaheti-fi-geneticmaximum-fi-class-11255
+name: TFW Lappeenranta
+url: https://www.varaaheti.fi/geneticmaximum/fi/class/11255
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Events are linked via external booking
+    system (VaraaHeti). The main site has 'Treenit' (Training) section with links
+    to event calendar on VaraaHeti platform. No direct iCal or API endpoints visible
+    on the TFW site itself.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

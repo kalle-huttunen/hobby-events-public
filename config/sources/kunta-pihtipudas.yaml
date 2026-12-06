@@ -1,0 +1,17 @@
+# pihtipudas — municipal event calendar (iCal feed)
+
+id: kunta-pihtipudas
+name: Pihtipudas tapahtumat
+url: https://pihtipudas.fi/tapahtumat/?ical=1
+fetch:
+  method: ical
+extract:
+  method: ical
+location:
+  default_city: Pihtipudas
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- culture
+- municipality

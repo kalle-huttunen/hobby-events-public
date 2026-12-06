@@ -1,0 +1,260 @@
+# Finland — country configuration for locale-specific pipeline behavior
+
+id: finland
+name: Finland
+languages: [fi, en, sv]
+timezone: Europe/Helsinki
+currency: EUR
+country_codes: [fi]  # For geocoding
+
+# Full-text search: the PostgreSQL text search configuration that stems this
+# country's events and the search text matched against them.
+fts_config: finnish
+
+# Discovery patterns
+discovery:
+  date_patterns:
+    - '\d{1,2}\.\d{1,2}\.(?:202[5-9])?'    # 15.6.2026 or 15.6.
+    - '202[5-9]-\d{2}-\d{2}'                 # 2026-06-15
+
+  event_paths:
+    - /tapahtumat
+    - /tapahtumat/
+    - /events
+    - /events/
+    - /ajankohtaista
+    - /ajankohtaista/
+    - /kalenteri
+    - /kalenteri/
+    - /calendar
+    - /kurssit
+    - /leirit
+    - /ohjelma
+    - /kilpailut
+    - /treenit
+    - /treenikalenteri
+    - /tapahtumakalenteri
+    - /tapahtumakalenteri/
+
+  municipality_domains:
+    - "www.{name}.fi"
+    - "{name}.fi"
+
+  # PRH YTJ API for finding registered associations (yhdistys ry)
+  business_register_api: "https://avoindata.prh.fi/opendata-ytj-api/v3/companies"
+
+  # Additional Finnish hobby search terms
+  hobby_search_terms:
+    martial_arts: [kamppailulaji, kamppailu, MMA, judo, karate, nyrkkeily, paini]
+    dance: [tanssi, tanssiseura, tanssikoulu]
+    sports: [urheiluseura, liikuntaseura, palloiluseura]
+    music: [musiikkiseura, orkesteri, kuoro, musiikkiopisto]
+    outdoor: [retkeilyseura, partio, suunnistusseura, melontaseura]
+
+# Date parsing
+months:
+  tammikuu: 1
+  helmikuu: 2
+  maaliskuu: 3
+  huhtikuu: 4
+  toukokuu: 5
+  kesäkuu: 6
+  heinäkuu: 7
+  elokuu: 8
+  syyskuu: 9
+  lokakuu: 10
+  marraskuu: 11
+  joulukuu: 12
+  tammi: 1
+  helmi: 2
+  maalis: 3
+  huhti: 4
+  touko: 5
+  kesä: 6
+  heinä: 7
+  elo: 8
+  syys: 9
+  loka: 10
+  marras: 11
+  joulu: 12
+
+# City normalization
+city_variants:
+  Helsinki: [hki, helsingfors]
+  Turku: [tku, åbo]
+  Tampere: [tre, tammerfors]
+  Oulu: [uleåborg]
+  Kuopio: [kpo]
+
+# Category keywords (Finnish + English)
+category_keywords:
+  martial_arts:
+    - kamppailulaji
+    - kamppailu
+    - bjj
+    - judo
+    - karate
+    - mma
+    - nyrkkeily
+    - boxing
+    - taekwondo
+    - wrestling
+    - paini
+    - kickboxing
+    - muay thai
+    - kung fu
+    - aikido
+    - kendo
+    - gladiator
+    - martial
+  dance:
+    - tanssi
+    - dance
+    - baletti
+    - ballet
+    - salsa
+    - bachata
+    - street dance
+    - hip hop
+    - zumba
+  sports:
+    - urheilu
+    - sport
+    - jalkapallo
+    - football
+    - soccer
+    - jääkiekko
+    - hockey
+    - koripallo
+    - basketball
+    - lentopallo
+    - volleyball
+    - tennis
+    - sulkapallo
+    - badminton
+    - yleisurheilu
+    - athletics
+    - uinti
+    - swimming
+    - juoksu
+    - running
+    - pyöräily
+    - cycling
+    - kiipeily
+    - climbing
+    - crossfit
+    - kuntosali
+    - gym
+    - fitness
+  music:
+    - musiikki
+    - music
+    - konsertti
+    - concert
+    - bändi
+    - band
+    - kuoro
+    - choir
+    - orkesteri
+    - orchestra
+    - kitara
+    - guitar
+    - piano
+    - laulu
+    - singing
+    - soitto
+  art:
+    - taide
+    - maalaus
+    - painting
+    - piirustus
+    - drawing
+    - näyttely
+    - exhibition
+    - galleria
+    - gallery
+    - valokuvaus
+    - photography
+    - keramiikka
+    - ceramics
+  crafts:
+    - käsityö
+    - craft
+    - neulonta
+    - knitting
+    - ompelu
+    - sewing
+    - puutyö
+    - woodwork
+    - nikkarointi
+  outdoor:
+    - ulkoilu
+    - outdoor
+    - retkeily
+    - hiking
+    - patikointi
+    - melonta
+    - canoeing
+    - kayaking
+    - kalastus
+    - fishing
+    - luonto
+    - nature
+    - partio
+    - scout
+  gaming:
+    - pelaaminen
+    - gaming
+    - lautapeli
+    - board game
+    - videopelit
+    - esports
+    - roolipeli
+    - rpg
+  tech:
+    - teknologia
+    - tech
+    - ohjelmointi
+    - programming
+    - coding
+    - robotiikka
+    - robotics
+    - elektroniikka
+    - maker
+    - hackathon
+  cooking:
+    - ruoanlaitto
+    - cooking
+    - leivonta
+    - baking
+    - kokki
+    - chef
+    - viini
+    - wine
+    - maistelu
+    - tasting
+  wellness:
+    - hyvinvointi
+    - wellness
+    - jooga
+    - yoga
+    - pilates
+    - meditaatio
+    - meditation
+    - mindfulness
+  kids:
+    - lapset
+    - kids
+    - children
+    - nuoret
+    - youth
+    - junior
+    - perheleiri
+    - family camp
+    - taapero
+    - vauva
+
+# LLM prompt context
+llm:
+  site_description: "Finnish"
+  geocode_suffix: "Finland"

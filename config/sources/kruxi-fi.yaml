@@ -1,0 +1,25 @@
+# Auto-discovered from federation
+# Site has a heading 'Tulevat kerhon tapahtumat' (Upcoming club events) indicating events are listed on the main page. No dedicated events page URL found, no iCal feed or API visible. Events appear to be listed directly on the homepage.
+# Original URL: http://www.kruxi.fi
+# Confidence: 85%
+
+id: kruxi-fi
+name: Lounais-Suomen Kiipeilykerho Kruxi ry
+url: http://www.kruxi.fi
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a heading 'Tulevat kerhon tapahtumat'
+    (Upcoming club events) indicating events are listed on the main page. No dedicated
+    events page URL found, no iCal feed or API visible. Events appear to be listed
+    directly on the homepage.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

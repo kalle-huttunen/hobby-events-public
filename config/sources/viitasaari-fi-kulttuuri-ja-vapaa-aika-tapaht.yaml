@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Swimming hall page references event calendar. Main event calendar found at tapahtumakalenteri URL. No direct iCal or API endpoints visible on this page, but the tapahtumakalenteri link suggests a dedicated calendar page exists.
+# Original URL: https://viitasaari.fi/kulttuuri-ja-vapaa-aika/simmari/
+# Event page: https://viitasaari.fi/kulttuuri-ja-vapaa-aika/tapahtumakalenteri/
+# Confidence: 75%
+
+id: viitasaari-fi-kulttuuri-ja-vapaa-aika-tapaht
+name: Simmarin kuntosali
+url: https://viitasaari.fi/kulttuuri-ja-vapaa-aika/tapahtumakalenteri/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Swimming hall page references event calendar.
+    Main event calendar found at tapahtumakalenteri URL. No direct iCal or API endpoints
+    visible on this page, but the tapahtumakalenteri link suggests a dedicated calendar
+    page exists.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

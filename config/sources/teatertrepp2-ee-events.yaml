@@ -1,0 +1,23 @@
+# Auto-discovered from business_register (platform: wordpress)
+# Original URL: https://www.teatertrepp2.ee
+# Probe: http_with_dates
+
+id: teatertrepp2-ee-events
+name: MTÜ Teater TREPP/2
+url: https://teatertrepp2.ee/events
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: smart
+  hint: This is a art organization. Events listing page.
+location:
+  default_city: Põhja-Tallinna
+  geocode: true
+  country: estonia
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- art
+- seed_business_register
+- estonia

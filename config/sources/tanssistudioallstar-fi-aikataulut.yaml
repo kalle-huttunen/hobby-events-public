@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Dance studio with multiple event-related pages. 'Aikataulut' (schedules) appears to be the main events/classes page. 'Ajankohtaista' (news/current) also lists specific events like dance performances (12/1/2025 show). No iCal or API endpoints detected. Content appears to be server-rendered.
+# Original URL: https://www.tanssistudioallstar.fi/
+# Event page: https://www.tanssistudioallstar.fi/aikataulut
+# Confidence: 85%
+
+id: tanssistudioallstar-fi-aikataulut
+name: All-Star Tanssistudio
+url: https://www.tanssistudioallstar.fi/aikataulut
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a dance organization. Dance studio with multiple event-related pages.
+    'Aikataulut' (schedules) appears to be the main events/classes page. 'Ajankohtaista'
+    (news/current) also lists specific events like dance performances (12/1/2025 show).
+    No iCal or API endpoints detected. Content appears to be server-rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_lipas

@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Site has a dedicated 'Tapahtumakalenteri' (Event Calendar) page linked from homepage. No iCal or API endpoints visible in page content. Content appears to be server-rendered HTML.
+# Original URL: https://liikuntakeskuslykke.fi/
+# Event page: https://liikuntakeskuslykke.fi/fi-fi/article/etusivu/tapahtumakalenteri/113/
+# Confidence: 85%
+
+id: liikuntakeskuslykke-fi-fi-fi-article-etusivu-tapahtum
+name: Liikuntakeskus LYKKE
+url: https://liikuntakeskuslykke.fi/fi-fi/article/etusivu/tapahtumakalenteri/113/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a dedicated 'Tapahtumakalenteri' (Event
+    Calendar) page linked from homepage. No iCal or API endpoints visible in page
+    content. Content appears to be server-rendered HTML.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

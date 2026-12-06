@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has an 'Ajankohtaista' (News/Current) section that lists upcoming activities and events. References to group classes, outdoor training schedule, and events like HYROX competition. No dedicated calendar page, iCal feed, or API found. Events appear to be listed as news items with some links to external scheduling pages (ulkotreenit.ole.fit).
+# Original URL: https://www.jokela.ole.fit/
+# Event page: https://www.jokela.ole.fit/ajankohtaista
+# Confidence: 65%
+
+id: jokela-ole-fit-ajankohtaista
+name: Fit Jokela
+url: https://www.jokela.ole.fit/ajankohtaista
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has an 'Ajankohtaista' (News/Current)
+    section that lists upcoming activities and events. References to group classes,
+    outdoor training schedule, and events like HYROX competition. No dedicated calendar
+    page, iCal feed, or API found. Events appear to be listed as news items with some
+    links to external scheduling pages (ulkotreenit.ole.fit).
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

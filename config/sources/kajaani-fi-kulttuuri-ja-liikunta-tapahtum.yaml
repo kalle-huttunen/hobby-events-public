@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Kajaani city website has a dedicated 'Tapahtumat' (Events) page under the Kulttuuri ja liikunta (Culture and Sports) section. The page appears to be a standard list/calendar view. No iCal feed or API endpoint visible in the provided content. The page likely requires HTTP fetch and LLM extraction to parse event details.
+# Original URL: http://www.kajaani.fi/
+# Event page: https://kajaani.fi/kulttuuri-ja-liikunta/tapahtumat/
+# Confidence: 85%
+
+id: kajaani-fi-kulttuuri-ja-liikunta-tapahtum
+name: Kajaanihallin kuntosali
+url: https://kajaani.fi/kulttuuri-ja-liikunta/tapahtumat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Kajaani city website has a dedicated 'Tapahtumat'
+    (Events) page under the Kulttuuri ja liikunta (Culture and Sports) section. The
+    page appears to be a standard list/calendar view. No iCal feed or API endpoint
+    visible in the provided content. The page likely requires HTTP fetch and LLM extraction
+    to parse event details.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

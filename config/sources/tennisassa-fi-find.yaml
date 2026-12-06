@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Site has a link to 'Kilpailukalenteri Tennisässässä' (competition calendar in TennisAssa), which is an external service. The main site itself (talitaivallahti.fi) shows services like court booking and league participation but no dedicated events page. Events are managed through the external TennisAssa platform.
+# Original URL: https://talitaivallahti.fi/
+# Event page: https://www.tennisassa.fi/find?Q=hvs&DateFilterType=0&StartDate=2021-07-28&EndDate=2022-08-11&page=1&Distance=15
+# Confidence: 60%
+
+id: tennisassa-fi-find
+name: Talin Tenniskeskus / Kuntosali
+url: https://www.tennisassa.fi/find?Q=hvs&DateFilterType=0&StartDate=2021-07-28&EndDate=2022-08-11&page=1&Distance=15
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a link to 'Kilpailukalenteri Tennisässässä'
+    (competition calendar in TennisAssa), which is an external service. The main site
+    itself (talitaivallahti.fi) shows services like court booking and league participation
+    but no dedicated events page. Events are managed through the external TennisAssa
+    platform.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

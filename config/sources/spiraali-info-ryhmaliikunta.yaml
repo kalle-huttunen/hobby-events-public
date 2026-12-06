@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Sports facility (gym, badminton, padel, group fitness) with group exercise schedule linked from navigation. Page mentions 'Ajankohtaista' (current/news) section with events. Schedule accessible via group fitness page anchor. No direct iCal or API feed detected.
+# Original URL: https://www.spiraali.info
+# Event page: https://www.spiraali.info/ryhmaliikunta#aikataulu
+# Confidence: 70%
+
+id: spiraali-info-ryhmaliikunta
+name: Liikuntakeskus Spiraalin kuntoilutilat
+url: https://www.spiraali.info/ryhmaliikunta#aikataulu
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Sports facility (gym, badminton, padel, group
+    fitness) with group exercise schedule linked from navigation. Page mentions 'Ajankohtaista'
+    (current/news) section with events. Schedule accessible via group fitness page
+    anchor. No direct iCal or API feed detected.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

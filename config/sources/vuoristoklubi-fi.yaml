@@ -1,0 +1,22 @@
+# Auto-discovered from federation
+# Found iCal feed link
+# Original URL: https://vuoristoklubi.fi
+# Confidence: 95%
+
+id: vuoristoklubi-fi
+name: Rovaniemen vuoristoklubi ry
+url: https://vuoristoklubi.fi
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_federation

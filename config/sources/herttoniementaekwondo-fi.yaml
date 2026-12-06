@@ -1,0 +1,27 @@
+# Auto-discovered from lipas
+# Navigation menu references 'Harjoituskalenteri' (exercise calendar) multiple times linking to the main domain. The site appears to be a taekwondo club with classes/groups, suggesting a calendar exists. Needs JavaScript rendering to confirm calendar content and structure.
+# Original URL: https://www.stu.fi/fi/index.php/herttoniemen-taekwondo
+# Event page: https://www.herttoniementaekwondo.fi
+# Confidence: 75%
+
+id: herttoniementaekwondo-fi
+name: Herttoniemi Taekwondo / Kamppailulajien sali
+url: https://www.herttoniementaekwondo.fi
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a martial_arts organization. Navigation menu references 'Harjoituskalenteri'
+    (exercise calendar) multiple times linking to the main domain. The site appears
+    to be a taekwondo club with classes/groups, suggesting a calendar exists. Needs
+    JavaScript rendering to confirm calendar content and structure.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- martial_arts
+- seed_lipas

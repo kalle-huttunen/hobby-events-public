@@ -1,0 +1,22 @@
+# Auto-discovered from lipas
+# Found iCal feed link
+# Original URL: http://www.jyvaskylantanssiopisto.org/opetus/opetuspaikat/
+# Confidence: 95%
+
+id: jyvaskylantanssiopisto-org-opetus-opetuspaikat
+name: Jyväskylän tanssiopiston sali, Vapaudenkatu
+url: http://www.jyvaskylantanssiopisto.org/opetus/opetuspaikat/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a dance organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- dance
+- seed_lipas

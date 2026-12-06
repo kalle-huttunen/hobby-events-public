@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Sports organization (Kiimingin Urheilijat ry) with various sports activities. Found course/class listings for HYROX and registration page. Main events appear to be group fitness classes, children's sports, and team sports. No calendar view or iCal feed visible. Content appears to be static HTML without JavaScript rendering.
+# Original URL: http://www.kiimu.fi/
+# Confidence: 65%
+
+id: kiimu-fi
+name: Liikuntakeskus Kimmoke
+url: http://www.kiimu.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Sports organization (Kiimingin Urheilijat ry)
+    with various sports activities. Found course/class listings for HYROX and registration
+    page. Main events appear to be group fitness classes, children's sports, and team
+    sports. No calendar view or iCal feed visible. Content appears to be static HTML
+    without JavaScript rendering.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

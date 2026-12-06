@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Current page is about indoor sports (Sisäliikunta) services. Found 'Tapahtumat' (Events) link in navigation that points to a dedicated events page. The events page URL is likely where upcoming events, classes, and activities are listed.
+# Original URL: https://www.petajavesi.fi/vapaa-aika-ja-kulttuuri/vapaa-ajan-palvelut2017/sisaliikunta
+# Event page: https://www.petajavesi.fi/vapaa-aika-ja-kulttuuri/tapahtumat
+# Confidence: 75%
+
+id: petajavesi-fi-vapaa-aika-ja-kulttuuri-tapaht
+name: Toimintakeskuksen kuntosali
+url: https://www.petajavesi.fi/vapaa-aika-ja-kulttuuri/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Current page is about indoor sports (Sisäliikunta)
+    services. Found 'Tapahtumat' (Events) link in navigation that points to a dedicated
+    events page. The events page URL is likely where upcoming events, classes, and
+    activities are listed.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

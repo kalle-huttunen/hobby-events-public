@@ -1,0 +1,25 @@
+# Auto-discovered from lipas
+# Site has multiple course/training pages for climbing center locations (Nekala and Lielahti) with different course offerings for adults, children and youth. Navigation shows 'Kurssit' (Courses) links but no iCal or API feeds visible. Content appears to be static HTML pages, not JavaScript-rendered.
+# Original URL: http://www.tampereenkiipeilykeskus.fi
+# Confidence: 85%
+
+id: tampereenkiipeilykeskus-fi
+name: Tampereen kiipeilykeskus Nekala
+url: http://www.tampereenkiipeilykeskus.fi
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Site has multiple course/training pages for
+    climbing center locations (Nekala and Lielahti) with different course offerings
+    for adults, children and youth. Navigation shows 'Kurssit' (Courses) links but
+    no iCal or API feeds visible. Content appears to be static HTML pages, not JavaScript-rendered.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

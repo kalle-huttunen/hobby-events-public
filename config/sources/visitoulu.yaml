@@ -1,0 +1,26 @@
+# VisitOulu — city/regional event portal
+# May need Playwright if JS-rendered
+
+id: visitoulu
+name: "VisitOulu"
+url: "https://visitoulu.fi/tapahtumat"
+
+fetch:
+  method: playwright
+  wait_selector: "main, [class*='event'], [class*='card'], article"
+
+extract:
+  method: llm
+  hint: "City/regional event listing. Extract all upcoming events with dates, venues, and descriptions."
+  css_selector: "article, .event-item, .entry-content, main, [class*='event']"
+
+location:
+  default_city: "Oulu"
+  geocode: true
+
+schedule: "0 8 * * 1"
+enabled: true
+tags:
+  - culture
+  - city_portal
+  - oulu

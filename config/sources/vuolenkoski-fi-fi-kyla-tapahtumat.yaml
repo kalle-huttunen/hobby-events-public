@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Village community website with events section ('tapahtumat'). Contains upcoming community events like work activities and church services. No iCal feed or API detected. Events appear to be listed on main page and in dedicated tapahtumat section.
+# Original URL: http://www.vuolenkoski.fi/
+# Event page: http://www.vuolenkoski.fi/fi/kyla/tapahtumat
+# Confidence: 75%
+
+id: vuolenkoski-fi-fi-kyla-tapahtumat
+name: Vuolenkosken seuratalon sali
+url: http://www.vuolenkoski.fi/fi/kyla/tapahtumat
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a sports organization. Village community website with events section
+    ('tapahtumat'). Contains upcoming community events like work activities and church
+    services. No iCal feed or API detected. Events appear to be listed on main page
+    and in dedicated tapahtumat section.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- sports
+- seed_lipas

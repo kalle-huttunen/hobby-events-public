@@ -1,0 +1,22 @@
+# Auto-discovered from federation
+# Found iCal feed link
+# Original URL: https://www.fin5.fi/
+# Confidence: 95%
+
+id: fin5-fi
+name: Fin5-suunnistusviikko
+url: https://www.fin5.fi/
+fetch:
+  method: http
+  max_pages: 3
+extract:
+  method: llm
+  hint: This is a outdoor organization. Found iCal feed link
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 8 * * 1
+enabled: true
+tags:
+- outdoor
+- seed_federation

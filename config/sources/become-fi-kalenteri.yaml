@@ -1,0 +1,26 @@
+# Auto-discovered from lipas
+# Fitness center (Become) with explicit 'Varaa paikka' (Book a spot) link pointing to /kalenteri/ (calendar page). Calendar likely requires JavaScript rendering. No visible iCal or API endpoints on this page.
+# Original URL: http://www.become.fi/kuntosali/
+# Event page: https://www.become.fi/kalenteri/
+# Confidence: 85%
+
+id: become-fi-kalenteri
+name: Become Kivenlahti / Kuntosali
+url: https://www.become.fi/kalenteri/
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Fitness center (Become) with explicit 'Varaa
+    paikka' (Book a spot) link pointing to /kalenteri/ (calendar page). Calendar likely
+    requires JavaScript rendering. No visible iCal or API endpoints on this page.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas

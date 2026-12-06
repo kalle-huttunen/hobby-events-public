@@ -1,0 +1,28 @@
+# Auto-discovered from lipas
+# Site has a dedicated event calendar at tapahtumat.loviisa.fi. The main page shows 'Tulevat tapahtumat' (Upcoming events) section and links to 'Tapahtumakalenteri' (Event calendar). The calendar appears to be a separate system requiring JavaScript rendering. No iCal feed or API endpoint is visible on the main page.
+# Original URL: http://www.loviisa.fi/
+# Event page: https://tapahtumat.loviisa.fi/fi-FI
+# Confidence: 85%
+
+id: tapahtumat-loviisa-fi-fi-FI
+name: Ruotsinpyhtään kirkonkylän kuntosali
+url: https://tapahtumat.loviisa.fi/fi-FI
+fetch:
+  method: playwright
+  max_pages: 3
+  wait_selector: main, [class*='event'], [class*='calendar']
+extract:
+  method: llm
+  hint: This is a sports organization. Site has a dedicated event calendar at tapahtumat.loviisa.fi.
+    The main page shows 'Tulevat tapahtumat' (Upcoming events) section and links to
+    'Tapahtumakalenteri' (Event calendar). The calendar appears to be a separate system
+    requiring JavaScript rendering. No iCal feed or API endpoint is visible on the
+    main page.
+location:
+  default_city: ''
+  geocode: true
+schedule: 0 7 * * *
+enabled: true
+tags:
+- sports
+- seed_lipas
