@@ -288,7 +288,7 @@ For a production deployment:
 
 ## How it was built
 
-Built with Claude Code as the coding agent, working to project rules, plans and reviews I wrote and approved. The prompt of the self-healing step (`src/events/healing/diagnoser.py`) points the agent to this README; the private version points to an internal rules file.
+Built with AI coding agents, working to architecture specs, project rules, plans, and code reviews I wrote and approved. The prompt of the self-healing step (`src/events/healing/diagnoser.py`) points its runtime diagnosis agent to this README; the private version points to an internal rules file.
 
 ## This repository
 
