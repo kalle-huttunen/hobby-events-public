@@ -189,3 +189,47 @@ async def test_skip_llm_when_no_dates(quality_gate, mock_llm):
     events = await smart.extract(_fetch(_truly_empty_html()), _config())
     assert len(events) == 0
     mock_llm.extract.assert_not_called()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("date_text", [
+    "15/06/2026",
+    "15. kesäkuuta 2026",
+    "15. juuni 2026",
+    "15. okt. 2026",
+    "15 June 2026",
+])
+async def test_llm_fallback_triggers_on_slash_and_month_name_dates(quality_gate, mock_llm, date_text):
+    """Pages with slash or month-name dates must reach the LLM fallback instead of returning empty."""
+    html = f"<html><body><div class='content'><p>Kesäleiri järjestetään {date_text} klo 18.</p></div></body></html>"
+    smart = _make_smart(quality_gate, llm=mock_llm)
+    events = await smart.extract(_fetch(html), _config())
+    assert len(events) == 1
+    mock_llm.extract.assert_called_once()
+
+
+@pytest.mark.asyncio
+async def test_skip_llm_on_plain_fractions_without_year(quality_gate, mock_llm):
+    """Support hours like 24/7 must not trigger LLM fallback on an undated page."""
+    html = "<html><body><p>Palvelemme 24/7 ympäri vuoden.</p></body></html>"
+    smart = _make_smart(quality_gate, llm=mock_llm)
+    events = await smart.extract(_fetch(html), _config())
+    assert events == []
+    mock_llm.extract.assert_not_called()
+
+
+def test_clean_html_scopes_slash_and_month_name_dates():
+    """clean_html keeps event blocks whose dates use slashes or month names."""
+    from events.extractors.html_clean import clean_html
+
+    filler = "<div><p>" + ("Seuran yleistä esittelytekstiä. " * 60) + "</p></div>"
+    cards = (
+        "<article><h2>Turnaus</h2><p>15/06/2026 klo 10 " + ("ottelu " * 25) + "</p></article>"
+        "<article><h2>Kesäleiri</h2><p>15. kesäkuuta 2026 " + ("leiri " * 25) + "</p></article>"
+        "<article><h2>Laager</h2><p>15. juuni 2026 " + ("trenn " * 25) + "</p></article>"
+    )
+    cleaned = clean_html(f"<html><body>{filler}{cards}</body></html>")
+    assert "Turnaus" in cleaned
+    assert "Kesäleiri" in cleaned
+    assert "Laager" in cleaned
+    assert "Seuran yleistä esittelytekstiä" not in cleaned

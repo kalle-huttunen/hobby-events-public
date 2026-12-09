@@ -1,47 +1,48 @@
-# Architecture — Hobby Events Finland
+# Architecture: Hobby Events
 
 ## Overview
 
-Event aggregation platform that collects hobby events from thousands of Finnish sources into a single searchable database. The system automatically discovers, classifies, onboards, and extracts events from websites, APIs, and calendar feeds across Finland.
+Multi-country event aggregation platform that collects hobby events from thousands of sources into a single searchable database. Country-specific behavior (date formats, month names, city aliases, category keywords, full-text search stemming, geocoding scope, and discovery seeds) is driven by YAML configs under `config/countries/`.
 
-**Current scale:** 1,227 source configs | 61 active sources | 4,739 events (2,617 future) | 50+ cities | 247 tests
+**Current scale:** 1,342 source configs (1,228 Finland, 114 Estonia) | 1,314 active sources | 76 deterministic free sources + 1,266 smart/LLM HTML sources | 617 tests
 
 ```
 Discovery Pipeline                    Event Pipeline                     Access Layer
 ──────────────────                    ──────────────                     ────────────
 
-Lipas API ─────┐                      YAML Config ──→ Fetcher ──→ Extractor
-Federation     │                         │              │            │
-  lists ───────┼─→ URL Pool ──→ Classify │    ┌─────────┤      ┌─────┤
-Municipality   │     2,262      (Haiku)  │    │ HTTP    │      │ LLM │
-  scan ────────┘   candidates    │       │    │ Playwright     │ iCal│   REST API
-                                 │       │    │ API     │      │ JSON│   (/api/v1)
-                         ┌───────┘       │    │ iCal    │      │ map │      │
-                         │               │    └─────────┘      └─────┘      │
-                    Onboard              │         │                │     Browser UI
-                    (auto-generate       │         ▼                │     (localhost:8000)
-                     YAML configs)       │    Raw Events            │
-                         │               │         │                │
-                         ▼               │         ▼                │
-                    config/sources/      │    Normalize              │
-                    *.yaml (1,219)       │    (dates, cities,       │
-                                         │     categories)          │
-                                         │         │                │
-                                         │         ▼                │
-                                         │    Geocode               │
-                                         │    (Nominatim + cache)   │
-                                         │         │                │
-                                         │         ▼                │
-                                         │    Deduplicate           │
-                                         │    (exact + fuzzy +      │
-                                         │     embedding)           │
-                                         │         │                │
-                                         │         ▼                │
-                                         │    PostgreSQL + PostGIS  │
+Country seeds ──┐                     YAML Config ──→ Fetcher ──→ Extractor
+Federation      │                        │              │            │
+  lists ────────┼─→ URL Pool ──→ Classify│    ┌─────────┤      ┌─────┤
+Registers &     │   (per country, (Haiku)│    │ HTTP    │      │Smart│
+municipality    │    5K-15K URLs)   │    │    │ Playwright     │ iCal│   REST API
+  scan ─────────┘                   │    │    │ API     │      │ JSON│   (/api/v1)
+                          ┌─────────┘    │    │ iCal    │      │ map │      │
+                          │              │    └─────────┘      │JSON-│      │
+                     Probe & Onboard     │         │           │ LD  │   Browser UI
+                     (auto-generate      │         ▼           └─────┘   (localhost:8000)
+                      YAML + dry-run)    │    Raw Events
+                          │              │         │
+                          ▼              │         ▼
+                     config/sources/     │    Normalize
+                     *.yaml (1,342)      │    (dates, cities,
+                                         │     categories, tz)
+                                         │         │
+                                         │         ▼
+                                         │    Geocode
+                                         │    (Nominatim + cache,
+                                         │     country-scoped)
+                                         │         │
+                                         │         ▼
+                                         │    Deduplicate
+                                         │    (exact + fuzzy +
+                                         │     embedding)
+                                         │         │
+                                         │         ▼
+                                         │    PostgreSQL + PostGIS
                                          │    (events, geocode_cache,
-                                         │     source_runs,         │
-                                         │     source_inventory,    │
-                                         │     page_hashes)         │
+                                         │     source_runs,
+                                         │     source_inventory,
+                                         │     page_hashes)
 ```
 
 ---
@@ -51,72 +52,104 @@ Municipality   │     2,262      (Haiku)  │    │ HTTP    │      │ LLM �
 ```
 hobby-events/
 ├── config/
-│   ├── sources/                 # 1,227 YAML adapter configs (one per source)
-│   │   ├── helsinki-linkedevents.yaml    # API source
-│   │   ├── suomisport.yaml              # API source (3,148 events)
-│   │   ├── kideapp.yaml                 # API source (867 events)
+│   ├── sources/                 # 1,342 YAML adapter configs (1,228 Finland, 114 Estonia)
+│   │   ├── helsinki-linkedevents.yaml    # REST API source (Finland)
+│   │   ├── suomisport.yaml              # REST API source (nationwide sports)
+│   │   ├── kideapp.yaml                 # REST API source (student/hobby tickets)
 │   │   ├── judoliitto.yaml              # iCal source
-│   │   ├── painiliitto.yaml             # HTTP+LLM source
-│   │   ├── kunta-*.yaml                 # 145 municipality configs
-│   │   ├── visit*.yaml                  # City/regional visit portals
-│   │   └── ... (900+ auto-discovered)
-│   ├── countries/               # Country-specific locale configs
-│   │   └── finland.yaml         # Finnish months, cities, keywords, paths
-│   └── discovery_state.json     # Discovery pipeline state (2,262 candidates)
+│   │   ├── ee-*.yaml                    # 114 Estonian municipality, federation, and club sources
+│   │   ├── kunta-*.yaml                 # Municipality event page configs
+│   │   └── ... (auto-discovered clubs, venues, and regional portals)
+│   ├── countries/               # Country-specific locale and discovery configs
+│   │   ├── finland.yaml         # Finnish months, cities, keywords, FTS, PRH/Lipas seeds
+│   │   └── estonia.yaml         # Estonian months, cities, keywords, FTS, municipality/curated seeds
+│   └── discovery_state.json     # Discovery candidate pool state
 │
 ├── src/events/
 │   ├── models.py                # Pydantic models: SourceConfig, RawEvent, NormalizedEvent
-│   ├── adapter.py               # AdapterRegistry: loads configs, runs pipeline per source
-│   ├── config.py                # Shared config: .env loading, get_dsn(), fetch tunables, model names, time_ago()
-│   ├── country.py               # CountryConfig model + YAML loader
-│   ├── cli.py                   # Typer CLI: run, status, sources, serve, discover, validate
+│   ├── adapter.py               # AdapterRegistry: batched fetch/extract, serial normalize/dedup/store
+│   ├── config.py                # Shared config: .env loading, get_dsn(), fetch tunables, user_agent()
+│   ├── country.py               # CountryConfig model + cached YAML loader
+│   ├── cli.py                   # Typer CLI: run, status, sources, serve, discover, heal, outreach, validate
 │   ├── api.py                   # FastAPI REST API + browser UI
-│   ├── db.py                    # PostgreSQL + PostGIS (asyncpg)
-│   ├── maintenance.py           # Source health checker + chronic failure detection
-│   ├── config_generator.py      # Auto-generate YAML from URLs
+│   ├── db.py                    # PostgreSQL + PostGIS + pgvector (asyncpg)
+│   ├── maintenance.py           # Source health checker + error categorization
+│   ├── config_generator.py      # Starter YAML generator from a URL
 │   │
 │   ├── fetchers/                # Layer 1: Get raw content
 │   │   ├── base.py              # FetchResult dataclass + Fetcher protocol
-│   │   ├── gate.py              # Request gate: robots.txt, per-host delay, retries
+│   │   ├── gate.py              # Request gate: robots.txt (protego), per-host delay, retries
 │   │   ├── http.py              # Static HTML (pagination: next_link, page_param)
 │   │   ├── playwright.py        # JS-rendered pages (wait_selector, scroll)
 │   │   ├── api.py               # REST APIs (cursor + page_param pagination)
 │   │   └── ical.py              # iCal/webcal feeds
 │   │
 │   ├── extractors/              # Layer 2: Parse content → RawEvent[]
-│   │   ├── llm.py               # Claude-based extraction (Haiku 5.5 by default)
+│   │   ├── smart.py             # Cost-tiered cascade: JSON-LD → CSS template → auto-CSS → Haiku
+│   │   ├── jsonld.py            # Schema.org Event JSON-LD extraction (free)
+│   │   ├── css_template.py      # Configured CSS container + field selector extraction (free)
+│   │   ├── quality.py           # QualityGate validating Stages 1–3 before short-circuiting
+│   │   ├── html_clean.py        # Noise stripping + country-aware date DOM scoping
+│   │   ├── llm.py               # Claude Haiku extraction with unscoped retry on scoping loss
 │   │   ├── ical.py              # iCal VEVENT parsing, recurring events expanded 90 days ahead (free)
 │   │   └── json_map.py          # API field mapping with dot notation (free)
 │   │
 │   ├── pipeline/                # Layer 3: RawEvent → NormalizedEvent
-│   │   ├── normalize.py         # Dates, cities, categories, prices
-│   │   ├── dedup.py             # 3-stage: exact key + fuzzy Jaccard + embedding
-│   │   └── geocode.py           # Nominatim with DB cache + rate limiting (country-aware)
+│   │   ├── normalize.py         # Country-aware dates, timezone wall-clock conversion, cities, categories
+│   │   ├── dedup.py             # 3-stage: exact key + fuzzy Jaccard + pgvector embedding
+│   │   └── geocode.py           # Nominatim with DB cache, 1.1 s limiter, country YAML lookup, user_agent()
 │   │
 │   ├── discovery/               # Layer 0: Find sources automatically
 │   │   ├── models.py            # URLCandidate, ClassificationResult, OnboardingResult
-│   │   ├── seeds.py             # Lipas API, federation member lists
+│   │   ├── seeds.py             # COUNTRY_SEEDS registry (Lipas, federations, registers, search)
 │   │   ├── classifier.py        # Haiku-based site classification
-│   │   ├── prober.py            # Site probing: API, iCal, WP REST, platform detection
-│   │   ├── onboarder.py         # Auto-generate configs + validate (uses prober)
+│   │   ├── prober.py            # Site probing: API, iCal, JSON-LD, WP REST, platform detection
+│   │   ├── onboarder.py         # Auto-generate configs + dry-run validation
 │   │   └── orchestrator.py      # Full pipeline: seed → classify → onboard
+│   │
+│   ├── expansion/               # Municipality & regional coverage helpers
+│   │   └── municipality_scanner.py
+│   │
+│   ├── healing/                 # Layer 5: Self-healing broken sources
+│   │   ├── models.py            # FailureDiagnosis, HealAttempt, HealResult
+│   │   ├── detector.py          # Chronic healable-failure detection
+│   │   ├── diagnoser.py         # Headless Claude diagnosis against live HTML
+│   │   ├── validator.py         # Dry-run verification of proposed YAML patch
+│   │   └── healer.py            # Orchestrator with .yaml.bak backup + heal_log recording
+│   │
+│   ├── outreach/                # Structured feed & API outreach workflow
+│   │   ├── models.py            # ContactCandidate, OutreachMessage, ReplyAction
+│   │   ├── researcher.py        # Organization contact discovery
+│   │   ├── drafter.py           # Feed/API request drafting
+│   │   ├── mailer.py            # Outbound delivery adapter
+│   │   └── reply_processor.py   # Inbound feed URL extraction
 │   │
 │   └── static/
 │       └── index.html           # Event browser UI (single page, click-to-expand)
 │
-├── tests/
-│   ├── test_pipeline.py         # Normalization, dedup, price parsing (19 tests)
-│   ├── test_extractors.py       # json_map, iCal extraction (12 tests)
-│   ├── test_fetchers.py         # HTTP, API, iCal fetchers (7 tests)
-│   └── test_discovery.py        # Prober, onboarder, classification (12 tests)
+├── tests/                       # 24 test modules (617 tests)
+│   ├── test_adapter.py          # Batching, page hashes, error recording, geocode cache flush
+│   ├── test_api.py              # FastAPI search, FTS, spatial, source endpoints
+│   ├── test_country.py          # Country YAML schema, FTS validation, yearless_past_days
+│   ├── test_db.py               # PostGIS + FTS + dedup storage integration
+│   ├── test_discovery.py        # Prober, onboarder, classification, Estonia discovery
+│   ├── test_gate.py             # RFC 9309 robots.txt, per-host rate limits, retry backoff
+│   ├── test_healing.py          # Detector, diagnoser, validator, healer workflow
+│   ├── test_llm_extractor.py    # Streaming/block parsing, unscoped retry, LlmError handling
+│   ├── test_outreach.py         # Outreach researcher, drafter, reply processing
+│   ├── test_pipeline.py         # Dates, time ranges, rollover, locale isolation, geocoder, dedup
+│   ├── test_smart_extractor.py  # Cascade order, QualityGate, slash & month-name date detection
+│   └── ... (13 additional extractor, CLI, config, and maintenance suites)
 │
 ├── docs/
 │   ├── ARCHITECTURE.md          # This file
-│   ├── AUTONOMOUS_EXPANSION.md  # Full autonomous expansion design (5 phases)
-│   ├── COUNTRY_EXPANSION_PLAN.md # Country config system design
-│   └── discovery/
-│       ├── DISCOVERY_PIPELINE.md
-│       └── SOURCE_DISCOVERY_STRATEGY.md  # Source taxonomy + outreach strategy
+│   ├── diagrams/                # Pipeline, smart cascade, and discovery SVG diagrams
+│   ├── discovery/               # Discovery pipeline & source strategy docs
+│   ├── extractors/              # Smart & LLM extraction deep dives
+│   ├── healing/                 # Self-healing architecture
+│   ├── outreach/                # Outreach design doc
+│   ├── pipeline/                # Normalization, dedup, and geocoding docs
+│   └── sources/                 # Adding sources & YAML config reference
 │
 ├── deploy/
 │   ├── events-api.service       # systemd: REST API server
@@ -125,8 +158,8 @@ hobby-events/
 │
 ├── Dockerfile                   # Python 3.12 + Playwright
 ├── docker-compose.yaml          # PostgreSQL + PostGIS + pgvector
-├── pyproject.toml               # Python 3.12+, 20 dependencies
-└── .env                         # ANTHROPIC_API_KEY, DATABASE_URL
+├── pyproject.toml               # Python 3.12+ dependencies and CLI entrypoint
+└── .env.example                 # ANTHROPIC_API_KEY, DATABASE_URL, EVENTS_CONTACT, tunables
 ```
 
 ---
@@ -169,30 +202,34 @@ tags: [sports, nationwide, platform]
 ```
 SourceConfig
     │
-    ├─ api    → ApiFetcher    → JsonMapExtractor  ─┐
-    ├─ ical   → IcalFetcher   → IcalExtractor     ├─→ RawEvent[]
-    ├─ http   → HttpFetcher   → LlmExtractor      │      │
-    └─ playwright → PlaywrightFetcher → LlmExtractor┘      │
-                                                           ▼
-                                                    normalize_event()
-                                                    (dates, cities, categories)
-                                                           │
-                                                           ▼
-                                                    geocode_event()
-                                                    (Nominatim + DB cache)
-                                                           │
-                                                           ▼
-                                                    dedup.check()
-                                                    Stage 1: exact key (SHA-256)
-                                                    Stage 2: fuzzy Jaccard (0.6 threshold)
-                                                    Stage 3: embedding cosine (pgvector, 0.85)
-                                                    (2 and 3: same day, same minute
-                                                     unless one is all-day)
-                                                           │
-                                                           ▼
-                                                    db.upsert_batch()
-                                                    (ON CONFLICT dedup_key DO UPDATE,
-                                                     one transaction per source)
+    ├─ api        → ApiFetcher        → JsonMapExtractor ──────────────────┐
+    ├─ ical       → IcalFetcher       → IcalExtractor ─────────────────────┼─→ RawEvent[]
+    ├─ http       → HttpFetcher       ─┐                                   │      │
+    └─ playwright → PlaywrightFetcher ─┴─→ SmartExtractor / LlmExtractor ──┘      │
+                                            ├─ 1. JsonLdExtractor  ─┐             │
+                                            ├─ 2. CssTemplate      ─┼─→ QualityGate
+                                            ├─ 3. Auto-CSS         ─┘    (pass → done)
+                                            └─ 4. LlmExtractor (if dates exist)   │
+                                                                                  ▼
+                                                                           normalize_event()
+                                                                           (dates, tz, cities, categories)
+                                                                                  │
+                                                                                  ▼
+                                                                           geocode_event()
+                                                                           (Nominatim + DB cache, country YAML)
+                                                                                  │
+                                                                                  ▼
+                                                                           dedup.check()
+                                                                           Stage 1: exact key (SHA-256)
+                                                                           Stage 2: fuzzy Jaccard (0.6 threshold)
+                                                                           Stage 3: embedding cosine (pgvector, 0.85)
+                                                                           (2 and 3: same day, same minute
+                                                                            unless one is all-day)
+                                                                                  │
+                                                                                  ▼
+                                                                           db.upsert_batch()
+                                                                           (ON CONFLICT dedup_key DO UPDATE,
+                                                                            one transaction per source)
 ```
 
 The exact key (Stage 1) is title, date, start time and city for an event with a start time, and title, date and city for an all-day event (`dedup_key_for` in `src/events/models.py`, since 2026-12-02). Two sessions of one title on one day in one city are two events; the same title at the same minute on the same day in the same city is one, from any source. Stage 2 (events of this run) and Stage 3 (stored events with an embedding, asked through `find_similar_events` with the date and time in the query) compare only events of the same city and local date that start at the same minute or of which one is all-day, so neither merges two sessions of a day or two occurrences of a weekly class. Rows stored before 2026-12-02 keep the key without the time until `events recompute-dedup-keys` has run; until then `Deduplicator._is_known` also counts a timed event as stored when its old-form key (`legacy_dedup_key`) is the key of a stored timed row, so nothing is stored twice, and a second session of such a row's title on its day, and an all-day listing of the same title and day, are held back as before. The keys are computed on the local wall clock: normalization converts a start with a zone to the source country's zone, so `starts_at` never carries one.
@@ -200,18 +237,19 @@ The exact key (Stage 1) is title, date, start time and city for an event with a 
 ### 3. Cost Optimization
 
 ```
-Page fetched (free)
+Page fetched (free, via RequestGate)
     │
-    ├─ Hash unchanged? → Skip (free) ← change detection
+    ├─ Hash unchanged? → Skip extraction (free, recorded as 0-event run)
     │
-    ├─ iCal source? → Parse directly (free)
+    ├─ API / iCal / JSON-LD source? → Deterministic parser (free)
     │
-    ├─ API source? → json_map (free)
-    │
-    └─ HTML source → LLM extraction (~$0.01/page with Haiku)
-                     ├─ Future events only (prompt optimization)
-                     ├─ CSS selector scoping (reduce tokens)
-                     └─ 8K char max for dry-runs
+    └─ HTML source (method: smart or llm)
+         ├─ Stages 1–3 (smart): JSON-LD → CSS template → auto-CSS
+         │    └─ Validated by QualityGate; passing result returns at zero LLM cost
+         ├─ Date guard (smart): skip LLM when page has 0 date matches (dotted, slash, ISO, month names)
+         └─ Stage 4: Claude Haiku (~$0.01/page)
+              ├─ Noise stripping + DOM scoping to date-containing blocks
+              └─ Unscoped retry when ≥5 dates appear on page and scoped pass returned ≤1 event
 ```
 
 ### 4. Concurrent Runs
@@ -298,36 +336,29 @@ Adding a new country = creating one YAML file. No code changes needed.
 ## Discovery Pipeline
 
 ```
-Seeds (free)                    Classify (Haiku, $0.0001/site)     Onboard (mostly free)
-────────────                    ──────────────────────────────     ─────────────────────
+Seeds (free, per country)       Classify (Haiku, $0.0001/site)     Onboard (mostly free)
+─────────────────────────       ──────────────────────────────     ─────────────────────
 
-Lipas API ──────┐               Fetch homepage                     Probe for API (free)
-(sports venues) │               Extract nav + meta                     │
-                │               Send to Haiku:                     Probe for iCal (free)
-Federation      ├─→ 2,262      "Has events?                           │
-member lists    │   URLs        Has both calendar                  Probe for WP REST (free)
-                │               AND news pages?"                       │
-Municipality    │                   │                              Check date regex (free)
-scan            │                   ├─ Yes (1,432) ──→ Onboard         │
-scan            │                   │                              Scan ALL event paths
-(from config)───┘                   └─ No (830)                    per site (/tapahtumat,
-                                                                   /ajankohtaista, /kalenteri)
+Lipas & curated ─┐              Fetch homepage                     Probe for API / WP REST (free)
+  portals        │              Extract nav + meta                     │
+                 │              Send to Haiku:                     Probe for iCal / JSON-LD (free)
+Federation       ├─→ 5K–15K    "Has upcoming events?                   │
+  member lists   │    URLs      Calendar and news URLs?"           Default HTML → method: smart
+                 │                  │                                  │
+Registers &      │                  ├─ Yes (~40%) ──→ Onboard      Scan configured event paths
+municipality     │                  │                              (/tapahtumat, /uritused, /events)
+  scan ──────────┘                  └─ No (~60%)                       │
+                                                                   Generate YAML + dry-run test
                                                                        │
-                                                                   Generate YAML config
-                                                                   per page with smart hints:
-                                                                   - calendar → "Event calendar"
-                                                                   - news → "Extract only upcoming events"
-                                                                   - courses → "Courses/classes page"
-                                                                       │
-                                                                   957 auto-enabled
+                                                                   1,342 configs (1,314 active)
 ```
 
 ### Key Discovery Patterns
 
-1. **Regional aggregators replace many individual sources** — one config for `tapahtumat.pohjois-karjala.fi` covers 13 municipalities
-2. **Platform clustering** — one vendor email (e.g. Eventz.today) unlocks all cities on that platform
-3. **Free extraction hierarchy** — always try: API → iCal → WP REST → regex → LLM (last resort)
-4. **Multi-page scanning** — sites often have events on both `/tapahtumat/` (calendar) AND `/ajankohtaista/` (news with camps/competitions)
+1. **Regional aggregators replace many individual sources:** one config for `tapahtumat.pohjois-karjala.fi` covers 13 municipalities.
+2. **Platform clustering:** one vendor integration or outreach agreement unlocks every city on that platform.
+3. **Free extraction hierarchy:** always try API → iCal → JSON-LD → CSS template → auto-CSS → LLM (last resort).
+4. **Multi-page scanning:** sites often publish events on both `/tapahtumat/` (calendar) and `/ajankohtaista/` (news with camps and competitions).
 
 ---
 
@@ -341,14 +372,16 @@ events run --scheduled               # Only run sources whose cron is due
 events run -j 10                     # Fetch and extract 10 sources at once (default 5)
 events run --dry-run                 # Extract without saving to DB
 
-# Monitoring
+# Monitoring & self-healing
 events status                        # Source health dashboard (last run stats)
-events sources                       # Full inventory (1,219 sources + stats)
+events sources                       # Full inventory (1,342 sources + stats)
 events list-sources                  # Simple table of all configs
-events validate                      # Validate all YAML configs
+events validate                      # Validate all source and country YAML configs
+events health                        # Detect chronic failures and silent sources
+events heal                          # Diagnose and dry-run self-healing patches
 
 # Discovery
-events discover seeds                # Collect seed URLs (Lipas + federations)
+events discover seeds                # Collect seed URLs for configured countries
 events discover classify --limit 500 # Classify candidates with Haiku
 events discover onboard --limit 200  # Auto-generate + test configs
 events discover run                  # Full pipeline: seed → classify → onboard
@@ -376,28 +409,27 @@ GET /api/v1/sources                # Source inventory with event stats
 
 ---
 
-## Active Free Sources (zero ongoing cost)
+## Source Inventory (1,342 YAML configs)
 
-| Source | Type | Events | Update Frequency |
-|--------|------|--------|-----------------|
-| SuomiSport | REST API | ~3,148 | Every 6 hours |
-| Helsinki LinkedEvents | REST API | ~2,680 | Every 4 hours |
-| Kide.app | REST API | ~867 | Every 6 hours |
-| 35 iCal feeds (municipalities, clubs) | iCal | ~850 | Daily/weekly |
-| 5 city visit portals (Playwright+LLM) | LLM | ~50 | Weekly |
-| 6 federation sources (HTTP+LLM) | LLM | ~80 | Weekly |
-| **Total active** | **61 sources** | **~4,739** | |
+### By Extraction Strategy
 
-## Pending Sources (need LLM credits to activate)
+| Extraction method | Configs | Active | Cost per run | Typical sources |
+|-------------------|---------|--------|--------------|-----------------|
+| `json_map` (REST API) | 7 | 4 | Free | SuomiSport, Helsinki LinkedEvents, Kide.app |
+| `ical` (.ics / webcal) | 58 | 41 | Free | Municipality, federation, and club calendar feeds |
+| `jsonld` (Schema.org Event) | 11 | 11 | Free | Event pages embedding structured JSON-LD |
+| `smart` (free cascade → Haiku) | 111 | 111 | Free → ~$0.01 | Newly onboarded Finnish and Estonian HTML pages |
+| `llm` (Claude Haiku with hash skip) | 1,155 | 1,147 | $0 unchanged / ~$0.01 changed | Unstructured club, venue, and municipal HTML pages |
+| **Total** | **1,342** | **1,314** | | **28 disabled (awaiting tuning or credentials)** |
 
-| Category | Count | Est. events | Est. cost (first run) |
-|----------|-------|-------------|----------------------|
-| Auto-discovered clubs/gyms | ~900 | ~2,000 | ~$9 |
-| Municipality event pages (HTTP+LLM) | ~125 | ~1,200 | ~$1.25 |
-| Regional visit portals | ~8 | ~300 | ~$0.50 |
-| **Total pending** | **~1,033** | **~3,500** | **~$10.75** |
+### By Country
 
-With change detection, subsequent runs cost ~$2-3/week (only re-extract pages that changed).
+| Country | Config file | Total sources | Active sources | FTS stemmer |
+|---------|-------------|---------------|----------------|-------------|
+| Finland | `config/countries/finland.yaml` | 1,228 | 1,201 | `finnish` |
+| Estonia | `config/countries/estonia.yaml` | 114 | 113 | `simple` |
+
+With MD5 page-hash change detection on `smart` and `llm` sources, unchanged pages skip extraction completely, keeping recurring runs across all 1,314 active sources to roughly $2–5 per sweep depending on how many HTML pages changed.
 
 ---
 

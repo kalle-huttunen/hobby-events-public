@@ -11,7 +11,7 @@ from anthropic.types import Message
 from events.config import NO_EFFORT_MODEL_PREFIXES, llm_effort, llm_max_tokens, llm_model
 from events.models import RawEvent, SourceConfig
 from events.fetchers.base import FetchResult
-from events.extractors.html_clean import clean_html, DATE_RE as _DATE_RE
+from events.extractors.html_clean import DATE_RE as _DATE_RE, build_date_re, clean_html
 
 logger = structlog.get_logger()
 
@@ -123,10 +123,15 @@ class LlmExtractor:
             return []
 
         # Count dates on the full page before any scoping
-        full_date_count = len(_DATE_RE.findall(fetch_result.content))
+        date_re = build_date_re(config.location.country) if config.location.country else _DATE_RE
+        full_date_count = len(date_re.findall(fetch_result.content))
 
         # Pre-process: strip noise, scope to dated elements
-        cleaned = clean_html(fetch_result.content, config.extract.css_selector)
+        cleaned = clean_html(
+            fetch_result.content,
+            config.extract.css_selector,
+            country_id=config.location.country,
+        )
 
         # Truncate if too large
         if len(cleaned) > self.max_html_chars:

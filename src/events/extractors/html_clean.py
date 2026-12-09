@@ -1,20 +1,56 @@
-"""Shared HTML cleaning — strips noise, scopes to date elements, normalizes whitespace."""
+"""Shared HTML cleaning: strips noise, scopes to date elements, normalizes whitespace."""
 
 from __future__ import annotations
 
 import re
 
+import structlog
+import yaml
 from bs4 import BeautifulSoup
 
-import structlog
+from events import country as country_mod
 
 logger = structlog.get_logger()
 
-# Date pattern used for scoping and coverage checks
-DATE_RE = re.compile(
-    r'\b\d{1,2}\.\d{1,2}\.(?:20\d{2})?\b'
-    r'|\b20\d{2}-\d{2}-\d{2}\b'
+_ENGLISH_MONTHS = (
+    "january", "february", "march", "april", "may", "june",
+    "july", "august", "september", "october", "november", "december",
+    "jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct", "nov", "dec",
 )
+
+
+def _collect_month_names(country_id: str | None = None) -> list[str]:
+    """Collect month names across country YAML configs plus English month names."""
+    names: set[str] = set(_ENGLISH_MONTHS)
+    if country_id:
+        try:
+            names.update(k.lower() for k in country_mod.load_country(country_id).months)
+        except (OSError, TypeError, ValueError, yaml.YAMLError):
+            pass
+    for path in sorted(country_mod.COUNTRY_DIR.glob("*.yaml")):
+        try:
+            names.update(k.lower() for k in country_mod.load_country(path.stem).months)
+        except (OSError, TypeError, ValueError, yaml.YAMLError):
+            continue
+    return sorted(names, key=len, reverse=True)
+
+
+def build_date_re(country_id: str | None = None) -> re.Pattern[str]:
+    """Compile a date detection regex covering dotted, slash, ISO, and month-name dates."""
+    months_alt = "|".join(re.escape(m) for m in _collect_month_names(country_id))
+    en_alt = "|".join(re.escape(m) for m in sorted(_ENGLISH_MONTHS, key=len, reverse=True))
+    return re.compile(
+        r"\b\d{1,2}\.\d{1,2}\.(?:20\d{2}\b|(?!\d))"
+        r"|\b\d{1,2}/\d{1,2}/20\d{2}\b"
+        r"|\b20\d{2}-\d{2}-\d{2}\b"
+        rf"|\b\d{{1,2}}(?:\.\s*|\s+)(?:{months_alt})\b\.?(?:\s+20\d{{2}}\b)?"
+        rf"|\b(?:{en_alt})\b\.?\s+\d{{1,2}}(?:,?\s+20\d{{2}}\b|\b)",
+        re.IGNORECASE,
+    )
+
+
+# Default date pattern used for scoping and coverage checks
+DATE_RE = build_date_re()
 
 # Attributes worth keeping for event extraction
 _KEEP_ATTRS = {"href", "src", "datetime", "alt"}
@@ -36,6 +72,7 @@ def clean_html(
     html: str,
     css_selector: str | None = None,
     scope_to_dates: bool = True,
+    country_id: str | None = None,
 ) -> str:
     """Strip non-content elements, attributes, and noise to minimize tokens.
 
@@ -69,7 +106,8 @@ def clean_html(
     # Scope to date-containing elements to minimize tokens
     body = soup.find("body") or soup
     if scope_to_dates:
-        result = _scope_to_dated_elements(body)
+        date_re = build_date_re(country_id) if country_id else DATE_RE
+        result = _scope_to_dated_elements(body, date_re=date_re)
     else:
         result = str(body)
 
@@ -79,7 +117,7 @@ def clean_html(
     return result.strip()
 
 
-def _scope_to_dated_elements(root) -> str:
+def _scope_to_dated_elements(root, date_re: re.Pattern[str] = DATE_RE) -> str:
     """Keep only DOM elements that contain or are near date patterns.
 
     Walks the tree, finds text nodes with dates, climbs to the nearest
@@ -89,7 +127,7 @@ def _scope_to_dated_elements(root) -> str:
     """
     dated_blocks: set[int] = set()
 
-    for text_node in root.find_all(string=DATE_RE):
+    for text_node in root.find_all(string=date_re):
         el = text_node.parent
         best = None
         # Walk up — prefer article/section/li, accept div if nothing better

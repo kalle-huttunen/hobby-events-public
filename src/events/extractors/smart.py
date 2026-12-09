@@ -1,23 +1,21 @@
-"""Smart extractor — cost funnel that tries free methods before LLM fallback."""
+"""Smart extractor: cost funnel that tries free methods before LLM fallback."""
 
 from __future__ import annotations
 
-import re
 from typing import Any
 
 import structlog
 from bs4 import BeautifulSoup
 
-from events.models import RawEvent, SourceConfig, ExtractMethod
-from events.fetchers.base import FetchResult
+from events.extractors.html_clean import DATE_RE, build_date_re
 from events.extractors.quality import QualityGate
+from events.fetchers.base import FetchResult
+from events.models import ExtractMethod, RawEvent, SourceConfig
 
 logger = structlog.get_logger()
 
-# Reuse the date pattern from the prober
-DATE_PATTERN = re.compile(
-    r'\b\d{1,2}\.\d{1,2}\.(?:202[4-9]|20[3-9]\d)?\b|\b202[4-9]-\d{2}-\d{2}\b'
-)
+# Shared date pattern matching dotted, slash, ISO, and configured month-name dates
+DATE_PATTERN = DATE_RE
 
 
 class SmartExtractor:
@@ -71,10 +69,11 @@ class SmartExtractor:
             logger.info("smart_method_used", source=config.id, method="auto_css", events=len(auto_events))
             return auto_events
 
-        # Stage 4: Fall back to LLM — but only if the page has date-like content
+        # Stage 4: Fall back to LLM only when the page has date-like content
         llm = self._extractors.get(ExtractMethod.LLM)
         if llm:
-            date_count = len(DATE_PATTERN.findall(fetch_result.content))
+            date_re = build_date_re(config.location.country) if config.location.country else DATE_PATTERN
+            date_count = len(date_re.findall(fetch_result.content))
             if date_count == 0:
                 logger.info("smart_skip_llm_no_dates", source=config.id)
                 return []
@@ -108,6 +107,8 @@ class SmartExtractor:
             (".tribe-events-calendar td", "a"),
         ]
 
+        date_re = build_date_re(config.location.country) if config.location.country else DATE_PATTERN
+
         for container_sel, title_sel in candidates:
             containers = soup.select(container_sel)
             if len(containers) < 2:
@@ -117,7 +118,7 @@ class SmartExtractor:
             dated_containers = []
             for c in containers:
                 text = c.get_text(" ", strip=True)
-                if DATE_PATTERN.search(text):
+                if date_re.search(text):
                     dated_containers.append(c)
 
             if len(dated_containers) < 2:
@@ -143,7 +144,7 @@ class SmartExtractor:
                     continue
 
                 text = c.get_text(" ", strip=True)
-                date_match = DATE_PATTERN.search(text)
+                date_match = date_re.search(text)
                 start_date = date_match.group(0) if date_match else None
 
                 events.append(RawEvent(

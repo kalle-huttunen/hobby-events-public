@@ -927,3 +927,53 @@ class TestYearlessDateRolloverAndLocaleIsolation:
         assert ev.starts_at == datetime(2027, 12, 1)  # 14 days ago > custom 10-day window
         assert ev.categories == [EventCategory.OTHER]
         assert ev.city == "Hki"
+
+
+class TestGeocoderCountryConfigAndUserAgent:
+    @pytest.mark.asyncio
+    async def test_geocoder_reads_country_yaml_and_configured_user_agent(self, tmp_path, monkeypatch):
+        from types import SimpleNamespace
+        from unittest.mock import AsyncMock, MagicMock
+
+        from events import country
+        from events.pipeline import geocode as geocode_mod
+        from events.pipeline.geocode import Geocoder
+
+        (tmp_path / "sweden.yaml").write_text(
+            "id: sweden\nname: Sweden\ncountry_codes: [se]\ntimezone: Europe/Stockholm\n"
+        )
+        monkeypatch.setattr(country, "COUNTRY_DIR", tmp_path)
+        monkeypatch.setattr(country, "_cache", {})
+        monkeypatch.setenv("EVENTS_CONTACT", "events@example.org")
+        monkeypatch.setattr("asyncio.sleep", AsyncMock())
+
+        fake_client = MagicMock()
+        fake_client.geocode = AsyncMock(return_value=SimpleNamespace(latitude=59.3293, longitude=18.0686))
+        nominatim_cls = MagicMock(return_value=fake_client)
+        monkeypatch.setattr(geocode_mod, "Nominatim", nominatim_cls)
+
+        src = SourceConfig(
+            id="se-src",
+            name="Swedish source",
+            url="https://src.example/",
+            fetch={"method": "http"},
+            extract={"method": "smart"},
+            location={"default_city": "Stockholm", "country": "sweden", "geocode": True},
+        )
+        ev = normalize_event(
+            RawEvent(title="Sommarläger", start_date="2026-06-15", address="Vasagatan 1", city="Stockholm"),
+            src,
+        )
+        geocoder = Geocoder()
+        result = await geocoder.geocode_event(ev, src)
+
+        assert (result.latitude, result.longitude) == (59.3293, 18.0686)
+        assert nominatim_cls.call_args.kwargs["user_agent"] == (
+            "HobbyEventsFI/0.1 (hobby event aggregator; +events@example.org)"
+        )
+        fake_client.geocode.assert_awaited_once_with(
+            "Vasagatan 1, Stockholm, Sweden",
+            exactly_one=True,
+            country_codes=["se"],
+            language="se",
+        )

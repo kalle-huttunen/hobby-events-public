@@ -1,4 +1,4 @@
-"""Geocoder — resolve addresses to coordinates with caching."""
+"""Geocoder: resolve addresses to coordinates with caching."""
 
 from __future__ import annotations
 
@@ -6,6 +6,8 @@ import structlog
 from geopy.adapters import AioHTTPAdapter
 from geopy.geocoders import Nominatim
 
+from events.config import user_agent
+from events.country import load_country
 from events.models import NormalizedEvent, SourceConfig
 
 logger = structlog.get_logger()
@@ -20,14 +22,9 @@ class Geocoder:
     Rate-limited to 1 request/second to respect Nominatim policy.
 
     Country-aware: each source config can specify ``location.country``
-    to override the default country for geocoding.
+    to read ``country_codes`` and ``name`` / ``llm.geocode_suffix`` from
+    ``config/countries/<country>.yaml``.
     """
-
-    # Map country IDs to Nominatim parameters
-    COUNTRY_MAP: dict[str, tuple[list[str], str]] = {
-        "finland": (["fi"], "Finland"),
-        "estonia": (["ee"], "Estonia"),
-    }
 
     def __init__(self, db=None, country_codes: list[str] | None = None, geocode_suffix: str = "Finland"):
         self._cache: dict[str, tuple[float, float] | None] = {}
@@ -37,6 +34,19 @@ class Geocoder:
         self._default_country_codes = country_codes or ["fi"]
         self._default_geocode_suffix = geocode_suffix
         self._geolocator: Nominatim | None = None
+        self._geolocator_ua: str | None = None
+
+    def _resolve_country(self, country_id: str | None) -> tuple[list[str], str]:
+        """Resolve Nominatim country_codes and address suffix from country YAML config."""
+        if not country_id:
+            return self._default_country_codes, self._default_geocode_suffix
+        try:
+            country = load_country(country_id)
+        except FileNotFoundError:
+            return self._default_country_codes, self._default_geocode_suffix
+        codes = country.country_codes or self._default_country_codes
+        suffix = country.llm.geocode_suffix or country.name or self._default_geocode_suffix
+        return codes, suffix
 
     async def load_cache(self):
         """Pre-load cache from database."""
@@ -71,13 +81,8 @@ class Geocoder:
         if not config.location.geocode:
             return event
 
-        # Resolve country-specific geocoding parameters
-        country_id = config.location.country
-        if country_id and country_id in self.COUNTRY_MAP:
-            country_codes, geocode_suffix = self.COUNTRY_MAP[country_id]
-        else:
-            country_codes = self._default_country_codes
-            geocode_suffix = self._default_geocode_suffix
+        # Resolve country-specific geocoding parameters from config/countries/<country>.yaml
+        country_codes, geocode_suffix = self._resolve_country(config.location.country)
 
         # Build search string
         search_parts = []
@@ -104,13 +109,15 @@ class Geocoder:
             await asyncio.sleep(1.1 - elapsed)
         self._last_request = time.monotonic()
 
-        # Reuse geolocator across calls (avoids per-call HTTP session setup)
-        if self._geolocator is None:
+        # Reuse geolocator across calls, rebuilding if EVENTS_CONTACT changed user_agent()
+        current_ua = user_agent()
+        if self._geolocator is None or self._geolocator_ua != current_ua:
             self._geolocator = Nominatim(
-                user_agent="HobbyEventsFI/0.1",
+                user_agent=current_ua,
                 adapter_factory=AioHTTPAdapter,
                 timeout=10,
             )
+            self._geolocator_ua = current_ua
 
         # Geocode with retry
         for attempt in range(3):
